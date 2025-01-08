@@ -2,17 +2,21 @@
     padding: 2vw;
     font-family: Arial, sans-serif;
     background-color: #fff;
+    margin-top: 6%;
+    
   }
   
   .header{
     font-size: 1.3vw;
     color: #000;
-    margin-bottom: 2vw;
+    /* margin-bottom: 2vw; */
     text-align: left;
     font-style: normal;
 font-weight: 600;
 line-height:144.286%;
 letter-spacing: 1px;
+background-color: #FCF8F7;
+
   }
   
   .filterSection {
@@ -40,6 +44,11 @@ letter-spacing: 1px;
         flex-wrap: wrap;
         margin-bottom: 2.5vw;
         justify-content: center;
+        background-color: #FCF8F7;
+        padding-top: 2vw;
+        padding-bottom: 1vw;
+
+
 
   }
   
@@ -234,7 +243,7 @@ letter-spacing: 1px;
     
           flex-wrap: wrap;
           margin-bottom: 5vw;
-          margin-top: 5vw;
+          padding-top: 5vw;
   
     }
     .card{
