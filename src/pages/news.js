@@ -19,6 +19,8 @@ import speech from "../images/speech.jpg";
 import publichearing from "../images/publichearing.jpg";
 import women from "../images/women.jpg";
 import daughter from "../images/daughter.jpg";
+import interview from "../images/interview2.jpg";
+
 
 
 
@@ -82,13 +84,15 @@ const News = () => {
           { title: "Event 1", date: "May 18, 2023", image: n1, description: "Mrs. Meghna Sakore Bordikar is the MLA for the Jintur constituency in the Parbhani district of Marathwada, Maharashtra." ,link:"https://www.oneindia.com/jintur-assembly-elections-mh-95/"},
           { title: "Event 2", date: "Nov 23, 2024", image: news2, description: "Maharashtra Assembly Polls: 21 Women Among 288 Winners, Meghna Bordikar Re-elected from Jintur" ,link:"https://timesofindia.indiatimes.com/elections/assembly-elections/maharashtra/maharashtra-assembly-polls-21-women-among-288-winning-candidates-only-one-in-oppn-ranks/articleshow/115606850.cms"},
           { title: "News 1", date: "Jan 5, 2024", image: bridge, description: "आमदार मेघना बोर्डीकर यांच्या प्रयतनातुन साकारतोय मराठवाड्यातील पहिला केबल स्टे पुल.",link:"https://youtu.be/8pqwnUikWGU?si=9LAXpUsXOTM--1Dh" },
-          { title: "News 2", date: "Feb 10, 2024", image: charity, description: "जनसेवा हाच ध्यास, जनतेसाठी प्रत्येक श्वास." ,link:"https://youtu.be/_8mLr6GPsQw?si=e6An7eGt7_O8gPSY"},
-          { title: "News 2", date: "Feb 10, 2024", image: daughter, description: "संघर्ष कन्या मेघना दिदि बोर्डीकर",link:"https://youtu.be/jGc7eEXEmNg?si=w1gd3nVaeLNiKYF3" },
+          { title: "News 2", date: "Feb 10, 2023", image: charity, description: "जनसेवा हाच ध्यास, जनतेसाठी प्रत्येक श्वास." ,link:"https://youtu.be/_8mLr6GPsQw?si=e6An7eGt7_O8gPSY"},
+          { title: "News 2", date: "March 10, 2023", image: daughter, description: "संघर्ष कन्या मेघना दिदि बोर्डीकर",link:"https://youtu.be/jGc7eEXEmNg?si=w1gd3nVaeLNiKYF3" },
           { title: "News 2", date: "Feb 10, 2024", image: women, description: "उपजिल्हा रूग्णालय सेलु इमारत भुमीपुजन कार्यक्रम ",link:"https://youtu.be/Ik8LkLbENec?si=2sUw2uY2bncGaFfu" },
           { title: "News 2", date: "Feb 10, 2024", image: news2, description: "जिंतुरच्या लाडक्या बहिणींचा मंत्री मंडळात समावेश..!",link:"https://youtu.be/_YjRk_43D2g?si=zyVymByv-n94Se6N" },
           { title: "News 2", date: "Feb 10, 2024", image: speech, description: "आदरणीय पंतप्रधान नरेद्रजी मोदी साहेब यांच्या सभेतील माझे भाषण..!" ,link:"https://youtu.be/buOD7LplfR8?si=JYq5_TQiCA7BMAWS"},
           { title: "News 2", date: "Feb 10, 2024", image: publichearing, description: "दमदार वाटचाल विकासाच्या प्रगतीपथावर,आधुनिक सुविधांनी सुसज्ज होतंय आपलं सेलू शहर..!",link:"https://youtu.be/TOyvyA1hmYM?si=xoeOdiBhnjMyWjQg" },
           { title: "News 2", date: "Feb 10, 2024", image: pub, description: "जनता दरबार",link:"https://youtu.be/t3z1yZ5Vypg?si=61H1TWmL1Cl2sN4r" },
+          { title: "News 2", date: "Feb 10, 2024", image: interview, description: "Interview Session",link:"https://youtu.be/RfzQVUfrDiM?si=TA8exiVF5x8HBVMC" },
+
 
         ],
         News: [
@@ -98,6 +102,8 @@ const News = () => {
         ],
         Interviews: [
           { title: "News 2", date: "Feb 10, 2024", image: speech, description: "आदरणीय पंतप्रधान नरेद्रजी मोदी साहेब यांच्या सभेतील माझे भाषण..!" ,link:"https://youtu.be/buOD7LplfR8?si=JYq5_TQiCA7BMAWS"},
+          { title: "News 2", date: "Feb 10, 2024", image: interview, description: "Interview Session",link:"https://youtu.be/RfzQVUfrDiM?si=TA8exiVF5x8HBVMC" },
+
         ],
         PressRelease: [
           { title: "Event 1", date: "May 18, 2023", image: n1, description: "Mrs. Meghna Sakore Bordikar is the MLA for the Jintur constituency in the Parbhani district of Marathwada, Maharashtra." ,link:"https://www.oneindia.com/jintur-assembly-elections-mh-95/"},
