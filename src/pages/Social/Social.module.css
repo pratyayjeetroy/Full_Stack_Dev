@@ -1,0 +1,7 @@
+.noScroll {
+    overflow-x: auto;
+}
+
+.noScroll::-webkit-scrollbar {
+    display: none;
+}
