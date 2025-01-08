@@ -1,0 +1,244 @@
+import React from "react";
+import styles from "./news.module.css";
+import { useState,useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import n1 from "../images/n1.png";
+import share from "../images/share.png";
+import facebook from "../images/Facebook.png";
+import instagram from "../images/Instagram.png";
+
+import twiter from "../images/Twitter.png";
+import whatsapp from "../images/whatsapp.jpg";
+import gmail from "../images/gmail.png";
+import message from "../images/message.jpg";
+
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import Slider from "react-slick";
+
+import news2 from "../images/news2.png";
+import Header from '../components/Header/Header.js';
+import Footer from '../components/Footer/Footer.js'
+
+const News = () => {
+    const [selectedCategory, setSelectedCategory] = useState("All");
+    const [visiblePopupIndex, setVisiblePopupIndex] = useState(null);
+    const [originalHeight, setOriginalHeight] = useState("auto"); // Default height
+    const [isMobile, setIsMobile] = useState(false); // Track mobile view
+
+    useEffect(() => {
+      const handleResize = () => {
+        setIsMobile(window.innerWidth <= 768); // Set breakpoint at 768px for mobile
+      };
+  
+      handleResize(); // Check the size initially
+      window.addEventListener("resize", handleResize); // Listen for resize events
+  
+      return () => window.removeEventListener("resize", handleResize); // Clean up the event listener
+    }, []);
+
+    
+    const toggleSharePopup = (index) => {
+      setVisiblePopupIndex(visiblePopupIndex === index ? null : index);
+      const card = document.getElementById("card");
+      if (card) {
+        if (originalHeight === "auto") {
+          setOriginalHeight(card.style.height || "auto");
+        }
+  
+        card.style.height = "350px";
+      }    };
+      const resetHeight = () => {
+        const card = document.getElementById("card");
+        if (card) {
+          // On mobile, restore the height to 200px, else leave it as 350px
+          if (isMobile) {
+            card.style.height = "200px"; // Set to 200px for mobile
+          } else {
+            card.style.height = originalHeight; // Restore original height on desktop
+          }
+        }
+    
+        setVisiblePopupIndex(null);
+      };
+   
+    const content = {
+        All: [
+          { title: "Event 1", date: "May 18, 2023", image: n1, description: "Mrs. Meghna Sakore Bordikar is the MLA for the Jintur constituency in the Parbhani district of Marathwada, Maharashtra." ,link:"https://www.oneindia.com/jintur-assembly-elections-mh-95/"},
+          { title: "Event 2", date: "Nov 23, 2024", image: news2, description: "Maharashtra Assembly Polls: 21 Women Among 288 Winners, Meghna Bordikar Re-elected from Jintur" ,link:"https://timesofindia.indiatimes.com/elections/assembly-elections/maharashtra/maharashtra-assembly-polls-21-women-among-288-winning-candidates-only-one-in-oppn-ranks/articleshow/115606850.cms"},
+          { title: "News 1", date: "Jan 5, 2024", image: "news1.jpg", description: "आमदार मेघना बोर्डीकर यांच्या प्रयतनातुन साकारतोय मराठवाड्यातील पहिला केबल स्टे पुल.",link:"https://youtu.be/8pqwnUikWGU?si=9LAXpUsXOTM--1Dh" },
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "जनसेवा हाच ध्यास, जनतेसाठी प्रत्येक श्वास." ,link:"https://youtu.be/_8mLr6GPsQw?si=e6An7eGt7_O8gPSY"},
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "संघर्ष कन्या मेघना दिदि बोर्डीकर",link:"https://youtu.be/jGc7eEXEmNg?si=w1gd3nVaeLNiKYF3" },
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "उपजिल्हा रूग्णालय सेलु इमारत भुमीपुजन कार्यक्रम ",link:"https://youtu.be/Ik8LkLbENec?si=2sUw2uY2bncGaFfu" },
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "जिंतुरच्या लाडक्या बहिणींचा मंत्री मंडळात समावेश..!",link:"https://youtu.be/_YjRk_43D2g?si=zyVymByv-n94Se6N" },
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "आदरणीय पंतप्रधान नरेद्रजी मोदी साहेब यांच्या सभेतील माझे भाषण..!" ,link:"https://youtu.be/buOD7LplfR8?si=JYq5_TQiCA7BMAWS"},
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "दमदार वाटचाल विकासाच्या प्रगतीपथावर,आधुनिक सुविधांनी सुसज्ज होतंय आपलं सेलू शहर..!",link:"https://youtu.be/TOyvyA1hmYM?si=xoeOdiBhnjMyWjQg" },
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "जनता दरबार",link:"https://youtu.be/t3z1yZ5Vypg?si=61H1TWmL1Cl2sN4r" },
+
+        ],
+        News: [
+          { title: "News 1", date: "Jan 5, 2024", image: "news1.jpg", description: "Breaking news about recent community initiatives." },
+          { title: "News 2", date: "Feb 10, 2024", image: "news2.jpg", description: "Key updates on ongoing rural development projects." },
+        ],
+        Interviews: [
+          { title: "Interview 1", date: "Mar 15, 2024", image: "interview1.jpg", description: "Exclusive interview with Meghna Bordikar on her mission." },
+        ],
+        PressRelease: [
+          { title: "Press Release 1", date: "Apr 2, 2024", image: "press1.jpg", description: "Announcement of new youth empowerment programs." },
+          { title: "Press Release 2", date: "Apr 10, 2024", image: "press2.jpg", description: "Official statement regarding farmer welfare initiatives." },
+        ],
+        Blogs: [
+          { title: "Rural Initiative 1", date: "May 1, 2024", image: "rural1.jpg", description: "Efforts to improve infrastructure in rural areas." },
+          { title: "Rural Initiative 2", date: "May 8, 2024", image: "rural2.jpg", description: "Empowering local communities through education." },
+        ],
+      
+      };
+      
+  const renderContent = () => {
+    return (content[selectedCategory] || []).map((item, index) => (
+      <div
+        key={index}
+        className={styles.card}
+        style={{ backgroundImage: `url(${item.image})` }}
+      >
+        <div className={styles.cardContent}>
+          <p>
+            <a href={item.link} target="_blank" rel="noopener noreferrer">
+              {item.description}..read more...
+            </a>
+          </p>
+          <div className={styles.sharesection}>
+          <span>{item.date}</span>
+            {" "}
+            <img src={share} alt="share" className={styles.share}             onClick={() => toggleSharePopup(index)} ></img>
+          </div>{" "}
+          {visiblePopupIndex === index && (
+  <div className={styles.vanish}>
+    <div className={styles.sharePopup}>
+      
+
+        <ul>
+          <li>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(item.link);
+                alert("Link copied to clipboard!");
+              }}
+              className={styles.copylink}
+            >
+              Copy Link
+            </button>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(item.link)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={whatsapp} alt="WhatsApp" className={styles.sicon} />
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(item.link)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={facebook} alt="Facebook" className={styles.sicon} />
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(item.description)}&url=${encodeURIComponent(item.link)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={twiter} alt="Twitter" className={styles.sicon} />
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://www.instagram.com/share?url=${encodeURIComponent(item.link)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={instagram} alt="Instagram" className={styles.sicon} />
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:?subject=${encodeURIComponent(item.title)}&body=${encodeURIComponent(item.link)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={gmail} alt="Gmail" className={styles.sgicon} />
+            </a>
+          </li>
+          {/* <li>
+            <a
+              href={`sms:?body=${encodeURIComponent(item.link)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={message} alt="Message" className={styles.sicon} />
+            </a>
+          </li> */}
+          <li><button
+        className={styles.closelink}
+        onClick={resetHeight} // Replace this with the actual state updater
+      >
+        Close All ✖
+      </button></li>
+          
+        </ul>
+      </div>
+    </div>
+)}
+
+        </div>
+      </div>
+    ));
+  };
+  return (
+    <div>
+      <Header/>
+    <div className={styles.container} >
+      {/* Header Section */}
+      <div className={styles.header}>
+          A glimpse into the impactful journey of Meghna Bordikar—her initiatives,
+          community interactions, and milestones. Use the filters below to explore
+          moments that resonate with progress and purpose.
+      </div>
+
+      {/* Filter Section */}
+      {/* <div className={styles.filterSection}>
+        <select className={styles.dropdown}>
+          <option value="">State</option>
+        </select>
+        <select className={styles.dropdown}>
+          <option value="">Select Date</option>
+        </select>
+      </div> */}
+
+      {/* Category Buttons */}
+      <div className={styles.categoryButtons}>
+        {Object.keys(content).map((category) => (
+          <button
+            key={category}
+            className={`${styles.button} ${selectedCategory === category ? styles.active : ""}`}
+            onClick={() => setSelectedCategory(category)}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      {/* Content */}
+      <div className={styles.contentGrid}>{renderContent()}</div>
+
+    </div>
+    <Footer/></div>
+  );
+};
+
+export default News;

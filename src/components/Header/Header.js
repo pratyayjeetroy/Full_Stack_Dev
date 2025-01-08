@@ -60,7 +60,7 @@ const Header = () => {
         </div>
         <div className="flex flex-row justify-between items-center gap-[2vw]">
           <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/home")}}>HOME</div>
-          <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/home")}}>ABOUT</div>
+          <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/about")}}>ABOUT</div>
           <div
             className="cursor-pointer text-[0.9vw] relative flex flex-row items-center justify-center gap-[0.5vw] transition-all duration-200 ease-in-out group"
             onClick={() => { navigate("/") }}
@@ -209,7 +209,7 @@ const Header = () => {
                     )}
                     
                     <div className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3" onClick={() => navigate("/gallery")}>GALLERY</div>
-                    <div className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3">PRESS</div>
+                    <div className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3" onClick={() => navigate("/press")}>PRESS</div>
                 </div>
                 </motion.div>
             )}
@@ -244,7 +244,7 @@ const Header = () => {
               <path d="M7.51666 9.51084L4.06222 6.51539L4.49107 6.08006L7.51018 8.84666L10.52756 6.08006L10.95641 6.51539L7.51666 9.51084Z" fill="#E85112"/>
             </svg>
           </div>
-          <div className="bg-white text-cor text-center h-[4vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[2vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer">CONTACT</div>
+          <div className="bg-white text-cor text-center h-[4vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[2vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer" onClick={() => navigate("/contact")}>CONTACT</div>
         </div>
       </div>
     </div>

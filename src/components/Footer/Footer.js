@@ -36,11 +36,11 @@ const Footer = () => {
                 </div>
                 <div className='flex flex-row justify-between items-center h-[2vw] w-[59vw] mt-[2.75vw]'>
                     <div className='flex flex-row justify-between items-center gap-[4vw] text-[0.95vw] font-semibold'>
-                        <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>Home</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>About</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/home')}}>Home</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/about')}}>About</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/')}}>Social work</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>Gallery</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>Blog</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/press')}}>Blog</div>
                     </div>
                     <div className='flex flex-row justify-between items-center gap-[0.5vw]'>
                         <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/k7dRVumPPVobTUG7/"><img className='h-[1.85vw] bg-white rounded-full cursor-pointer hover:scale-[120%] transition duration-200' src={fb}/></a>

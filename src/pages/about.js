@@ -11,7 +11,8 @@ import meghna2 from "../images/meghna2.png";
 import axios from "axios";
 import { useState, useNavigate } from "react";
 import { Link } from "react-router-dom";
-
+import Header from '../components/Header/Header.js';
+import Footer from '../components/Footer/Footer.js'
 const About = () => {
   //   const navigate = useNavigate();
   //   const navigatePath = (path) => {
@@ -19,7 +20,10 @@ const About = () => {
   //   };
 
   return (
+    <div>
+      <Header/>
     <div className={styles.outer}>
+      
       <div className={styles.namecontainer}>
         <div className={styles.rectangle}>
           About Meghna Dipak Sakore Bordikar
@@ -150,19 +154,19 @@ const About = () => {
     </p>
     <ul>
       <li>
-        <strong>Cleanliness Drives:</strong> Initiated public toilet construction and the Kranti Jyoti Jagran Abhiyan to encourage cleanliness since 2011.
+        <span style={{ fontWeight: 500 }}>Cleanliness Drives:</span> Initiated public toilet construction and the Kranti Jyoti Jagran Abhiyan to encourage cleanliness since 2011.
       </li>
       <li>
-        <strong>Water Conservation:</strong> Known as ‘Jal Mitra,’ she actively promotes environmental and water conservation efforts.
+        <span style={{ fontWeight: 500 }}>Water Conservation:</span> Known as ‘Jal Mitra,’ she actively promotes environmental and water conservation efforts.
       </li>
       <li>
-        <strong>Women and Youth Empowerment:</strong> Tackled unemployment through education and empowerment programs.
+        <span style={{ fontWeight: 500 }}>Women and Youth Empowerment:</span> Tackled unemployment through education and empowerment programs.
       </li>
       <li>
-        <strong>Addiction Recovery:</strong> Led campaigns to combat addiction in rural communities.
+        <span style={{ fontWeight: 500 }}>Addiction Recovery:</span> Led campaigns to combat addiction in rural communities.
       </li>
       <li>
-        <strong>Community Engagement:</strong> Lived in villages to understand and resolve grassroots issues directly.
+        <span style={{ fontWeight: 500 }}>Community Engagement:</span> Lived in villages to understand and resolve grassroots issues directly.
       </li>
     </ul>
     <p>
@@ -171,10 +175,12 @@ const About = () => {
       </div>
       </div>
       <div className={styles.imagelower}>
-          <img src={meghna2} alt="client" className={styles.meghna} />
+          <img src={meghna2} alt="client" className={styles.meghna2} />
         </div>
       
       </div>
+    </div>
+    <Footer/>
     </div>
   );
 };
