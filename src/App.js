@@ -15,7 +15,7 @@ function App() {
       <Router>
         <Routes>
           <Route path="/about" element={<About />} />
-          <Route path="/" element={<Social />} />
+          <Route path="/social" element={<Social />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/uploadpic" element={<UploadPicture />} />
           <Route path="/about" element={<About />} />

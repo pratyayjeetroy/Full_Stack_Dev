@@ -84,13 +84,13 @@ const Gallery = () => {
     <div>
       <Header />
       {/* D E S K T O P */}
-      <div className='h-fit pt-[8vw] pb-[6.5vw] font-poppins'>
+      <div className='h-fit pt-[5vw] pb-[6.5vw] font-poppins'>
         <div className='bg-cbg2 pb-[2.5vw]'>
-          <div className='mt-[1.6vw] px-[4.5vw] font-poppinsSemiBold text-[1.4vw] text-start'>
+          <div className='pt-[4vw] px-[3vw] font-poppinsSemiBold text-[1.4vw] text-start'>
             A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
           </div>
           {/* Filter Buttons */}
-          <div className='h-fit w-full mt-[2.5vw] px-[3vw]'>
+          <div className='hidden h-fit w-full mt-[2.5vw] px-[3vw]'>
             <div className='h-fit w-full flex flex-row justify-start gap-[2vw]'>
               <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>Content type</button>
               <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>State</button>

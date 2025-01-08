@@ -24,7 +24,7 @@ const Header = () => {
 
   const scrollToSection = (section) => {
     handleSvgClick();
-    window.location.href = `/#${section}`;
+    window.location.href = `/social#${section}`;
   };
 
   // M O B I L E - M E N U
@@ -63,7 +63,7 @@ const Header = () => {
           <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/about")}}>ABOUT</div>
           <div
             className="cursor-pointer text-[0.9vw] relative flex flex-row items-center justify-center gap-[0.5vw] transition-all duration-200 ease-in-out group"
-            onClick={() => { navigate("/") }}
+            onClick={() => { navigate("/social") }}
             // onMouseEnter={handleMouseEnter}
           >
             SOCIAL WORK
@@ -82,13 +82,8 @@ const Header = () => {
               <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("wSec")}}>Women Empowerment</div>
             </div>
           </div>
-          <div
-            className="cursor-pointer text-[0.9vw]"
-            onClick={() => navigate("/gallery")}
-          >
-            GALLERY
-          </div>
-          <div className="cursor-pointer text-[0.9vw]">PRESS</div>
+          <div className="cursor-pointer text-[0.9vw]" onClick={() => navigate("/gallery")}>GALLERY</div>
+          <div className="cursor-pointer text-[0.9vw]" onClick={() => navigate("/press")}>PRESS</div>
         </div>
         <div className="h-[2.75vw] flex flex-row items-center justify-between gap-[2vw]">
           <div className="h-full bg-white flex flex-row items-center justify-between px-[1vw] py-[0.2vw] rounded-full">
@@ -110,7 +105,10 @@ const Header = () => {
               <path d="M7.51666 9.21084L4.46222 6.21539L4.79107 5.88006L7.51018 8.54666L10.1768 5.82756L10.5121 6.15641L7.51666 9.21084Z" fill="#E85112"/>
             </svg>
           </div>
-          <div className="bg-white text-cor text-center h-[2.25vw] w-[7vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer">
+          <div 
+            className="bg-white text-cor text-center h-[2.25vw] w-[7vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer"
+            onClick={() => navigate("/contact")}
+          >
             CONTACT
           </div>
         </div>
@@ -244,7 +242,12 @@ const Header = () => {
               <path d="M7.51666 9.51084L4.06222 6.51539L4.49107 6.08006L7.51018 8.84666L10.52756 6.08006L10.95641 6.51539L7.51666 9.51084Z" fill="#E85112"/>
             </svg>
           </div>
-          <div className="bg-white text-cor text-center h-[4vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[2vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer" onClick={() => navigate("/contact")}>CONTACT</div>
+          <div 
+            className="bg-white text-cor text-center h-[4vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[2vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer" 
+            onClick={() => navigate("/contact")}
+          >
+            CONTACT
+          </div>
         </div>
       </div>
     </div>

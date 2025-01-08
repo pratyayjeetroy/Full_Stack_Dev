@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import styles from "./contact.module.css"; // CSS Module
 import client from "../images/contact.png";
 import facebook from "../images/Facebook.png";
@@ -15,6 +15,10 @@ import Header from '../components/Header/Header.js';
 import Footer from '../components/Footer/Footer.js'
 
 const Contact = () => {
+  useEffect(() => {
+      window.scrollTo(0, 0); // Scroll to the top of the page
+  }, []);
+
 //   const navigate = useNavigate();
 //   const navigatePath = (path) => {
 //     navigate(path);
@@ -58,7 +62,7 @@ const Contact = () => {
 
   return (
     <div className={styles.outer}>
-<Header/>
+      <Header/>
       <div className={styles.container}>
         <div className={styles.imageSection}>
           <img src={client} alt="client" className={styles.client} />

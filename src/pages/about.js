@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import styles from "./about.module.css"; // CSS Module
 import client from "../images/circle.png";
 import meghna from "../images/meghna.png";
@@ -14,6 +14,9 @@ import { Link } from "react-router-dom";
 import Header from '../components/Header/Header.js';
 import Footer from '../components/Footer/Footer.js'
 const About = () => {
+  useEffect(() => {
+      window.scrollTo(0, 0); // Scroll to the top of the page
+  }, []);
   //   const navigate = useNavigate();
   //   const navigatePath = (path) => {
   //     navigate(path);

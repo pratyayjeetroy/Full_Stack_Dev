@@ -25,6 +25,10 @@ const News = () => {
     const [visiblePopupIndex, setVisiblePopupIndex] = useState(null);
     const [originalHeight, setOriginalHeight] = useState("auto"); // Default height
     const [isMobile, setIsMobile] = useState(false); // Track mobile view
+    
+    useEffect(() => {
+        window.scrollTo(0, 0); // Scroll to the top of the page
+    }, []);
 
     useEffect(() => {
       const handleResize = () => {

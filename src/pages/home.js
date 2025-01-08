@@ -1,5 +1,5 @@
 import React from "react";
-import { useState, useNavigate } from "react";
+import { useState, useEffect, useNavigate } from "react";
 
 import styles from "./home.module.css"; // CSS Module
 import cover from "../images/cover.png";
@@ -32,6 +32,10 @@ import i_12 from "../images/n_24.jpg";
 
 
 const Home = () => {
+  useEffect(() => {
+      window.scrollTo(0, 0); // Scroll to the top of the page
+  }, []);
+
   const cards = [
     {
       title: "Boosted Local Economies",
