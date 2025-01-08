@@ -59,7 +59,7 @@ const Header = () => {
           </div>
         </div>
         <div className="flex flex-row justify-between items-center gap-[2vw]">
-          <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/home")}}>HOME</div>
+          <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/")}}>HOME</div>
           <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/about")}}>ABOUT</div>
           <div
             className="cursor-pointer text-[0.9vw] relative flex flex-row items-center justify-center gap-[0.5vw] transition-all duration-200 ease-in-out group"
@@ -142,8 +142,8 @@ const Header = () => {
                     </svg>
                 </div>
                 <div className="flex flex-col justify-between items-start w-full gap-[2vw] pl-[4vw] text-start">
-                    <div className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3" onClick={() => {navigate("/home")}}>HOME</div>
-                    <div className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3" onClick={() => {navigate("/home")}}>ABOUT</div>
+                    <div className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3" onClick={() => {navigate("/")}}>HOME</div>
+                    <div className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3" onClick={() => {navigate("/about")}}>ABOUT</div>
                     <div
                     className="cursor-pointer font-poppinsMedium text-[3vw] rounded-[1vw] w-full p-[1vw] hover:bg-cbg3 relative flex flex-row items-center justify-between gap-[0.5vw] group"
                     onClick={() => {toggleMenu()}}

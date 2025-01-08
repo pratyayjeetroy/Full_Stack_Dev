@@ -36,7 +36,7 @@ const Footer = () => {
                 </div>
                 <div className='flex flex-row justify-between items-center h-[2vw] w-[59vw] mt-[2.75vw]'>
                     <div className='flex flex-row justify-between items-center gap-[4vw] text-[0.95vw] font-semibold'>
-                        <div className='cursor-pointer' onClick={() => {navigate('/home')}}>Home</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/')}}>Home</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/about')}}>About</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/social')}}>Social work</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>Gallery</div>

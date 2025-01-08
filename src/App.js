@@ -19,7 +19,7 @@ function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/uploadpic" element={<UploadPicture />} />
           <Route path="/about" element={<About />} />
-          <Route path="/home" element={<Home />} />
+          <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/press" element={<News />} />
         </Routes>
