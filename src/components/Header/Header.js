@@ -116,6 +116,9 @@ const Header = () => {
 
       {/* M O B I L E */}
       <div className="w-full px-[2vw] py-[3vw] bg-cor flex tabPt:hidden flex-row justify-between items-center text-white relative">
+        {isVisible && (
+          <div className="absolute top-0 left-0 h-screen w-full bg-black z-[20] bg-opacity-50"></div>
+        )}
         <AnimatePresence>
             {isVisible && (
                 <motion.div
@@ -128,12 +131,12 @@ const Header = () => {
                         ease: 'easeInOut'
                     }}
                     ref={absoluteDivRef}
-                    className={`absolute left-0 top-0 w-[68vw] p-[2vw] bg-white text-black flex-col justify-between items-start gap-[2vw] flex z-[20]`}
+                    className={`absolute left-0 top-0 w-fit px-[3.5vw] pt-[2vw] pb-[7.5vw] bg-white text-black flex-col justify-between items-start gap-[2vw] flex z-[20]`}
                 >
-                <div className="w-full flex flex-row justify-between items-center">
+                <div className="w-full flex flex-row justify-between items-center gap-[3vw]">
                     <img src={logo} className="h-[10vw]" />
-                    <div className="text-[2.75vw] font-semibold text-cor font-poppinsMedium">
-                    Meghna Sakore Bordikar
+                    <div className="text-[3.5vw] font-semibold text-cor font-poppinsMedium">
+                      Meghna Sakore Bordikar
                     </div>
                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="25.5" viewBox="0 0 20 17" fill="none" onClick={handleSvgClick}>
                     <path fillRule="evenodd" clipRule="evenodd" d="M15.2402 3.97597C15.2402 3.7131 15.0271 3.5 14.7643 3.5L5.72109 3.5C5.45822 3.5 5.24513 3.7131 5.24513 3.97597C5.24513 4.23884 5.45822 4.45194 5.72109 4.45194L14.7643 4.45194C15.0271 4.45194 15.2402 4.23884 15.2402 3.97597Z" fill="black" />

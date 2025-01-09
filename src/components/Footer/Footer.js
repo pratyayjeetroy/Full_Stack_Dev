@@ -20,7 +20,7 @@ const Footer = () => {
     return (
         <div className='w-full h-fit bg-transparent'>
             {/* D E S K T O P */}
-            <div className='min-h-[31vw] w-full px-[2vw] pt-[4vw] bg-cor flex flex-col justify-start items-center text-white'>
+            <div className='min-h-[31vw] w-full px-[2vw] pt-[4vw] bg-cor flex xxs:hidden tabPt:flex flex-col justify-start items-center text-white'>
                 <div className='bg-white text-cor flex flex-row justify-between rounded-[0.4vw] shadow-cs1 py-[2.35vw] px-[7vw] w-[57vw]'>
                     <div className='text-[1.35vw] font-medium flex justify-center items-center'>Subscribe Newsletters</div>
                     <form className='border border-cor rounded-[0.3vw] p-[0.5vw]' onSubmit={handleClearInput} action="">
@@ -36,7 +36,7 @@ const Footer = () => {
                 </div>
                 <div className='flex flex-row justify-between items-center h-[2vw] w-[59vw] mt-[2.75vw]'>
                     <div className='flex flex-row justify-between items-center gap-[4vw] text-[0.95vw] font-semibold'>
-                        <div className='cursor-pointer' onClick={() => {navigate('/')}}>Home</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/ ')}}>Home</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/about')}}>About</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/social')}}>Social work</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>Gallery</div>
@@ -57,6 +57,55 @@ const Footer = () => {
                         <div>Terms of Service</div>
                         <div>Privacy Policy</div>
                     </div>
+                </div>
+            </div>
+
+            {/* M O B I L E */}
+            <div className='min-h-[80vw] w-full px-[2vw] pt-[4vw] bg-cor flex tabPt:hidden flex-col justify-start items-center text-white'>
+                <div className='flex flex-row justify-center items-center gap-[2vw]'>
+                    <img className='h-[8vw]' src={logo} />
+                    <div className='font-poppinsMedium text-[3.5vw]'>
+                        Meghna Sakore Bordikar
+                    </div>
+                </div>
+                <div className='w-full my-[4vw] px-[5vw]'>
+                    <div className='flex flex-row justify-between items-center gap-[4vw] text-[3vw] font-poppinsMedium'>
+                        <div className='cursor-pointer' onClick={() => {navigate('/ ')}}>Home</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/about')}}>About</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/social')}}>Social work</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>Gallery</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/press')}}>Blog</div>
+                    </div>
+                </div>
+                <div className='bg-white text-cor flex flex-col justify-between rounded-[1vw] shadow-cs1 py-[2.35vw] px-[5vw] w-[86vw]'>
+                    <div className='text-[2.5vw] font-poppinsMedium flex justify-center items-center'>Subscribe Newsletters</div>
+                    <form className='border border-cor rounded-[0.5vw] py-[1vw] px-[3vw] text-[2.5vw] w-full flex flex-row justify-between' onSubmit={handleClearInput} action="">
+                        <input 
+                            className='focus:outline-none text-[#2B3D51] placeholder:text-[#2B3D51]' 
+                            type='email' 
+                            placeholder='Enter your email'
+                            value={email} 
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                        <button className='bg-cor text-white px-[2vw] py-[1vw] rounded-[0.5vw]'>Subcribe Now</button>
+                    </form>
+                </div>
+                <div className='flex flex-row justify-between w-[60vw] py-[2.35vw] text-[3.5vw]'>
+                    <div>Terms of Service</div>
+                    <div>Privacy Policy</div>
+                </div>
+                <div className='flex flex-col justify-between items-center h-fit w-full mt-[2.75vw] gap-[2.35vw] text-[3vw]'>
+                    <div>Follow us</div>
+                    <div className='flex flex-row justify-between items-center gap-[2.5vw]'>
+                        <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/k7dRVumPPVobTUG7/"><img className='h-[6vw] bg-white rounded-full cursor-pointer hover:scale-[120%] transition duration-200' src={fb}/></a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/meghnabordikar/profilecard/?igsh=MXJxYzJqZnZ4ZWVmOA=="><img className='h-[6vw] bg-white rounded-full cursor-pointer hover:scale-[120%] transition duration-200' src={insta}/></a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@mlameghnabordikardidi?si=RPE6Veo_Jy4hi8t2"><img className='h-[6vw] bg-white rounded-full cursor-pointer hover:scale-[120%] transition duration-200' src={yt}/></a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://x.com/MeghnaBordikar?t=IaPNJd19XTgT4PBpPTxBiA&s=08"><img className='h-[6vw] bg-white rounded-full cursor-pointer hover:scale-[120%] transition duration-200' src={X}/></a>
+                    </div>
+                </div>
+                {/* <div className='h-[0.2vw] w-[59vw] mt-[1vw] bg-white bg-opacity-20'></div> */}
+                <div className='flex flex-row justify-center items-center w-full mt-[2.5vw] text-[3vw]'>
+                    <div className='opacity-70 text-start'>© 2022 ABC. All rights reserved.</div>
                 </div>
             </div>
         </div>

@@ -90,6 +90,16 @@ const UploadPicture = () => {
                 <button className="border border-black p-2 m-2" type="submit">Upload</button>
             </form>
             {message && <p>{message}</p>}
+
+            <div className="w-full h-60 border border-black gap-5 mx-5 flex flex-row overflow-x-auto">
+              <div className="h-full w-[23vw] bg-green-200 flex-shrink-0"></div>
+              <div className="h-full w-[23vw] bg-green-200 flex-shrink-0"></div>
+              <div className="h-full w-[23vw] bg-green-200 flex-shrink-0"></div>
+              <div className="h-full w-[23vw] bg-green-200 flex-shrink-0"></div>
+              <div className="h-full w-[23vw] bg-green-200 flex-shrink-0"></div>
+              <div className="h-full w-[23vw] bg-green-200 flex-shrink-0"></div>
+              <div className="h-full w-[23vw] bg-green-200 flex-shrink-0"></div>
+            </div>
         </div>
     )
 }
