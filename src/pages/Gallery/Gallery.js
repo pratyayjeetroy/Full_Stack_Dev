@@ -136,7 +136,7 @@ const Gallery = () => {
       </div>
 
       {/* M O B I L E */}
-      <div className='h-fit pt-[10vw] pb-[6.5vw] font-poppins flex tabPt:hidden flex-col justify-start items-center'>
+      <div className='h-fit min-h-[70vh] pt-[10vw] pb-[6.5vw] font-poppins flex tabPt:hidden flex-col justify-start items-center flex-grow'>
         <div className='bg-cbg2 pb-[2.5vw]'>
           <div className='pt-[7.5vw] px-[3vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
             A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
