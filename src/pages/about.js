@@ -13,7 +13,11 @@ import { useState, useNavigate } from "react";
 import { Link } from "react-router-dom";
 import Header from '../components/Header/Header.js';
 import Footer from '../components/Footer/Footer.js'
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../components/translation.js';
 const About = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
   useEffect(() => {
       window.scrollTo(0, 0); // Scroll to the top of the page
   }, []);
@@ -29,8 +33,7 @@ const About = () => {
       
       <div className={styles.namecontainer}>
         <div className={styles.rectangle}>
-          About Meghna Dipak Sakore Bordikar
-        </div>
+        {t.about}        </div>
         <div className={styles.imagelogo}>
           <img src={client} alt="client" className={styles.client} />
         </div>
@@ -41,8 +44,7 @@ const About = () => {
         </div>
         <div className={styles.descContainer}>
           <div className={styles.head}>
-            A Visionary Leader and a True Changemaker
-          </div>
+          {t.visionaryLeader}          </div>
           <div className={styles.description}>
             Mrs. Meghna Dipak Sakore Bordikar is one of the strongest women
             politicians in Marathwada. Representing Jintur, Parbhani in the 2019

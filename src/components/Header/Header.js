@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from "react-router-dom";
 import logo from "../../images/header_logo.png";
+import { useLanguage } from '../../context/LanguageContext';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -9,6 +10,11 @@ const Header = () => {
   const [isMenuVisible, setIsMenuVisible] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const absoluteDivRef = useRef(null);
+  const { language, changeLanguage } = useLanguage();
+
+  const handleLanguageChange = (e) => {
+    changeLanguage(e.target.value);
+  };
 
   const toggleMenu = () => {
     setIsMenuVisible((prev) => !prev);
@@ -96,10 +102,11 @@ const Header = () => {
             <select
               className="bg-transparent text-cor h-[2.25vw] w-[3.5vw] pl-[0.5vw] pr-[1vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-sm focus:outline-none z-[5] cursor-pointer"
               style={{ WebkitAppearance: "none" }}
-              defaultValue="EN"
+              defaultValue="EN" value={language} onChange={handleLanguageChange}
             >
-              <option value="ENGLISH">EN</option>
-              <option value="HINDI">HIN</option>
+              <option value="en">English</option>
+        <option value="mr">Marathi</option>
+        <option value="hi">Hindi</option>
             </select>
             <svg className="h-[1.5vw] w-[1.5vw] absolute top-1/2 -translate-y-1/2 left-[50%]" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15" fill="none">
               <path d="M7.51666 9.21084L4.46222 6.21539L4.79107 5.88006L7.51018 8.54666L10.1768 5.82756L10.5121 6.15641L7.51666 9.21084Z" fill="#E85112"/>
