@@ -93,27 +93,27 @@ const Header = () => {
         </div>
         <div className="h-[2.75vw] flex flex-row items-center justify-between gap-[2vw]">
           <div className="h-full bg-white flex flex-row items-center justify-between px-[1vw] py-[0.2vw] rounded-full">
-            <input className="text-black text-[0.9vw] focus:outline-none placeholder-black" placeholder="Search"/>
+            <input className="text-black text-[0.9vw] w-[4vw] placeholder-black" placeholder="Search"/>
             <svg className="h-[1vw] w-[1vw]" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M15.1441 15.2725L9.94642 10.1563C9.44716 10.5531 8.87302 10.8602 8.22399 11.0776C7.57495 11.2949 6.92259 11.4036 6.2669 11.4036C4.66794 11.4036 3.31462 10.8872 2.20694 9.85454C1.09925 8.82123 0.54541 7.55908 0.54541 6.06811C0.54541 4.57713 1.09859 3.31437 2.20494 2.27981C3.31196 1.24464 4.66462 0.727051 6.2629 0.727051C7.86186 0.727051 9.21584 1.24371 10.3249 2.27702C11.4339 3.31033 11.9884 4.5731 11.9884 6.06531C11.9884 6.71237 11.8656 7.33863 11.6199 7.94409C11.3736 8.54955 11.0508 9.06744 10.6514 9.49778L16 14.4127L15.1441 15.2725ZM6.2669 10.4712C7.59159 10.4712 8.71026 10.0458 9.6229 9.19506C10.5349 8.34431 10.9909 7.30075 10.9909 6.06438C10.9909 4.82863 10.5349 3.78538 9.6229 2.93464C8.71093 2.08389 7.59259 1.65852 6.2679 1.65852C4.9432 1.65852 3.82453 2.08389 2.91189 2.93464C1.99991 3.78538 1.54392 4.82863 1.54392 6.06438C1.54392 7.30013 1.99991 8.34338 2.91189 9.19412C3.82387 10.0449 4.9422 10.4712 6.2669 10.4712Z" fill="#E85112"/>
             </svg>
           </div>
-          <div className="flex flex-col items-center relative bg-white rounded-sm">
+          <div className="flex flex-col items-center relative bg-white rounded-[0.25vw]">
             <select
-              className="bg-transparent text-cor h-[2.25vw] w-[3.5vw] pl-[0.5vw] pr-[1vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-sm focus:outline-none z-[5] cursor-pointer"
+              className="bg-transparent text-cor h-[2.25vw] w-[6vw] pl-[0.5vw] pr-[1vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-sm focus:outline-none z-[5] cursor-pointer"
               style={{ WebkitAppearance: "none" }}
-              defaultValue="EN" value={language} onChange={handleLanguageChange}
+              defaultValue="en" value={language} onChange={handleLanguageChange}
             >
               <option value="en">English</option>
-        <option value="mr">Marathi</option>
-        <option value="hi">Hindi</option>
+              <option value="mr">Marathi</option>
+              <option value="hi">Hindi</option>
             </select>
-            <svg className="h-[1.5vw] w-[1.5vw] absolute top-1/2 -translate-y-1/2 left-[50%]" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15" fill="none">
+            <svg className="h-[1.85vw] w-[1.85vw] absolute top-1/2 -translate-y-1/2 right-0" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15" fill="none">
               <path d="M7.51666 9.21084L4.46222 6.21539L4.79107 5.88006L7.51018 8.54666L10.1768 5.82756L10.5121 6.15641L7.51666 9.21084Z" fill="#E85112"/>
             </svg>
           </div>
           <div 
-            className="bg-white text-cor text-center h-[2.25vw] w-[7vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer"
+            className="bg-white text-cor text-center h-[2.25vw] w-[7vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-[0.25vw] focus:outline-none cursor-pointer"
             onClick={() => navigate("/contact")}
           >
             CONTACT
