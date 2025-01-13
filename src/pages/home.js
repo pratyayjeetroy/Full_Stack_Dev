@@ -26,127 +26,120 @@ import i_9 from "../images/n_20.jpg";
 import i_10 from "../images/n_21.jpg";
 import i_11 from "../images/n_23.jpg";
 import i_12 from "../images/n_24.jpg";
-
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../components/translation.js';
 
 
 
 
 const Home = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
   useEffect(() => {
       window.scrollTo(0, 0); // Scroll to the top of the page
   }, []);
 
   const cards = [
     {
-      title: "Boosted Local Economies",
-      description:
-        "Infrastructure projects like roads and electrification helped local businesses thrive, increasing employment and fostering economic growth in rural areas.",
+      title: translations[language].cards.boosted_local_economies.title,
+      description: translations[language].cards.boosted_local_economies.description,
     },
     {
-      title: "Sustainable Practices Adoption",
-      description:
-        "Led environmental conservation efforts that improved natural resources and promoted eco-friendly practices in local communities, ensuring long-term sustainability.",
+      title: translations[language].cards.sustainable_practices_adoption.title,
+      description: translations[language].cards.sustainable_practices_adoption.description,
     },
     {
-      title: "Leadership Development",
-      description:
-        "Enabled the rise of local leaders, especially women and youth, who now play key roles in decision-making and community improvement, creating a culture of leadership and innovation.",
+      title: translations[language].cards.leadership_development.title,
+      description: translations[language].cards.leadership_development.description,
     },
     {
-      title: "Resilient Infrastructure",
-      description:
-        "Focused on building durable infrastructure that withstands environmental challenges, ensuring long-term benefits and preparedness for future growth.",
+      title: translations[language].cards.resilient_infrastructure.title,
+      description: translations[language].cards.resilient_infrastructure.description,
     },
     {
-      title: "Increased Civic Engagement",
-      description:
-        "Encouraged active participation in governance, creating a more informed and involved citizenry that takes responsibility for community development.",
+      title: translations[language].cards.increased_civic_engagement.title,
+      description: translations[language].cards.increased_civic_engagement.description,
     },
     {
-      title: "Strengthened Social Harmony",
-      description:
-        "She promoted inclusive programs, fostering dialogue and understanding, bridging divides, and addressing social issues which created platforms leading to unity and mutual respect.",
-    },
+      title: translations[language].cards.strengthened_social_harmony.title,
+      description: translations[language].cards.strengthened_social_harmony.description,
+    }
   ];
 
   const cardData = [
     [
       {
         year: "2000s",
-        title: "Early Years in Politics",
-        description:
-          "Inspired by her father, Shri Ramprasad Bordikar, Meghna Bordikar begins her journey in public service, engaging in local community activities and understanding the political landscape. These experiences shaped her vision for grassroots development.",
+        title: t.cardData.y2000.title,
+        description:t.cardData.y2000.description,
         image: i_2000,
       },
       {
         year: "2010",
-        title: "Local Body Elections",
-        description:
-          "Meghna contests in local body elections and is elected as the group leader of the Parbhani Zilla Parishad, marking her official entry into politics. This milestone marked the beginning of her impactful leadership.",
+        title: t.cardData.y2010.title,
+        description:t.cardData.y2010.description,
         image: i_2001,
       },
       {
         year: "2011",
-        title: "Kranti Jyoti Jagaran Abhiyan",
-        description:
-          "Initiates the cleanliness campaign, encouraging community participation in maintaining hygiene and sanitation. The campaign emphasizes the importance of sustainable practices and fostering a collective responsibility for a cleaner environment.",
+        title: t.cardData.y2011.title,
+        description:t.cardData.y2011.description,
         image: i_3,
       },
       {
         year: "2015",
-        title: "Water Conservation Initiatives",
+        title: t.cardData.y2015.title,
         description:
-          "Launches various programs focused on sustainable water management, earning her the title of 'Jal Mitra' for her dedication to environmental conservation. Her efforts inspire eco-friendly practices, securing clean water for the future.",
+        t.cardData.y2015.description,
         image: i_4,
       },
       {
         year: "2016",
-        title: "Women and Youth Empowerment",
+        title:  t.cardData.y2016.title,
         description:
-          "Begins implementing educational programs and skill development workshops aimed at empowering women and youth in Parbhani. These initiatives foster self-reliance and open avenues for better livelihoods.",
-        image: i_5,
+        t.cardData.y2016.description,
+                image: i_5,
       },
       {
         year: "2017",
-        title: "Public Sanitation Projects",
+        title:  t.cardData.y2017.title,
         description:
-          "Before-and-after photos of public toilet facilities constructed under her initiative, highlighting the improvements made. The transformation showcases enhanced hygiene, accessibility, and overall community well-being.",
-        image: i_6,
+        t.cardData.y2017.description,        image: i_6,
       },
       {
         year: "2018",
-        title: "Launch of Water Conservation Drive",
-        description: "Meghna Bordikar initiated a large-scale water conservation campaign in Jintur, focusing on rainwater harvesting and restoring traditional water reservoirs.",
-        image: i_7,
+        title: t.cardData.y2018.title,
+        description:
+        t.cardData.y2018.description,  
+              image: i_7,
       },
       {
         year: "2019",
-        title: "Victory in Assembly Elections",
-        description: "Meghna Bordikar won her first term as MLA from Jintur constituency, defeating NCP’s Vijay Manikrao Bhamale with a development-focused agenda.",
-        image: i_8,
+        title: t.cardData.y2019.title,
+        description:
+        t.cardData.y2019.description,         image: i_8,
       },
       {
         year: "2020",
-        title: "Farmer Support Schemes",
-        description: "Bordikar launched initiatives to provide subsidized loans and improved irrigation facilities for farmers, boosting agricultural productivity in the region.",
-        image: i_9,
+        title: t.cardData.y2020.title,
+        description:t.cardData.y2020.description,        image: i_9,
       },
       {
         year: "2021",
-        title: "Women's Empowerment Programs",
-        description: "She introduced skill development workshops for women, empowering them to become financially independent and start small businesses.",
+        title: t.cardData.y2021.title,
+        description: t.cardData.y2021.description,
         image: i_10,
       },
       {
         year: "2023",
-        title: "Inauguration of Smart Village Project",
-        description: "Under her leadership, the first smart village in Jintur was established, incorporating modern infrastructure and digital facilities for rural development.",
+        title: t.cardData.y2023.title,
+        description: t.cardData.y2023.description,
         image: i_11,
       },
       {
         year: "2024",
-        title: " Appointment as Minister of State",
-        description: "Meghna Bordikar was appointed as Maharashtra's Minister of State, focusing on Public Health, Women & Child Development, and Water Supply portfolios.",
+        title: t.cardData.y2024.title,
+        description: t.cardData.y2024.description,
         image: i_12,
       },
     ],
@@ -246,13 +239,13 @@ const Home = () => {
 
         {/* Main Content */}
         <div className={styles.overlayText}>
-          "Meghna Didi: Transforming Lives, Empowering Communities"
+          "{t.home_tagline}"
         </div>
       </div>
       <div className={styles.midcontainer}>
         <div className={styles.namecontainer}>
           <div className={styles.rectangle}>
-            Driving Change Across Key Areas
+            {t.home}
           </div>
           <div className={styles.imagelogo}>
             <img src={client} alt="client" className={styles.client} />
@@ -263,33 +256,21 @@ const Home = () => {
             <div className={styles.content}>
               <ul>
                 <li>
-                  <span> Education:</span>
-                   Empowering underprivileged students with access to quality
-                  education by distributing learning materials, promoting higher
-                  education opportunities, and reducing dropout rates.
+                  <span> {t.education}</span>
+                   {t.education_desc}
                 </li>
                 <li>
-                  <span>Women Empowerment:</span> Strengthening women’s role in
-                  decision-making, providing vocational training, fostering
-                  financial independence, and ensuring their active
-                  participation in society.
+                  <span>{t.womenE}</span> {t.womenE_desc}
                 </li>
                 <li>
-                  <span>Youth Development:</span> Creating skill-building
-                  programs, reducing unemployment, and encouraging youth to
-                  contribute to community welfare and nation-building.
+                  <span>{t.youth}</span> {t.youth_dev}
                 </li>
                 <li>
-                  <span>Environmental Conservation:</span> Leading water
-                  conservation efforts, organizing plantation drives, and
-                  promoting sustainable practices in agriculture and waste
-                  management.
+                  <span>{t.env_cons}</span> {t.env_cons_desc}
                 </li>
                 <li>
-                  <span>Farmer Welfare:</span>
-                  Supporting farmers with subsidized loans, sustainable farming
-                  techniques, and advocating long-term policies to address
-                  agricultural challenges effectively.
+                  <span>{t.farmer}</span>
+                  {t.farmer_desc}
                 </li>
               </ul>
             </div>
@@ -303,7 +284,7 @@ const Home = () => {
         <div className={styles.carouselheading}>
           <div className={styles.namecontainer}>
             <div className={styles.rectangle}>
-              Years of Service and Growth : Journey{" "}
+              {t.home2}
             </div>
             <div className={styles.imagelogo}>
               <img src={client} alt="client" className={styles.client} />
@@ -389,7 +370,7 @@ const Home = () => {
       </div>
       <div className={styles.midcontainer}>
         <div className={styles.namecontainer}>
-          <div className={styles.rectangle}>Legacy of Positive Change</div>
+          <div className={styles.rectangle}>{t.home3}</div>
           <div className={styles.imagelogo}>
             <img src={client} alt="client" className={styles.client} />
           </div>
