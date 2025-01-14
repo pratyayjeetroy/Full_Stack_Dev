@@ -23,6 +23,8 @@ module.exports = {
         cor: '#E85112',
         cbg2: '#FCF8F7',
         cbg3: '#F6F6F6',
+        cbg4: '#F5F5F5',
+        cbg5: '#A3A3A3',
       },
       boxShadow: {
         'cs1': '2px 4px 4px 0px rgba(0, 0, 0, 0.25)',
