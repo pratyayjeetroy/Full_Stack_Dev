@@ -46,19 +46,7 @@ const About = () => {
           <div className={styles.head}>
           {t.visionaryLeader}          </div>
           <div className={styles.description}>
-            Mrs. Meghna Dipak Sakore Bordikar is one of the strongest women
-            politicians in Marathwada. Representing Jintur, Parbhani in the 2019
-            Maharashtra Legislative Assembly elections, she secured her victory
-            with a margin of 3,717 votes. Known as "Didi" by her constituents,
-            she is a problem-solver with a clear vision for societal welfare.
-            Her commitment ensures that no family in Parbhani is wronged. During
-            her tenure as a member of the Parbhani Zilla Parishad, she
-            spearheaded several impactful initiatives such as subsidized loans
-            for farmers, maintaining fertilizer reserves, and directing
-            resources towards water sector improvement, sustainable irrigation,
-            and agricultural development. Her two-decade-long record of public
-            service highlights her unwavering dedication to the people of
-            Parbhani.{" "}
+            {t.aboutdesc1}{" "}
           </div>
           <div className={styles.socialmedia}>
             <div className={styles.socialIcons}>
@@ -98,52 +86,35 @@ const About = () => {
       {/* Updated container2 */}
       <div className={styles.middlesec}>
         <div className={styles.container2}>
-          <div className={styles.superhead}>Background</div>
-          <div className={styles.head2}>A Legacy of Leadership and Service</div>
+          <div className={styles.superhead}>{t.about_background}</div>
+          <div className={styles.head2}>{t.about_legacy}</div>
           <div className={styles.description2}>
-            Mrs. Meghna Bordikar-Sakore was born into a political family. Her
-            father, Shri Ramprasad Bordikar, was a Member of the Legislative
-            Assembly, giving her invaluable exposure to the field of politics.
-            However, her initial career aspirations lay elsewhere. It was her
-            strong desire to serve society that drew her to public life. She
-            began her journey in local body elections, becoming the group leader
-            of the Zilla Parishad. Balancing her political responsibilities with
-            her personal life, she draws unwavering support from her husband,
-            Mr. Deepak Sakore, an IPS officer, and their two children.
+            {t.about_desc2}
           </div>
         </div>
       </div>
       <div className={styles.lowermiddle}>
-        <div className={styles.head3}>Her Beliefs</div>
+        <div className={styles.head3}>{t.belief}</div>
         <div className={styles.head4}>
-          “Politics is a medium for public service, and I am forever committed
-          to serving the people.”
+          “{t.about_tag}”
         </div>
         <div className={styles.description3}>
           <p>
-            Mrs. Meghna Bordikar was inspired by her father, Shri Ramprasad
-            Bordikar, whose political and social contributions shaped her belief
-            in the power of community welfare. She envisions a Parbhani where:
+            {t.about_p1}
           </p>
           <ul>
             <li>
-              Youth and women have access to modern education and skill
-              development.
+              {t.about_li1}
             </li>
             <li>
-              Residents can find quality jobs without leaving the district.
+              {t.about_li2}
             </li>
             <li>
-              Smart city planning, healthcare, and sustainable infrastructure
-              enhance the quality of life.
+              {t.about_li3}
             </li>
           </ul>
           <p>
-            Her efforts are focused on improving education, environmental
-            health, employment opportunities, and women empowerment. For Mrs.
-            Bordikar, the path of development is indispensable, and she
-            prioritizes industrial growth, water management, and sustainable
-            progress in the district.
+           {t.about_p2}
           </p>
         </div>
         <div className={styles.teamimage}>
@@ -153,30 +124,28 @@ const About = () => {
       <div className={styles.lower}>
       <div className={styles.desclower}>
         <div className={styles.content}>
-      <div className={styles.head3}>Major Contributions</div>
+      <div className={styles.head3}>{t.contributions_heading}</div>
       <p>
-      Mrs. Meghna Bordikar’s impactful initiatives include:
-    </p>
+{t.contributions_intro}    </p>
     <ul>
       <li>
-        <span style={{ fontWeight: 500 }}>Cleanliness Drives:</span> Initiated public toilet construction and the Kranti Jyoti Jagran Abhiyan to encourage cleanliness since 2011.
+        <span style={{ fontWeight: 600 }}>{t.Cleanliness_Drives}:</span>{t.Cleanliness_Drives_desc} 
       </li>
       <li>
-        <span style={{ fontWeight: 500 }}>Water Conservation:</span> Known as ‘Jal Mitra,’ she actively promotes environmental and water conservation efforts.
+        <span style={{ fontWeight: 600 }}>{t.Water_Conservation}:</span>{t.water_cons_desc}
       </li>
       <li>
-        <span style={{ fontWeight: 500 }}>Women and Youth Empowerment:</span> Tackled unemployment through education and empowerment programs.
+        <span style={{ fontWeight: 600 }}>{t.WomenandYouthEmpowerment}:</span>{t.WomenandYouthEmpowerment_desc}
       </li>
       <li>
-        <span style={{ fontWeight: 500 }}>Addiction Recovery:</span> Led campaigns to combat addiction in rural communities.
+        <span style={{ fontWeight: 600 }}>{t.Addiction_Recovery}:</span> {t.Addiction_Recovery_desc}
       </li>
       <li>
-        <span style={{ fontWeight: 500 }}>Community Engagement:</span> Lived in villages to understand and resolve grassroots issues directly.
+        <span style={{ fontWeight: 600 }}>{t.Community_Engagement}:</span> {t.Community_Engagement_desc}
       </li>
     </ul>
-    <p>
-      Her environmentalist mindset and passion for plantation have made her a respected leader who prioritizes both societal and ecological well-being.
-    </p>
+    <p style={{marginTop:"2%"}}>
+{t.about_last}    </p>
       </div>
       </div>
       <div className={styles.imagelower}>

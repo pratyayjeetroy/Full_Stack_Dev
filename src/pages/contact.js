@@ -13,8 +13,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMapMarkerAlt, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import Header from '../components/Header/Header.js';
 import Footer from '../components/Footer/Footer.js'
-
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../components/translation.js';
 const Contact = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
   useEffect(() => {
       window.scrollTo(0, 0); // Scroll to the top of the page
   }, []);
@@ -68,16 +71,14 @@ const Contact = () => {
           <img src={client} alt="client" className={styles.client} />
         </div>
         <div className={styles.formContainer}>
-          <h2 className={styles.title}>Keep In Touch</h2>
+          <h2 className={styles.title}>{t.ctitle}</h2>
           <p className={styles.subtitle}>
-            We prioritize responding to your inquiries promptly to ensure you
-            receive the assistance you need in a timely manner.
-          </p>
+           {t.csubtitle}          </p>
           <form className={styles.form}>
             <input
               type="text"
               name="name"
-              placeholder="Name"
+              placeholder={t.namePlaceholder}
               className={styles.input}
             //   value={formData.name}
             //   onChange={handleInputChange}
@@ -86,7 +87,7 @@ const Contact = () => {
             <input
               type="email"
               name="email"
-              placeholder="Email"
+              placeholder={t.emailPlaceholder}
               className={styles.input}
             //   value={formData.email}
             //   onChange={handleInputChange}
@@ -95,7 +96,7 @@ const Contact = () => {
             <input
               type="tel"
               name="phone"
-              placeholder="Phone (+91)"
+              placeholder={t.phonePlaceholder}
               className={styles.input}
             //   value={formData.phone}
             //   onChange={handleInputChange}
@@ -103,34 +104,30 @@ const Contact = () => {
             />
             <textarea
               name="message"
-              placeholder="Message"
+              placeholder={t.messagePlaceholder}
               className={styles.textarea}
             //   value={formData.message}
             //   onChange={handleInputChange}
               required
             />
             <button type="submit" className={styles.button}>
-              Send Message
+              {t.SendMessage}
             </button>
           </form>
         </div>
       </div>
       <div className={styles.container2}>
-        <div className={styles.head1}>Get in Touch with Meghna Bordikar</div>
+        <div className={styles.head1}>{t.c_tag}</div>
         <div className={styles.head2}>
-        We'd Love to Hear from You!
-
+{t.c_tag2}
         </div>
         <div className={styles.head3}>
-        Together, let's work on innovative solutions and initiatives to bring growth and prosperity to our constituency. Reach out and make your voice heard!
-        </div>
+{t.c_tag3}        </div>
         {/* Contact Information */}
         <div className={styles.contactItem}>
           <FontAwesomeIcon icon={faMapMarkerAlt} className={styles.ficon} />
           <div className={styles.location}>
-          Pratap nagar, old Pedgaon Road,
-Parbhani, Maharastra, India.
-Pin-Code:431401
+          {t.c_loc}
           </div>
         </div>
         
@@ -139,7 +136,7 @@ Pin-Code:431401
           <div className={styles.location}>meghana.bordikar@gmail.com</div>
         </div>
         <div className={styles.contactItem}>
-          <div className={styles.location}>connect with me</div>
+          <div className={styles.location}>{t.c_connect}</div>
           <div className={styles.socialmedia}>
             <div className={styles.socialIcons}>
               <a

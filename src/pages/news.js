@@ -22,7 +22,8 @@ import daughter from "../images/daughter.jpg";
 import interview from "../images/interview2.jpg";
 
 
-
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../components/translation.js';
 
 
 import "slick-carousel/slick/slick.css";
@@ -34,10 +35,14 @@ import Header from '../components/Header/Header.js';
 import Footer from '../components/Footer/Footer.js'
 
 const News = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+  // console.log("//////////////////:",language);
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [visiblePopupIndex, setVisiblePopupIndex] = useState(null);
     const [originalHeight, setOriginalHeight] = useState("auto"); // Default height
     const [isMobile, setIsMobile] = useState(false); // Track mobile view
+    
     
     useEffect(() => {
         window.scrollTo(0, 0); // Scroll to the top of the page
@@ -115,6 +120,7 @@ const News = () => {
         ],
       
       };
+      
       
   const renderContent = () => {
     return (content[selectedCategory] || []).map((item, index) => (
@@ -227,9 +233,7 @@ const News = () => {
     <div className={styles.container} >
       {/* Header Section */}
       <div className={styles.header}>
-          A glimpse into the impactful journey of Meghna Bordikar—her initiatives,
-          community interactions, and milestones. Use the filters below to explore
-          moments that resonate with progress and purpose.
+          {t.press_header}
       </div>
 
       {/* Filter Section */}
@@ -250,8 +254,7 @@ const News = () => {
             className={`${styles.button} ${selectedCategory === category ? styles.active : ""}`}
             onClick={() => setSelectedCategory(category)}
           >
-            {category}
-          </button>
+ {t[category] || category}     </button>
         ))}
       </div>
 

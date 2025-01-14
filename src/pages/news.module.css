@@ -43,7 +43,7 @@ background-color: #FCF8F7;
         gap: 1.5vw;
         flex-wrap: wrap;
         margin-bottom: 2.5vw;
-        justify-content: center;
+        /* justify-content: center; */
         background-color: #FCF8F7;
         padding-top: 2vw;
         padding-bottom: 1vw;
