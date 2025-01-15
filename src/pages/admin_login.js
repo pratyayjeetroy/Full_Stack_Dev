@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import axios from "axios";
 import styles from "./admin_login.module.css";
 import { useNavigate } from "react-router-dom";
- 
+import admin from "../images/admin.png";
+import logo from "../images/header_logo.png";
+import Header from '../components/Header/Header.js';
+import Footer from "../components/Footer/Footer.js";
+
  
 const LoginPage = () => {
   const [email, setEmail] = useState("");
@@ -35,11 +39,13 @@ const LoginPage = () => {
   };
  
   return (
+    <div className={styles.outer}>
+      <Header/>
     <div className={styles.container}>
       {/* Left Section */}
       <div className={styles.imageSection}>
         <img
-          src="path_to_your_image.jpg"
+          src={admin}
           alt="Celebration"
           className={styles.image}
         />
@@ -49,11 +55,11 @@ const LoginPage = () => {
       <div className={styles.formSection}>
         <div className={styles.logo}>
           <img
-            src="path_to_logo.png"
+            src={logo}
             alt="Logo"
             className={styles.logoImage}
           />
-          <h2>Meghna Sakore Bordikar</h2>
+          <div className={styles.namem}>Meghna Sakore Bordikar</div>
         </div>
         <h3 className={styles.formHeading}>Admin Credentials</h3>
         <form className={styles.form} onSubmit={handleSubmit}>
@@ -83,6 +89,8 @@ const LoginPage = () => {
           </button>
         </form>
       </div>
+    </div>
+    <Footer/>
     </div>
   );
 };

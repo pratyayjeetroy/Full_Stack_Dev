@@ -1,46 +1,53 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import styles from './UploadEvent.module.css';
 
 const UploadEvent = () => {
-  const [images, setImages] = useState([]);  // Array for storing selected images
-  const [additionalImageFields, setAdditionalImageFields] = useState([]); // Additional image fields
-  const [coverImage, setCoverImage] = useState(null);  // For storing the cover image
+  const [images, setImages] = useState([]);
+  const [additionalImageFields, setAdditionalImageFields] = useState([]);
+  const [coverImage, setCoverImage] = useState(null);
 
   const handleAddImageField = () => {
     setAdditionalImageFields([...additionalImageFields, additionalImageFields.length + 1]);
   };
 
   const handleAdditionalImageChange = (e, index) => {
-    const files = [...images];  // Create a copy of the current images array
-    files[index] = e.target.files[0];  // Update the specific index with the selected image
-    setImages(files);  // Set the updated images array
+    const files = [...images];
+    files[index] = e.target.files[0];
+    setImages(files);
   };
 
-  // Handle multiple file input change
   const handleFileChange = (e) => {
-    const selectedFiles = [...e.target.files];
-    setImages((prevImages) => [...prevImages, ...selectedFiles]);  // Append new files to the existing images
+    const selectedFiles = Array.from(e.target.files); // Convert FileList to array
+    setImages((prevImages) => [...prevImages, ...selectedFiles]); // Append new files to the existing images array
   };
+
+  // Log images whenever the state changes
+  useEffect(() => {
+    console.log('Updated images:', images);
+  }, [images]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+  
     const formData = new FormData();
     formData.append('name', e.target.name.value);
     formData.append('date', e.target.date.value);
     formData.append('location', e.target.location.value);
     formData.append('content', e.target.content.value);
-
+  
     // Append all selected images to FormData
-    images.forEach((image) => formData.append('images', image));
-
-    formData.append('coverImage', coverImage);
-
-    console.log(formData);  // For debugging to check the formData contents
-
+    images.forEach((image, index) => {
+      formData.append(`images[${index}]`, image); // Append image with index
+    });
+  
+    // Append cover image separately
+    if (coverImage) {
+      formData.append('coverImage', coverImage); // Ensure correct name 'coverImage'
+    }
+  
     try {
-      await axios.post('http://localhost:4000/add-event', formData, {
+      await axios.post('http://localhost:5010/upload/add-event', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       alert('Event uploaded successfully!');
@@ -48,13 +55,9 @@ const UploadEvent = () => {
       console.error(error);
       alert('Failed to upload event');
     }
-
-    // Debugging: log FormData contents
-    console.log('FormData contents:');
-    for (let [key, value] of formData.entries()) {
-      console.log(`${key}:`, value);
-    }
   };
+  
+  
 
   return (
     <div className={styles.container}>
@@ -81,7 +84,6 @@ const UploadEvent = () => {
             className={styles.fileInput}
           />
 
-          {/* Render additional image input fields */}
           {additionalImageFields.map((_, index) => (
             <input
               key={index}
