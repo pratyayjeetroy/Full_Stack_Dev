@@ -1,12 +1,16 @@
 import React, { useState } from "react";
+import { useLanguage } from '../../context/LanguageContext';
+import translations from '../../components/translation.js';
 import DatePicker from "react-datepicker";
-import DateTime from "react-datetime"
+import DateTime from "react-datetime";
 import "react-datepicker/dist/react-datepicker.css";
 import Header from '../../components/Header/Header.js'
 import Footer from '../../components/Footer/Footer.js'
 import calendar from '../../images/calender.png'
 
 const UploadPicture = () => {
+    const { language } = useLanguage();
+    const t = translations[language];
     const [file, setFile] = useState(null);
     const [date, setDate] = useState("");
     const [categories, setCategories] = useState([]);
@@ -133,7 +137,7 @@ const UploadPicture = () => {
             <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]">
               <div className='bg-cbg2 px-[3vw]'>
                 <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
-                  A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
+                  {t.gallery_upload_header}
                 </div>
                 <div className='w-full mb-[2vw] border-b-2 border-[#D0CCCB]'></div>
               </div>
@@ -222,7 +226,7 @@ const UploadPicture = () => {
             <div className="flex tabPt:hidden flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[4vw]">
               <div className='bg-cbg2 px-[5vw]'>
                 <div className='pt-[7.5vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
-                  A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
+                  {t.gallery_upload_header}
                 </div>
                 <div className='w-full mb-[2vw] border-b-2 border-[#D0CCCB]'></div>
               </div>
