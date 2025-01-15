@@ -128,7 +128,7 @@ const Gallery = () => {
                 key={image.id}
                 src={`http://localhost:5050${image.path}`}
                 alt={image.date}
-                className="h-[22vw] w-full rounded-none transition-transform duration-300 ease-in-out hover:scale-110 cursor-pointer"
+                className="h-[22vw] w-full transition-transform duration-300 ease-in-out hover:scale-110 cursor-pointer rounded-[1vw]"
                 onClick={() => setSelectedImage(`http://localhost:5050${image.path}`)}
               />
             ))}
@@ -225,7 +225,7 @@ const Gallery = () => {
               <img
                 src={`http://localhost:5050${image.path}`}
                 alt={image.date}
-                className="h-[30vw] w-full rounded-none transition-transform duration-300 ease-in-out hover:"
+                className="h-[30vw] w-full transition-transform duration-300 ease-in-out rounded-[1vw]"
                 onClick={() => setSelectedImage(`http://localhost:5050${image.path}`)}
               />
             ))}
