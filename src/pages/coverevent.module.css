@@ -1,0 +1,106 @@
+.container {
+    position: relative;
+    text-align: center;
+    background-image: url('../images/event.png'); /* Add your image path */
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-top: 6%;
+    height:75vh;
+    
+  }
+  .overlayText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 165, 0, 0.8);
+    padding: 1.526vw 2.65vw;
+   
+    background: rgba(0, 0, 0, 0.4);
+  height: fit-content;
+    backdrop-filter: blur(50px);
+    max-width: 50%;
+    color: #FFF;
+
+text-align: center;
+font-family: Poppins;
+font-size: 2.5vw;
+font-style: normal;
+font-weight: 600;
+line-height:  155%;
+letter-spacing: 1.2px;
+  }
+  .eventhead{
+    color: #FFF;
+
+text-align: center;
+font-family: Poppins;
+font-size: 1.55vw;
+font-style: normal;
+font-weight: 500;
+line-height: 172.222% ;
+letter-spacing: 1.08px;
+text-transform: capitalize;
+  }
+  .eventhead2{
+    color: #FFF;
+font-family: Poppins;
+font-size: 2.25vw;
+font-style: normal;
+font-weight: 700;
+line-height: 62px;
+letter-spacing: 1.32px;
+text-transform: capitalize;
+  }
+  .nextcontainer{
+    display:flex;
+    margin-top: 2%;
+  }
+  .sec1{
+    width:30%;
+
+  }
+  .con2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .datecontainer {
+    font-family: 'Arial, sans-serif';
+    max-width: 400px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .heading {
+    margin-bottom: 20px;
+  }
+  
+  .inputGroup {
+    margin-bottom: 10px;
+  }
+  
+  .input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  
+  .button {
+    padding: 10px 20px;
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  

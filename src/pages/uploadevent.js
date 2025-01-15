@@ -1,120 +1,375 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import styles from './UploadEvent.module.css';
+import React, { useState } from "react";
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../components/translation.js';
+import DatePicker from "react-datepicker";
+import DateTime from "react-datetime";
+import "react-datepicker/dist/react-datepicker.css";
+import Header from '../components/Header/Header.js';
+import Footer from '../components/Footer/Footer.js'
+import calendar from '../images/calender.png'
 
 const UploadEvent = () => {
-  const [images, setImages] = useState([]);
-  const [additionalImageFields, setAdditionalImageFields] = useState([]);
+  const { language } = useLanguage();
+  const t = translations[language];
+  const [file, setFile] = useState(null);
+  const [date, setDate] = useState("");
+  const [categories, setCategories] = useState([]);
+  const [message, setMessage] = useState("");
+  const [imagePath, setImagePath] = useState("");
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [eventName, setEventName] = useState("");
+  const [location, setLocation] = useState("");
+  const [content, setContent] = useState("");
   const [coverImage, setCoverImage] = useState(null);
-
-  const handleAddImageField = () => {
-    setAdditionalImageFields([...additionalImageFields, additionalImageFields.length + 1]);
+  const today = new Date();
+  const [files, setFiles] = useState([]);
+  const handleCoverImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file && file.type.startsWith("image/")) {
+      setCoverImage(file);
+    } else {
+      setMessage("Please upload a valid image file for cover image.");
+    }
   };
 
-  const handleAdditionalImageChange = (e, index) => {
-    const files = [...images];
-    files[index] = e.target.files[0];
-    setImages(files);
+  const selectDateHandler = (date) => {
+    setSelectedDate(date);
+    console.log("Selected Date:", date);
+  };
+
+  const categoryAbbreviations = {
+    "Social Welfare": "sw",
+    "Education": "ed",
+    "Rural Development": "rd",
+    "Youth Development": "yd",
+    "Women Empowerment": "we"
   };
 
   const handleFileChange = (e) => {
-    const selectedFiles = Array.from(e.target.files); // Convert FileList to array
-    setImages((prevImages) => [...prevImages, ...selectedFiles]); // Append new files to the existing images array
+    const selectedFiles = Array.from(e.target.files);
+    const validFiles = selectedFiles.filter(file => file.type.startsWith("image/"));
+    
+    if (validFiles.length !== selectedFiles.length) {
+      setMessage("Please upload only image files.");
+    } else {
+      setMessage(""); // Clear the message
+      setFiles(prevFiles => [...prevFiles, ...validFiles]);
+    }
   };
 
-  // Log images whenever the state changes
-  useEffect(() => {
-    console.log('Updated images:', images);
-  }, [images]);
+  const handleRemoveFile = (fileToRemove) => {
+    setFiles(files.filter(file => file !== fileToRemove));
+  };
 
+  // Handle file selection
+  // const handleFileChange = (e) => {
+  //     const selectedFile = e.target.files[0];
+  //     if (selectedFile && !selectedFile.type.startsWith("image/")) {
+  //       setMessage("Please upload a valid image file.");
+  //       return;
+  //     }
+  //     setFile(selectedFile);
+  // };      
+
+  // Handle form field changes
+  const handleDateChange = (e) => {
+    setDate(e.target.value);
+  }
+
+ 
+
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
   
-    const formData = new FormData();
-    formData.append('name', e.target.name.value);
-    formData.append('date', e.target.date.value);
-    formData.append('location', e.target.location.value);
-    formData.append('content', e.target.content.value);
-  
-    // Append all selected images to FormData
-    images.forEach((image, index) => {
-      formData.append(`images[${index}]`, image); // Append image with index
-    });
-  
-    // Append cover image separately
-    if (coverImage) {
-      formData.append('coverImage', coverImage); // Ensure correct name 'coverImage'
+    if (files.length === 0) {
+      setMessage("Please select at least one file.");
+      return;
     }
   
-    try {
-      await axios.post('http://localhost:5010/upload/add-event', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
-      alert('Event uploaded successfully!');
-    } catch (error) {
-      console.error(error);
-      alert('Failed to upload event');
+    console.log("Form submitted with categories:", categories);
+  
+    // First API: Upload images without coverImage
+    for (const file of files) {
+      const formData = new FormData();
+      formData.append("name", eventName);
+      formData.append("image", file);
+      formData.append("date", date);
+      formData.append("eventName", eventName);
+      formData.append("location", location);
+      formData.append("content", content);
+  
+      // Print the keys and values of the formData
+      for (let [key, value] of formData.entries()) {
+        console.log(`${key}: ${value}`);
+      }
+  
+      try {
+        const response = await fetch("http://localhost:5050/upload/api/uploadevent", {
+          method: "POST",
+          body: formData,
+        });
+  
+        const data = await response.json();
+        if (response.ok) {
+          setMessage((prevMessage) =>
+            prevMessage
+              ? `${prevMessage}\nImage ${file.name} uploaded successfully!`
+              : `Image ${file.name} uploaded successfully!`
+          );
+          console.log(`File: ${file.name} - Uploaded successfully`);
+        } else {
+          setMessage((prevMessage) =>
+            prevMessage
+              ? `${prevMessage}\nFailed to upload image ${file.name}.`
+              : `Failed to upload image ${file.name}.`
+          );
+          console.error(`File: ${file.name} - Error: ${data.error}`);
+        }
+      } catch (error) {
+        setMessage((prevMessage) =>
+          prevMessage
+            ? `${prevMessage}\nError uploading image ${file.name}.`
+            : `Error uploading image ${file.name}.`
+        );
+        console.error(`File: ${file.name} - Network error`);
+      }
+    }
+  
+    // Second API: Send name and coverImage
+    if (coverImage) {
+      const coverFormData = new FormData();
+      coverFormData.append("name", eventName); // Assuming eventName is the "name"
+      coverFormData.append("date", date); // Assuming eventName is the "name"
+
+      coverFormData.append("coverImage", coverImage);
+  
+      // Print the keys and values of the formData
+      for (let [key, value] of coverFormData.entries()) {
+        console.log(`${key}: ${value}`);
+      }
+  
+      try {
+        const response = await fetch("http://localhost:5050/upload/api/uploadcover", {
+          method: "POST",
+          body: coverFormData,
+        });
+  
+        const data = await response.json();
+        if (response.ok) {
+          setMessage((prevMessage) =>
+            prevMessage
+              ? `${prevMessage}\nCover image uploaded successfully!`
+              : `Cover image uploaded successfully!`
+          );
+          console.log("Cover image uploaded successfully");
+        } else {
+          setMessage((prevMessage) =>
+            prevMessage
+              ? `${prevMessage}\nFailed to upload cover image.`
+              : `Failed to upload cover image.`
+          );
+          console.error("Error uploading cover image:", data.error);
+        }
+      } catch (error) {
+        setMessage((prevMessage) =>
+          prevMessage
+            ? `${prevMessage}\nError uploading cover image.`
+            : `Error uploading cover image.`
+        );
+        console.error("Network error while uploading cover image");
+      }
     }
   };
   
-  
+    
 
   return (
-    <div className={styles.container}>
-      <h2 className={styles.title}>Upload Event Details</h2>
-      <form onSubmit={handleSubmit} className={styles.form}>
-        <input name="name" placeholder="Add Name of the event" required className={styles.input} />
-        <label htmlFor="date" className={styles.label}>Select Event Date:</label>
-        <input
-          name="date"
-          id="date"
-          type="date"
-          required
-          className={styles.input}
-        />
-        <input name="location" placeholder="Add Location of the event" required className={styles.input} />
-        <textarea name="content" placeholder="Add Content" required className={styles.textarea} />
+      <div>
+          <Header />
+          {/* D E S K T O P */}
+          <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]">
+            <div className='bg-cbg2 px-[3vw]'>
+              <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
+                {t.gallery_upload_header}
+              </div>
+              <div className='w-full mb-[2vw] border-b-2 border-[#D0CCCB]'></div>
+            </div>
+            <form onSubmit={handleSubmit} className="flex flex-row bg-white">
+              <div className="flex flex-col justify-start items-start w-[30vw] pl-[3vw] pr-[1vw] pt-[1vw] pb-[2vw] gap-[0.5vw]">
+                <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Image Details</div>
+                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">  
+                  <label htmlFor="date" className="mr-[1vw]">Select Date:</label>
+                  <input
+                    className="w-full flex-grow py-[0.25vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                    type="date"
+                    id="date"
+                    value={date}
+                    onChange={handleDateChange}
+                    required
+                    pattern="\{4}-\d{2}-\d{2}"
+                  />
+                </div>
+                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                    <label htmlFor="eventName">Event Name:</label>
+                    <input
+                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      type="text"
+                      id="eventName"
+                      value={eventName}
+                      onChange={(e) => setEventName(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                    <label htmlFor="location">Location:</label>
+                    <input
+                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      type="text"
+                      id="location"
+                      value={location}
+                      onChange={(e) => setLocation(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                    <label htmlFor="content">Content:</label>
+                    <textarea
+                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      id="content"
+                      value={content}
+                      onChange={(e) => setContent(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                    <label htmlFor="coverImage">Cover Image:</label>
+                    <input
+                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      type="file"
+                      id="coverImage"
+                      onChange={handleCoverImageChange}
+                      accept="image/*"
+                      required
+                    />
+                    </div>
+                <button className="w-[15vw] py-[0.75vw] mx-[1vw] rounded-[0.2vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
+              </div>
+              <div className="flex flex-grow p-[1vw] select-none">
+                <div className="grid grid-cols-3 gap-[1vw] w-full py-[2vw]">
+                  {files.map((file, index) => (
+                    <div key={index} className="relative">
+                      <img
+                        src={URL.createObjectURL(file)}
+                        alt={`file-${index}`}
+                        className="w-full h-[12.5vw] object-cover rounded-[1vw]"
+                      />
+                      <button
+                        onClick={() => handleRemoveFile(file)}
+                        className="absolute top-[0.5vw] right-[0.5vw] flex justify-center items-center h-[3vw] w-[3vw] bg-black text-white rounded-full cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  {/* Custom Upload Button */}
+                  <label
+                    htmlFor="file"
+                    className="h-[12.5vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[1vw] cursor-pointer"
+                  >
+                    <span className="text-[9.5vw] h-[10vw] w-[10vw] text-white flex justify-center items-center bg-cbg5 rounded-full">+</span>
+                  </label>
+            
+                  {/* Hidden File Input */}
+                  <input
+                    type="file"
+                    id="file"
+                    onChange={handleFileChange}
+                    multiple
+                    accept="image/*"
+                    style={{ display: "none" }} // Hides the native file input
+                  />
+                </div>
+              </div>
+            </form>
+            {message && <p>{message}</p>}
+          </div>
 
-        <div className={styles.uploadSection}>
-          <label className={styles.label}>Upload Images:</label>
-          <input
-            type="file"
-            multiple
-            onChange={handleFileChange}
-            className={styles.fileInput}
-          />
+          {/* M O B I L E */}
+          <div className="flex tabPt:hidden flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[4vw]">
+            <div className='bg-cbg2 px-[5vw]'>
+              <div className='pt-[7.5vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
+                {t.gallery_upload_header}
+              </div>
+              <div className='w-full mb-[2vw] border-b-2 border-[#D0CCCB]'></div>
+            </div>
+            <form onSubmit={handleSubmit} className="flex flex-col bg-white px-[3vw]">
+              <div className="flex flex-col justify-start items-start w-full pr-[1vw] pt-[1vw] pb-[2vw] gap-[3vw]">
+                <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">Upload Image Details</div>
+                <div className="w-full flex flex-row justify-start items-center px-[1vw] gap-[3vw] relative">  
+                  <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">Select Date:</label>
+                  <img
+                    className="h-[5vw] cursor-pointer z-[2] hidden"
+                    src={calendar}
+                    alt="date calendar"
+                    onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
+                  />
+                  <input
+                    className="flex py-[0.5vw] w-fit opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                    type="date"
+                    id="datemob"
+                    value={date}
+                    onChange={handleDateChange}
+                    required
+                    pattern="\{4}-\d{2}-\d{2}"
+                    placeholder="dd-mm-yyyy"
+                    // style={{ WebkitAppearance: "none" }}
+                  />
+                </div>
 
-          {additionalImageFields.map((_, index) => (
-            <input
-              key={index}
-              type="file"
-              onChange={(e) => handleAdditionalImageChange(e, index)}
-              className={styles.fileInput}
-            />
-          ))}
-
-          <button
-            type="button"
-            onClick={handleAddImageField}
-            className={styles.addButton}
-          >
-            + Add More Images
-          </button>
-        </div>
-
-        <div className={styles.uploadSection}>
-          <label className={styles.label}>Upload Cover Image:</label>
-          <input
-            type="file"
-            onChange={(e) => setCoverImage(e.target.files[0])}
-            className={styles.fileInput}
-          />
-        </div>
-
-        <button type="submit" className={styles.submitButton}>Upload</button>
-      </form>
-    </div>
-  );
-};
-
+                <button className="w-[40vw] py-[1vw] mx-[1vw] rounded-[1vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
+              </div>
+              <div className="flex flex-grow p-[1vw] select-none">
+                <div className="grid grid-cols-2 gap-[3vw] w-full pt-[2vw] pb-[3vw]">
+                  {files.map((file, index) => (
+                    <div key={index} className="relative">
+                      <img
+                        src={URL.createObjectURL(file)}
+                        alt={`file-${index}`}
+                        className="w-full h-[30vw] object-cover rounded-[2vw]"
+                      />
+                      <button
+                        onClick={() => handleRemoveFile(file)}
+                        className="absolute top-[2vw] right-[2vw] flex justify-center items-center h-[5vw] w-[5vw] bg-black text-[3vw] text-white rounded-full cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  {/* Custom Upload Button */}
+                  <label
+                    htmlFor="file"
+                    className="h-[30vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[2vw] cursor-pointer"
+                  >
+                    <span className="text-[15vw] h-[20vw] w-[20vw] text-white flex justify-center items-center bg-cbg5 rounded-full">+</span>
+                  </label>
+            
+                  {/* Hidden File Input */}
+                  <input
+                    type="file"
+                    id="file"
+                    onChange={handleFileChange}
+                    multiple
+                    accept="image/*"
+                    style={{ display: "none" }} // Hides the native file input
+                  />
+                </div>
+              </div>
+            </form>
+            {message && <p>{message}</p>}
+          </div>
+          <Footer />
+      </div>
+  )
+}
 export default UploadEvent;
