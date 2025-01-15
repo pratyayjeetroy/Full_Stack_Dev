@@ -5,11 +5,19 @@ import Gallery from './pages/Gallery/Gallery.js';
 import UploadPicture from './pages/UploadPicture/UploadPicture.js';
 import About from './pages/about';
 import Home from './pages/home';
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route ,Navigate} from "react-router-dom";
 import Contact from './pages/contact';
 import News from './pages/news';
+import UploadEvent from './pages/uploadevent.js';
+import LoginPage from './pages/admin_login.js';
+import UploadPage from './pages/upload.js';
+
 
 function App() {
+  const isAuthenticated = () => {
+    const token = localStorage.getItem("token");
+    return !!token; // Returns true if token exists, false otherwise
+  };
   return (
     <div className="App">
       <Router>
@@ -22,6 +30,16 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/press" element={<News />} />
+          <Route path="/uploadevent" element={<UploadEvent />} />
+          <Route path="/admin" element={<LoginPage />} />
+          <Route
+          path="/fileupload"
+          element={
+            isAuthenticated() ? <UploadPage /> : <Navigate to="/admin" />
+          }
+        />
+
+
         </Routes>
       </Router>
     </div>
