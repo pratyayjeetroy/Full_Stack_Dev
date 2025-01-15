@@ -1,21 +1,24 @@
 .container {
     display: flex;
-    height: 100vh;
+    height: 85vh;
     width: 100%;
     background-color: #f5f5f5;
+    padding:1.5%;
+    margin-top: 5%;
   }
   
   .imageSection {
-    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
+    width: fit-content;
+
   }
   
   .image {
-    max-width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: cover;
+    width: auto;
   }
   
   .formSection {
@@ -30,25 +33,44 @@
   }
   
   .logo {
+    display: flex;
+    flex-direction: row;
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 5vw;
   }
   
   .logoImage {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 0.5rem;
+
+    height: 100%;
+
   }
   
-  h2 {
-    font-size: 1.5rem;
-    color: #f25b3c;
+  .namem{
+    font-size: 1.8vw;
+    display: flex;
+    justify-content: center;
+align-items: center;
+color: #E85112;
+
+font-family: Inter;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+letter-spacing: 0.291px;
   }
   
   .formHeading {
-    font-size: 1.2rem;
-    color: #333;
-    margin-bottom: 1rem;
+    margin-bottom: 2vw;
+    color: #6B6B6B;
+
+text-align: center;
+font-family: Inter;
+font-size: 1.5vw;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+letter-spacing: 0.291px;
+
   }
   
   .form {
@@ -56,10 +78,18 @@
   }
   
   .label {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #666;
     margin-bottom: 0.5rem;
     display: block;
+    color: var(--Black, #000);
+/* Text Medium */
+font-family: Inter;
+font-style: normal;
+font-weight: 600;
+line-height: 24px;
+text-align: left;
+margin-top: 1vw;
   }
   
   .input {
@@ -97,4 +127,16 @@
   .loginButton:hover {
     background-color: #d94a2c;
   }
-  
+  @media (max-width: 768px) {
+    .container{
+      flex-direction: column;
+      height: auto;
+    }
+    .namem{
+      font-size:5vw;
+    }
+    .formHeading{
+      font-size: 4vw;
+      margin-bottom: 3vw;
+    }
+  }

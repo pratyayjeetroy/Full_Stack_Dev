@@ -8,7 +8,7 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 import cors from "cors";
 import UploadRoute from './Route/UploadRoute.js';
-const uploadEvent = require('./Route/UploadEvent.js');
+const uploadEvent = require('./Route/upload.js');
 
 // Define file path and directory
 const __filename = fileURLToPath(import.meta.url);
