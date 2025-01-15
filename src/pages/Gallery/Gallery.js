@@ -5,8 +5,12 @@ import classes from '../Social/Social.module.css';
 import { motion, AnimatePresence } from 'framer-motion';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/themes/material_blue.css";
+import { useLanguage } from '../../context/LanguageContext';
+import translations from '../../components/translation.js';
 
 const Gallery = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
   const [images, setImages] = useState([]);
   const [filter, setFilter] = useState('all');
   const [selectedImage, setSelectedImage] = useState(null);
@@ -35,6 +39,21 @@ const Gallery = () => {
 
     fetchImages();
   }, []);
+
+  const hadnleView = (e) => {
+    e.stopPropagation();
+    fetch(selectedImage)
+      .then((response) => response.blob())
+      .then((blob) => {
+        const link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.download = 'Meghna Bordikar Gallery.jpg';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      })
+      .catch((error) => console.error('Download failed', error));
+  }
 
   const handleFilterChange = (newFilter) => {
     setFilter(newFilter);
@@ -68,14 +87,14 @@ const Gallery = () => {
       <div className='h-fit pt-[5vw] pb-[6.5vw] font-poppins flex xxs:hidden tabPt:flex flex-col justify-start items-center'>
         <div className='bg-cbg2 pb-[2.5vw]'>
           <div className='pt-[4vw] px-[3vw] font-poppinsSemiBold text-[1.2vw] text-start'>
-            A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
+            {t.gallery_header}
           </div>
           {/* Filter Buttons */}
           <div className='hidden h-fit w-full mt-[2.5vw] px-[3vw]'>
             <div className='h-fit w-full flex flex-row justify-start gap-[2vw]'>
-              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>Content type</button>
-              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>State</button>
-              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>Select Date</button>
+              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>{t.content_type}</button>
+              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>{t.state}</button>
+              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>{t.selectDate}</button>
             </div>
           </div>
           <div className='h-fit w-full mt-[2vw] px-[3vw]'>
@@ -83,7 +102,7 @@ const Gallery = () => {
             <div className='h-fit w-full flex flex-row justify-start gap-[2vw]'>
               <button className={buttonClasses('all')} onClick={() => handleFilterChange('all')}>All</button>
               <div className={`${buttonClasses('date')} group`}>
-                Selec Date:
+                {t.selectDate}
                 <input
                   className={`${buttonClasses('date')} border-none group-hover:bg-cor group-hover:text-white pr-0 pl-[0.5vw] focus:outline-none ring-0`}
                   type="date"
@@ -91,12 +110,12 @@ const Gallery = () => {
                   onChange={(e) => { handleFilterChange('date'); setSelectedDate(e.target.value); }}
                 />
               </div>
-              <button className={buttonClasses('Timeline')} onClick={() => handleFilterChange('Timeline')}>Timeline</button>
-              <button className={buttonClasses('sw')} onClick={() => handleFilterChange('sw')}>Social Welfare</button>
-              <button className={buttonClasses('ed')} onClick={() => handleFilterChange('ed')}>Education</button>
-              <button className={buttonClasses('rd')} onClick={() => handleFilterChange('rd')}>Rural Development</button>
-              <button className={buttonClasses('yd')} onClick={() => handleFilterChange('yd')}>Youth Development</button>
-              <button className={buttonClasses('we')} onClick={() => handleFilterChange('we')}>Women Empowerment</button>
+              <button className={buttonClasses('Timeline')} onClick={() => handleFilterChange('Timeline')}>{t.timeline}</button>
+              <button className={buttonClasses('sw')} onClick={() => handleFilterChange('sw')}>{t.socialWelfare}</button>
+              <button className={buttonClasses('ed')} onClick={() => handleFilterChange('ed')}>{t.education}</button>
+              <button className={buttonClasses('rd')} onClick={() => handleFilterChange('rd')}>{t.ruralDev}</button>
+              <button className={buttonClasses('yd')} onClick={() => handleFilterChange('yd')}>{t.youthEmp}</button>
+              <button className={buttonClasses('we')} onClick={() => handleFilterChange('we')}>{t.womenEmp}</button>
             </div>
           </div>
         </div>
@@ -109,9 +128,55 @@ const Gallery = () => {
                 key={image.id}
                 src={`http://localhost:5050${image.path}`}
                 alt={image.date}
-                className="h-[22vw] w-full rounded-none transition-transform duration-300 ease-in-out hover:scale-110"
-              />            
+                className="h-[22vw] w-full rounded-none transition-transform duration-300 ease-in-out hover:scale-110 cursor-pointer"
+                onClick={() => setSelectedImage(`http://localhost:5050${image.path}`)}
+              />
             ))}
+
+            {selectedImage && (
+              <AnimatePresence>
+                <div
+                  className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50"
+                  onClick={() => setSelectedImage(null)}
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8, y: 0 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.8, y: 0 }}
+                    transition={{
+                      type: 'tween',
+                      duration: 0.2,
+                      ease: 'easeIn',
+                    }}
+                    className="relative"
+                  >
+                    <img
+                      src={selectedImage}
+                      alt="Selected"
+                      className="max-h-[80vw] max-w-[90vw] min-w-[50vw] rounded-md"
+                      onClick={(e) => {e.stopPropagation()}}
+                    />
+                    <button
+                      className="absolute top-[-4vw] right-0 text-white bg-black border-2 border-white h-[3vw] w-[3vw] text-[1.25vw] font-semibold flex justify-center items-center rounded-full"
+                      title="Click to close"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedImage(null);
+                      }}
+                    >
+                      ✕
+                    </button>
+                    <button
+                      className="absolute top-[-4vw] right-[4vw] text-white bg-black border-2 border-white h-[3vw] w-fit px-[1vw] text-[1.25vw] flex flex-row justify-center items-center rounded-full"
+                      title="Click to download"
+                      onClick={(e) => {hadnleView(e)}}
+                    >
+                      Download ⬇
+                    </button>
+                  </motion.div>
+                </div>
+              </AnimatePresence>
+            )}
           </div>
         </div>
       </div>
@@ -120,14 +185,14 @@ const Gallery = () => {
       <div className='h-fit min-h-[7git0vh] pt-[10vw] pb-[6.5vw] font-poppins flex tabPt:hidden flex-col justify-start items-center flex-grow'>
         <div className='bg-cbg2 pb-[2.5vw]'>
           <div className='pt-[7.5vw] px-[3vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
-            A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
+            {t.gallery_header}
           </div>
           {/* Filter Buttons */}
           <div className='hidden h-fit w-full mt-[2.5vw] px-[3vw]'>
             <div className='h-fit w-full flex flex-row justify-start gap-[2vw]'>
-              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>Content type</button>
-              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>State</button>
-              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>Select Date</button>
+              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>{t.content_type}</button>
+              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>{t.state}</button>
+              <button className='w-[9.75vw] px-[1vw] py-[0.5vw] text-[0.8vw] font-poppinsMedium flex justify-start text-cor rounded-full border-2 border-cor'>{t.selectDate}</button>
             </div>
           </div>
           <div className='h-fit w-full mt-[2.5vw] px-[3vw]'>
@@ -135,7 +200,7 @@ const Gallery = () => {
             <div className={`h-fit w-[94vw] py-[2vw] flex flex-row justify-start gap-[2vw] overflow-x-auto scroll-smooth ${classes.noScroll}`}>
               <button id="all" className={buttonClassesMob('all')} onClick={() => handleFilterChange('all')}>All</button>
               <div id="date" className={`${buttonClassesMob('date')} group`}>
-                Selec Date:
+                {t.selectDate}
                 <input
                   className={`${buttonClassesMob('date')} border-none group-hover:bg-cor group-hover:text-white pr-0 pl-[0.5vw] focus:outline-none ring-0`}
                   type="date"
@@ -143,12 +208,12 @@ const Gallery = () => {
                   onChange={(e) => { handleFilterChange('date'); setSelectedDate(e.target.value); }}
                 />
               </div>
-              <button id="Timeline" className={buttonClassesMob('Timeline')} onClick={() => handleFilterChange('Timeline')}>Timeline</button>
-              <button id="sw" className={buttonClassesMob('sw')} onClick={() => handleFilterChange('sw')}>Social Welfare</button>
-              <button id="ed" className={buttonClassesMob('ed')} onClick={() => handleFilterChange('ed')}>Education</button>
-              <button id="rd" className={buttonClassesMob('rd')} onClick={() => handleFilterChange('rd')}>Rural Development</button>
-              <button id="yd" className={buttonClassesMob('yd')} onClick={() => handleFilterChange('yd')}>Youth Development</button>
-              <button id="we" className={buttonClassesMob('we')} onClick={() => handleFilterChange('we')}>Women Empowerment</button>
+              <button id="Timeline" className={buttonClassesMob('Timeline')} onClick={() => handleFilterChange('Timeline')}>{t.timeline}</button>
+              <button id="sw" className={buttonClassesMob('sw')} onClick={() => handleFilterChange('sw')}>{t.socialWelfare}</button>
+              <button id="ed" className={buttonClassesMob('ed')} onClick={() => handleFilterChange('ed')}>{t.education}</button>
+              <button id="rd" className={buttonClassesMob('rd')} onClick={() => handleFilterChange('rd')}>{t.ruralDev}</button>
+              <button id="yd" className={buttonClassesMob('yd')} onClick={() => handleFilterChange('yd')}>{t.youthEmp}</button>
+              <button id="we" className={buttonClassesMob('we')} onClick={() => handleFilterChange('we')}>{t.womenEmp}</button>
             </div>
           </div>
         </div>
@@ -162,7 +227,7 @@ const Gallery = () => {
                 alt={image.date}
                 className="h-[30vw] w-full rounded-none transition-transform duration-300 ease-in-out hover:"
                 onClick={() => setSelectedImage(`http://localhost:5050${image.path}`)}
-              />            
+              />
             ))}
 
             {selectedImage && (
@@ -189,13 +254,20 @@ const Gallery = () => {
                       onClick={(e) => {e.stopPropagation()}}
                     />
                     <button
-                      className="absolute top-[2vw] right-[2vw] text-black bg-white border-2 border-black h-[6vw] w-[6vw] text-[2vw] font-semibold flex justify-center items-center rounded-full"
+                      className="absolute top-[-10vw] right-0 text-white bg-black border-2 border-white h-[7.5vw] w-[7.5vw] text-[3vw] font-semibold flex justify-center items-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedImage(null);
                       }}
                     >
                       ✕
+                    </button>
+                    <button
+                      className="absolute top-[-10vw] right-[10vw] text-white bg-black border-2 border-white h-[7.5vw] w-fit px-[3vw] text-[4vw] flex flex-row justify-center items-center rounded-full"
+                      title="Click to download"
+                      onClick={(e) => {hadnleView(e)}}
+                    >
+                      Download ⬇
                     </button>
                   </motion.div>
                 </div>

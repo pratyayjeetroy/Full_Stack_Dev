@@ -8,7 +8,8 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 import cors from "cors";
 import UploadRoute from './Route/UploadRoute.js';
-const uploadEvent = require('./Route/upload.js');
+// const uploadEvent = require('./Route/UploadEvent.js');
+import auth_token from './Route/auth_token.js';
 
 // Define file path and directory
 const __filename = fileURLToPath(import.meta.url);
@@ -53,4 +54,5 @@ mongoose
     console.error("Error connecting to MongoDB:", error);
   });
 
-  app.use("/auth", uploadEvent);
+  // app.use("/auth", uploadEvent);
+  app.use('/auth',auth_token)

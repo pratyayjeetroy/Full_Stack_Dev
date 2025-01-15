@@ -1,5 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLanguage } from '../../context/LanguageContext';
+import translations from '../../components/translation.js';
 import classes from './Social.module.css'
 import Header from '../../components/Header/Header.js'
 import Footer from '../../components/Footer/Footer.js'
@@ -16,6 +18,8 @@ import prev from '../../images/leftarrow.png'
 import next from '../../images/rightarrow.png'
 
 const Social = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
   const carouselRef = useRef(null);
   const edRef = useRef(null);
   const rdRef = useRef(null);
@@ -23,34 +27,40 @@ const Social = () => {
   const ythRef = useRef(null);
   const fwRef = useRef(null);
   const womenRef = useRef(null);
+  const edRefMob = useRef(null);
+  const rdRefMob = useRef(null);
+  const envRefMob = useRef(null);
+  const ythRefMob = useRef(null);
+  const fwRefMob = useRef(null);
+  const womenRefMob = useRef(null);
   const dotRefs = useRef([]);
 
   const [isVisible, setIsVisible] = useState(false);
   
   const items = [
     {
-      title: 'Combatting Eve Teasing:',
-      description: 'Groups were formed to stop eve teasing in schools and colleges, fostering a safer environment for girls.',
+      title: t.combateve,
+      description: t.combatevedesc,
     },
     {
-      title: 'Self-Defence Training:',
-      description: 'Girls were provided with self-defence education to build confidence and resilience.',
+      title: t.selfdef,
+      description: t.selfdefdesc,
     },
     {
-      title: 'Promoting Hygiene and Sanitation:',
-      description: 'Awareness campaigns were conducted to address women’s hygiene and sanitation issues.',
+      title: t.hygienesanitation,
+      description: t.hygienesanitationdesc,
     },
     {
-      title: 'Preventing School Dropouts:',
-      description: 'Personal interactions with parents helped to bring dropout students, especially girls, back to school.',
+      title: t.dropouts,
+      description: t.dropoutsdesc,
     },
     {
-      title: 'Strengthening Self-Help Groups:',
-      description: 'Women’s self-help groups were brought together to contribute to the betterment of Parbhani residents.',
+      title: t.selfhelp,
+      description: t.selfhelpdesc,
     },
     {
-      title: 'Addressing Critical Challenges:',
-      description: 'Issues like child marriage and inadequate school hygiene facilities were highlighted and addressed.',
+      title: t.criticalchallenges,
+      description: t.criticalchallengesdesc,
     },
   ];
 
@@ -67,10 +77,6 @@ const Social = () => {
       setCurrentIndex(currentIndex + 1);
     }
   };
-  
-  useEffect(() => {
-      window.scrollTo(0, 0); // Scroll to the top of the page
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -101,6 +107,9 @@ const Social = () => {
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
+    // if(hash==='') {
+    //   window.scrollTo(0, 0);
+    // }
     const sectionRefs = {
       edSec: edRef,
       rdSec: rdRef,
@@ -108,6 +117,26 @@ const Social = () => {
       ythSec: ythRef,
       fwSec: fwRef,
       wSec: womenRef,
+    };
+  
+    if (sectionRefs[hash]?.current) {
+      const targetPosition = sectionRefs[hash].current.getBoundingClientRect().top + window.scrollY;
+      const offset = window.innerWidth * 0.05;
+      window.scrollTo({ top: targetPosition - offset });
+  
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    const sectionRefs = {
+      edSec: edRefMob,
+      rdSec: rdRefMob,
+      envSec: envRefMob,
+      ythSec: ythRefMob,
+      fwSec: fwRefMob,
+      wSec: womenRefMob,
     };
   
     if (sectionRefs[hash]?.current) {
@@ -194,28 +223,28 @@ const Social = () => {
           <div className='h-fit w-full pt-[2vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col justify-between items-center w-full p-[1.65vw] gap-[1.65vw] shadow-cs1 rounded-[0.5vw] text-[1.3vw] font-semibold'>
               <div className='flex flex-row justify-between items-center gap-[4vw]'>
-                <div className='cursor-pointer select-none text-cor' onClick={() => {scrollToSection(edRef)}}>Education</div>
-                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(rdRef)}}>Rural Development</div>
-                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(envRef)}}>Environment</div>
-                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(ythRef)}}>Youth Empowerment</div>
+                <div className='cursor-pointer select-none text-cor' onClick={() => {scrollToSection(edRef)}}>{t.education}</div>
+                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(rdRef)}}>{t.ruraltopic}</div>
+                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(envRef)}}>{t.environment}</div>
+                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(ythRef)}}>{t.youthtopic}</div>
               </div>
               <div className='flex flex-row justify-between items-center gap-[4vw]'>
-                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(fwRef)}}>Farmer Welfare</div>
-                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(womenRef)}}>Women Empowerment</div>
+                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(fwRef)}}>{t.farmerwelfare}</div>
+                <div className='cursor-pointer select-none' onClick={() => {scrollToSection(womenRef)}}>{t.womenempowerment}</div>
               </div>
             </div>
           </div>
           <div id='edSec' ref={edRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.25vw]'>
-              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>Meghna Bordikar's Mission for Change</div>
+              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>{t.mission}</div>
               <div className='flex items-center rounded-l-[2.9vw] h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65'>
-                Meghna Sakore-Bordikar envisions an inclusive future where every child in Parbhani has access to quality education, skill development, and opportunities to contribute to sustainable development.
+                {t.edvision}
               </div>
             </div>
           </div>
@@ -225,13 +254,13 @@ const Social = () => {
                 <img className='h-[36.5vw] w-[33vw] rounded-[0.5vw]' src={s1}/>
               </div>
               <div className='flex flex-col justify-start items-center w-[50vw] h-[39.8vw] pt-[1vw]'>
-                <div className='text-[1vw]'>Meghna Sakore-Bordikar firmly believes that:</div>
-                <div className='font-poppinsBold tracking-wide leading-[3vw] text-[1.5vw] py-[1.5vw]'>"If you educate a man, you educate an individual, but if you educate a woman, you educate a nation."</div>
+                <div className='text-[1vw]'>{t.believes}</div>
+                <div className='font-poppinsBold tracking-wide leading-[3vw] text-[1.5vw] py-[1.5vw]'>{t.quote}</div>
                 <div className='text-justify text-[0.95vw] leading-[3.2vw]'>
-                  The Deepstambha Pratishthan, led by Meghna Sakore-Bordikar, is dedicated to upholding social justice and the values enshrined in the Indian Constitution. Education, particularly the education of girl children, is at the heart of this mission. The organization aims to challenge societal mindsets and instill the belief that men and women are equal. This ideology is emphasized at every level—starting from the home—to create lasting change for future generations. To achieve this vision:
+                  {t.quotedesc}
                   <ul className='list-outside list-disc ml-[2vw]'>
-                    <li><span className='font-poppinsMedium'>Campus Interviews:</span> Multiple campus recruitment drives have been organized in Parbhani to ensure that young women who graduate can enter the workforce.</li>
-                    <li><span className='font-poppinsMedium'>Collaboration with IT Companies:</span> Efforts to bring placement fairs to the Parbhani region have led to hundreds of youth securing jobs.</li>
+                    <li><span className='font-poppinsMedium'>{t.campus}</span> {t.campusdesc}</li>
+                    <li><span className='font-poppinsMedium'>{t.collabit}</span> {t.collabitdesc}</li>
                   </ul>
                 </div>
               </div>
@@ -239,49 +268,49 @@ const Social = () => {
           </div>
           <div className='h-fit w-full pt-[2.8vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col justify-between items-center w-full p-[1.5vw] pb-[1.7vw] gap-[1.25vw] rounded-[0.5vw] border border-cor shadow-cs2 bg-black bg-opacity-[0.03]'>
-              <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>Chidimaar Abhiyaan: Empowering Women, Transforming Communities</div>
+              <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.chidimaar}</div>
               <div className='flex flex-row justify-between items-center text-[1.075vw] font-poppinsSemiBold opacity-65'>
-                A focused initiative by Meghna Sakore-Bordikar to address societal challenges and empower women.
+                {t.chidimaardesc}
               </div>
             </div>
             <div className='h-fit w-full pt-[2.8vw] px-[4.8vw] grid grid-cols-3 gap-[2vw]'>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
-                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>Combatting Eve Teasing:</div>
-                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>Groups were formed to stop eve teasing in schools and colleges, fostering a safer environment for girls.</div>
+                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.combateve}</div>
+                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.combatevedesc}</div>
               </div>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
-                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>Self-Defence Training:</div>
-                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>Girls were provided with self-defence education to build confidence and resilience.</div>
+                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.selfdef}</div>
+                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.selfdefdesc}</div>
               </div>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
-                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>Promoting Hygiene and Sanitation</div>
-                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>Awareness campaigns were conducted to address women’s hygiene and sanitation issues.</div>
+                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.hygienesanitation}</div>
+                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.hygienesanitationdesc}</div>
               </div>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
-                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>Preventing School Dropouts:</div>
-                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>Personal interactions with parents helped to bring dropout students, especially girls, back to school.</div>
+                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.dropouts}</div>
+                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.dropoutsdesc}</div>
               </div>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
-                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>Strengthening Self-Help Groups:</div>
-                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>Women’s self-help groups were brought together to contribute to the betterment of Parbhani residents.</div>
+                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.selfhelp}</div>
+                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.selfhelpdesc}</div>
               </div>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
-                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>Addressing Critical Challenges</div>
-                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>Issues like child marriage and inadequate school hygiene facilities were highlighted and addressed.</div>
+                <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.criticalchallenges}</div>
+                <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.criticalchallengesdesc}</div>
               </div>
             </div>
           </div>
           <div id='rdSec' ref={rdRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.25vw]'>
-              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>Rural Development: Initiatives</div>
+              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>{t.ruraldev}</div>
               <div className='flex items-center rounded-l-[2.9vw] h-full w-[48vw] px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65'>
-                To transform rural communities by improving education, healthcare, and infrastructure, while empowering farmers and creating sustainable livelihoods through collective efforts and innovative solutions.
+                {t.rdvision}
               </div>
             </div>
           </div>
@@ -290,92 +319,92 @@ const Social = () => {
           </div>
           <div className='h-fit w-full pt-[2.8vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col justify-between items-center w-full p-[1.5vw] pb-[1.7vw] gap-[1.25vw] rounded-[0.5vw] border border-cor shadow-cs2 bg-black bg-opacity-[0.03]'>
-              <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>Key Focus Areas and Initiatives</div>
+              <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.keyfocus}</div>
             </div>
             <div className={`h-[20vw] min-h-fit w-full pt-[2.7vw] pb-[0.5vw] flex flex-row gap-[2vw] overflow-x-auto snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Primary Education Awareness</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.primaryed}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                    <li>Highlighting the role of education in improving lives.</li>
-                    <li>Encouraging education for the girl child and reducing the gender gap.</li>
+                    <li>{t.primaryed1}</li>
+                    <li>{t.primaryed2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Agricultural Advancement</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.agriculturaladv}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                    <li>Promoting better seed supply and improved land and water management techniques.</li>
-                    <li>Encouraging double and triple cropping systems to increase farmers’ income.</li>
+                    <li>{t.agriculturaladv1}</li>
+                    <li>{t.agriculturaladv2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Digital and Financial Inclusion</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.digitalfinance}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                    <li>Supporting digital literacy and access to financial services in rural areas.</li>
-                    <li>Empowering rural capacities and creating sustainable livelihoods.</li>
+                    <li>{t.digitalfinance1}</li>
+                    <li>{t.digitalfinance2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Addressing Literacy and Gender Divide</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.literacy}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Targeting the 25% of Indian adults who remain illiterate.</li>
-                    <li>Investing in rural women's education and vocational training to bridge the gender divide.</li>
+                    <li>{t.literacy1}</li>
+                    <li>{t.literacy2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Infrastructure Development</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.infrastructure}</div>
                 <div className='flex flex-col justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
-                  Advocating for substantial investments in:
+                  {t.infrastructure1}
                   <ul className='list-outside list-disc ml-[-4vw] text-start'>
-                    <li>Power supply.</li>
-                    <li>Broadband connectivity.</li>
-                    <li>Transportation networks.</li>
+                    <li>{t.infrastructure2}</li>
+                    <li>{t.infrastructure3}</li>
+                    <li>{t.infrastructure4}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Scientific Engagement for Students</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.scientific}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Organizing science festivals to spark curiosity and innovation.</li>
-                    <li>Hosting research festivals and science workshops for secondary school and junior college students.</li>
+                    <li>{t.scientific1}</li>
+                    <li>{t.scientific2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Health Awareness</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.health}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Hygienic food preparation and consumption.</li>
-                    <li>Access to pure drinking water.</li>
-                    <li>Awareness of heart disease care.</li>
-                    <li>Solutions for malnutrition challenges.</li>
+                    <li>{t.health1}</li>
+                    <li>{t.health2}</li>
+                    <li>{t.health3}</li>
+                    <li>{t.health4}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Job Creation and Industrial Development</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.jobcreation}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Encouraging theoretical knowledge combined with practical fieldwork to prepare the youth for industrial roles.</li>
-                    <li>Advocating for industrial clusters in Parbhani to boost employment, particularly in horticulture and organic farming.</li>
+                    <li>{t.jobcreation1}</li>
+                    <li>{t.jobcreation2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
-                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>Support for Farmers</div>
+                <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.farmers}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Advocacy for proper crop pricing and fair electricity supply.</li>
-                    <li>Improving transportation infrastructure and connectivity.</li>
-                    <li>Establishing storage facilities such as warehouses/godowns for produce.</li>
+                    <li>{t.farmers1}</li>
+                    <li>{t.farmers2}</li>
+                    <li>{t.farmers3}</li>
                   </ul>
                 </div>
               </div>
@@ -393,33 +422,33 @@ const Social = () => {
           </div>
           <div id='envSec' ref={envRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.25vw]'>
-              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>Environmental Sustainability</div>
+              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>{t.sustainability}</div>
               <div className='flex items-center rounded-l-[2.9vw] h-full w-[48vw] px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] pt-[1.65vw] px-[4.5vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65'>
-                To promote environmental sustainability by balancing development with nature, addressing climate challenges, and fostering community-driven initiatives that preserve and restore ecosystems for future generations.
+                {t.sustainabilityvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[2.5vw]'>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Initiatives</span>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Green drives</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.initiatives}</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.greendrives}</span>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppins'>
-                  <li>Annual tree plantation campaigns during monsoons to enhance greenery and arrest soil erosion.</li>
-                  <li>Efforts to improve groundwater table levels through afforestation.</li>
-                  <li>Integrating environment-friendly practices in infrastructure development and road widening projects.</li>
+                  <li>{t.greendrives1}</li>
+                  <li>{t.greendrives2}</li>
+                  <li>{t.greendrives3}</li>
                 </ul>
 
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Water Conservation</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.waterconservation}</span>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppins'>
-                  <li>Programs to address frequent droughts and ensure equitable water distribution for communities and agriculture.</li>
-                  <li>Awareness campaigns on efficient water usage in households and industries.</li>
+                  <li>{t.waterconservation1}</li>
+                  <li>{t.waterconservation2}</li>
                 </ul>
               </div>
               <img className='h-[22vw] rounded-[0.5vw]' src={s3}/>
@@ -430,12 +459,12 @@ const Social = () => {
               <img className='h-[33vw]' src={tree}/>
               <div className='bg-black h-full w-full absolute top-0 opacity-20 rounded-[0.5vw]'></div>
               <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col justify-between items-center w-[77vw] p-[3vw] gap-[1.25vw] rounded-[0.5vw] shadow-cs2 bg-white bg-opacity-[0.8]'>
-                <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>Achievements and Impact</div>
+                <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.achievement}</div>
                 <div className='flex flex-row justify-between items-center text-[1.075vw] font-poppins'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium text-[0.95vw] leading-[2vw]'>
-                    <li>Improved groundwater levels and soil stability in regions with plantation drives.</li>
-                    <li>Encouraged community participation in environmental conservation efforts.</li>
-                    <li>Struck a balance between urbanization and environmental preservation.</li>
+                    <li>{t.waterconservation1}</li>
+                    <li>{t.waterconservation2}</li>
+                    <li>{t.waterconservation3}</li>
                   </ul>
                 </div>
               </div>
@@ -443,36 +472,36 @@ const Social = () => {
           </div>
           <div id='ythSec' ref={ythRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.25vw]'>
-              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>Empowering the Future: Youth Empowerment</div>
+              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>{t.youthdev}</div>
               <div className='flex items-center rounded-l-[2.9vw] h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65 px-[2.5vw]'>
-                To promote environmental sustainability by balancing development with nature, addressing climate challenges, and fostering community-driven initiatives that preserve and restore ecosystems for future generations.
+                {t.youthvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[3vw]'>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Initiatives</span>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Educational Support:</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.initiatives}</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.edsupp}</span>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppins'>
-                  <li>Distribution of educational materials to underprivileged students to improve access to education.</li>
-                  <li>fforts to reduce school dropouts through awareness campaigns and financial aid programs.</li>
+                  <li>{t.edsupp1}</li>
+                  <li>{t.edsupp2}</li>
                 </ul>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Skill Development:</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.skilldev}</span>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppins'>
-                  <li>Programs to enhance decision-making, self-control, and leadership skills among youth.</li>
-                  <li>Workshops focused on developing a positive sense of self and a moral belief system.</li>
+                  <li>{t.skilldev1}</li>
+                  <li>{t.skilldev2}</li>
                 </ul>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Community Transformation:</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.community}</span>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppins'>
-                  <li>Encouraging youth to engage in projects that improve their communities.</li>
-                  <li>Creating mentorship programs where educated youth inspire and guide others.</li>
+                  <li>{t.community1}</li>
+                  <li>{t.community2}</li>
                 </ul>
               </div>
               <img className='h-[32.5vw] rounded-[0.5vw]' src={s4}/>
@@ -480,28 +509,28 @@ const Social = () => {
           </div>
           <div id='fwSec' ref={fwRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.25vw]'>
-              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>Empowering Farmers for a Sustainable Future</div>
+              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>{t.farmersemp}</div>
               <div className='flex items-center rounded-l-[2.9vw] h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65 px-[3vw]'>
-                To empower farmers with sustainable solutions, improve productivity, and promote education for holistic rural development by addressing challenges like water scarcity, low crop prices, and soil degradation.
+                {t.farmervision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[2.5vw]'>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Meghna Didi has taken significant initiatives to support farmers by addressing their fundamental challenges and promoting sustainable practices:</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.farmerinitiatives}</span>
                 <br/>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                  <li><span className='font-poppinsSemiBold'>Seminars for Farmer Welfare:</span> Organized to understand and address farmer concerns effectively.</li>
-                  <li><span className='font-poppinsSemiBold'>Encouraging Organic Farming:</span> Promoted organic farming as a cost-effective and eco-friendly alternative, emphasizing soil fertility, human health, and environmental protection.</li>
-                  <li><span className='font-poppinsSemiBold'>Advocating for Farmers' Rights:</span> Striving for loan waivers and better prices for crops to ensure financial stability for farmers.</li>
-                  <li><span className='font-poppinsSemiBold'>Commitment to Good Growth:</span> Supporting farmers in intensive farming methods that balance productivity with sustainability.</li>
+                  <li><span className='font-poppinsSemiBold'>{t.seminar}</span>{t.seminardesc}</li>
+                  <li><span className='font-poppinsSemiBold'>{t.organic}</span>{t.organicdesc}</li>
+                  <li><span className='font-poppinsSemiBold'>{t.rights}</span>{t.rightsdesc}</li>
+                  <li><span className='font-poppinsSemiBold'>{t.growth}</span>{t.growthdesc}</li>
                 </ul>
               </div>
               <img className='h-[22vw] rounded-[0.5vw]' src={s5}/>
@@ -509,32 +538,32 @@ const Social = () => {
           </div>
           <div id='wSec' ref={womenRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.25vw]'>
-              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>Empowering Women, Enriching Communities</div>
+              <div className='w-fit py-[1.5vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[1.6vw] tracking-wider font-semibold'>{t.womenemp}</div>
               <div className='flex items-center rounded-l-[2.9vw] h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65 px-[3vw]'>
-                To empower women by providing them with a voice in decision-making, economic opportunities, and access to education and work. By uplifting women, we aim to create a ripple effect that enhances the well-being of families, strengthens communities, and drives societal progress.
+                {t.womenvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[2.25vw]'>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Initiatives</span>
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Anganwadi Group Support</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.initiatives}</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.anganwadi}</span>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                  <li>Addressed the issue of women in Anganwadi groups being deprived of their jobs due to stay orders and delays.</li>
-                  <li>Collaborated with the Honourable CM of Maharashtra to resolve the issue, benefiting hundreds of women in Jintur and Sailu.</li>
+                  <li>{t.anganwadi1}</li>
+                  <li>{t.anganwadi2}</li>
                 </ul>
 
-                <span className='text-[1.05vw] font-poppinsSemiBold'>Promoting Self-Help Groups</span>
+                <span className='text-[1.05vw] font-poppinsSemiBold'>{t.selfhelpgroups}</span>
                 <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                  <li>Encouraged and supported various self-help groups in the constituency.</li>
-                  <li>Aimed at fostering self-reliance among housewives by creating opportunities for financial independence.</li>
+                  <li>{t.selfhelpgroups1}</li>
+                  <li>{t.selfhelpgroups2}</li>
                 </ul>
               </div>
               <img className='h-[23.5vw] rounded-[0.5vw]' src={s6}/>
@@ -544,17 +573,17 @@ const Social = () => {
 
         {/* M O B I L E */}
         <div className='h-fit pt-[12.5vw] pb-[6.5vw] font-poppins select-none flex flex-col tabPt:hidden'>
-          <div id='edSec' ref={edRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
+          <div id='edSecMob' ref={edRefMob} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.75vw]'>
-              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>Meghna Bordikar's Mission for Change</div>
+              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>{t.mission}</div>
               <div className='flex items-center rounded-l-full h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[9vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[5vw] py-[3.5vw] pb-[4vw] gap-[2vw] rounded-[2vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[4.5vw] opacity-65 leading-[10vw]'>
-                Meghna Sakore-Bordikar envisions an<br/> inclusive future where every child in<br/> Parbhani has access to quality<br/> education, skill development, and<br/> opportunities to contribute to<br/> sustainable development.
+                {t.edvision}
               </div>
             </div>
           </div>
@@ -564,13 +593,13 @@ const Social = () => {
                 <img className='w-full rounded-[0.5vw]' src={s1}/>
               </div>
               <div className='flex flex-col justify-start items-center w-full pt-[5vw]'>
-                <div className='text-[5vw]'>Meghna Sakore-Bordikar<br/>firmly believes that:</div>
-                <div className='font-poppinsBold tracking-wide leading-[10vw] text-[5.75vw] py-[5vw]'>"If you educate a man,<br/> you educate an individual,<br/> but if you educate a woman,<br/> you educate a nation."</div>
+                <div className='text-[5vw]'>{t.believes}</div>
+                <div className='font-poppinsBold tracking-wide leading-[10vw] text-[5.75vw] py-[5vw]'>{t.quote}</div>
                 <div className='text-justify text-[3.75vw] leading-[8vw] px-[2vw]'>
-                  The Deepstambha Pratishthan, led by Meghna Sakore-Bordikar, is dedicated to upholding social justice and the values enshrined in the Indian Constitution. Education, particularly the education of girl children, is at the heart of this mission. The organization aims to challenge societal mindsets and instill the belief that men and women are equal. This ideology is emphasized at every level—starting from the home—to create lasting change for future generations. To achieve this vision:
+                  {t.quotedesc}
                   <ul className='list-outside list-disc ml-[5vw]'>
-                    <li><span className='font-poppinsMedium'>Campus Interviews:</span> Multiple campus recruitment drives have been organized in Parbhani to ensure that young women who graduate can enter the workforce.</li>
-                    <li><span className='font-poppinsMedium'>Collaboration with IT Companies:</span> Efforts to bring placement fairs to the Parbhani region have led to hundreds of youth securing jobs.</li>
+                    <li><span className='font-poppinsMedium'>{t.campus}</span> {t.campusdesc}</li>
+                    <li><span className='font-poppinsMedium'>{t.collabit}</span> {t.collabitdesc}</li>
                   </ul>
                 </div>
               </div>
@@ -578,9 +607,9 @@ const Social = () => {
           </div>
           <div className='h-fit w-full pt-[5vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col justify-between items-center w-full p-[5vw] gap-[1.25vw] rounded-[2vw] border border-cor shadow-cs2 bg-black bg-opacity-[0.03]'>
-              <div className='flex flex-row justify-between items-center text-[5vw] font-poppinsSemiBold'>Chidimaar Abhiyaan:<br/>Empowering Women,<br/>Transforming Communities</div>
+              <div className='flex flex-row justify-between items-center text-[5vw] font-poppinsSemiBold'>{t.chidimaar}</div>
               <div className='flex flex-row justify-between items-center text-[4.5vw] font-poppinsSemiBold opacity-65'>
-                A focused initiative by<br/>Meghna Sakore-Bordikar to<br/>address societal challenges<br/>and empower women.
+                {t.chidimaardesc}
               </div>
             </div>
             <div className='h-[50vw] flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[1vw] mt-[5vw] p-[5vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
@@ -598,17 +627,17 @@ const Social = () => {
               </svg>
             </div>
           </div>
-          <div id='rdSec' ref={rdRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
+          <div id='rdSecMob' ref={rdRefMob} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.75vw]'>
-              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>Rural Development: Initiatives</div>
+              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>{t.ruraldev}</div>
               <div className='flex items-center rounded-l-full h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[9vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[5vw] py-[3.5vw] pb-[4vw] gap-[2vw] rounded-[2vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[4.5vw] opacity-65 leading-[10vw]'>
-                To transform rural communities by<br/>improving education, healthcare, and<br/>infrastructure, while empowering<br/>farmers and creating sustainable<br/>livelihoods through collective efforts<br/>and innovative solutions.
+                {t.rdvision}
               </div>
             </div>
           </div>
@@ -617,92 +646,92 @@ const Social = () => {
           </div>
           <div className='h-fit w-full pt-[2.8vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col justify-between items-center w-full mt-[1.5vw] p-[5vw] rounded-[1.5vw] border border-cor shadow-cs2 bg-black bg-opacity-[0.03]'>
-              <div className='flex flex-row justify-between items-center text-[4.75vw] font-poppinsSemiBold'>Key Focus Areas and Initiatives</div>
+              <div className='flex flex-row justify-between items-center text-[4.75vw] font-poppinsSemiBold'>{t.keyfocus}</div>
             </div>
             <div className={`h-[20vw] min-h-fit w-full pt-[2.7vw] pb-[2vw] flex flex-row overflow-x-auto snap-x snap-mandatory scroll-smooth pointer-events-none touch-none ${classes.noScroll}`} ref={carouselRef}>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Primary Education Awareness</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.primaryed}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                    <li>Highlighting the role of education in improving lives.</li>
-                    <li>Encouraging education for the girl child and reducing the gender gap.</li>
+                    <li>{t.primaryed1}</li>
+                    <li>{t.primaryed2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Agricultural Advancement</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.agriculturaladv}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                    <li>Promoting better seed supply and improved land and water management techniques.</li>
-                    <li>Encouraging double and triple cropping systems to increase farmers’ income.</li>
+                    <li>{t.agriculturaladv1}</li>
+                    <li>{t.agriculturaladv2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Digital and Financial Inclusion</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.digitalfinance}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
-                    <li>Supporting digital literacy and access to financial services in rural areas.</li>
-                    <li>Empowering rural capacities and creating sustainable livelihoods.</li>
+                    <li>{t.digitalfinance1}</li>
+                    <li>{t.digitalfinance2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Addressing Literacy and Gender Divide</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.literacy}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Targeting the 25% of Indian adults who remain illiterate.</li>
-                    <li>Investing in rural women's education and vocational training to bridge the gender divide.</li>
+                    <li>{t.literacy1}</li>
+                    <li>{t.literacy2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Infrastructure Development</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.infrastructure}</div>
                 <div className='flex flex-col justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
-                  Advocating for substantial investments in:
+                  {t.infrastructure1}
                   <ul className='list-outside list-disc ml-[-4vw] text-start'>
-                    <li>Power supply.</li>
-                    <li>Broadband connectivity.</li>
-                    <li>Transportation networks.</li>
+                    <li>{t.infrastructure2}</li>
+                    <li>{t.infrastructure3}</li>
+                    <li>{t.infrastructure4}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Scientific Engagement for Students</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.scientific}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Organizing science festivals to spark curiosity and innovation.</li>
-                    <li>Hosting research festivals and science workshops for secondary school and junior college students.</li>
+                    <li>{t.scientific1}</li>
+                    <li>{t.scientific2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Health Awareness</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.health}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Hygienic food preparation and consumption.</li>
-                    <li>Access to pure drinking water.</li>
-                    <li>Awareness of heart disease care.</li>
-                    <li>Solutions for malnutrition challenges.</li>
+                    <li>{t.health1}</li>
+                    <li>{t.health2}</li>
+                    <li>{t.health3}</li>
+                    <li>{t.health4}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-start text-[3.8vw] font-poppinsSemiBold'>Job Creation and Industrial Development</div>
+                <div className='flex flex-row justify-start items-center text-start text-[3.8vw] font-poppinsSemiBold'>{t.jobcreation}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Encouraging theoretical knowledge combined with practical fieldwork to prepare the youth for industrial roles.</li>
-                    <li>Advocating for industrial clusters in Parbhani to boost employment, particularly in horticulture and organic farming.</li>
+                    <li>{t.jobcreation1}</li>
+                    <li>{t.jobcreation2}</li>
                   </ul>
                 </div>
               </div>
               <div className='h-full w-[90.35vw] flex flex-col justify-start items-start border border-cor shadow-cs2 rounded-[1vw] px-[5vw] pt-[3vw] pb-[2.5vw] gap-[1.25vw] box-border flex-shrink-0'>
-                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>Support for Farmers</div>
+                <div className='flex flex-row justify-start items-center text-[3.8vw] font-poppinsSemiBold'>{t.farmers}</div>
                 <div className='flex flex-row justify-start items-center text-[3.25vw] font-poppinsMedium leading-[6vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
-                    <li>Advocacy for proper crop pricing and fair electricity supply.</li>
-                    <li>Improving transportation infrastructure and connectivity.</li>
-                    <li>Establishing storage facilities such as warehouses/godowns for produce.</li>
+                    <li>{t.farmers1}</li>
+                    <li>{t.farmers2}</li>
+                    <li>{t.farmers3}</li>
                   </ul>
                 </div>
               </div>
@@ -718,35 +747,35 @@ const Social = () => {
               ))}
             </div>
           </div>
-          <div id='envSec' ref={envRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
+          <div id='envSecMob' ref={envRefMob} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.75vw]'>
-              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>Environmental Sustainability</div>
+              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[3.5vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>{t.sustainability}</div>
               <div className='flex items-center rounded-l-full h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[9vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[5vw] py-[3.5vw] pb-[4vw] gap-[2vw] rounded-[2vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[4.5vw] opacity-65 leading-[10vw]'>
-                To promote environmental sustainability<br/>by balancing development with nature,<br/>addressing climate challenges, and<br/>fostering community-driven initiatives<br/>that preserve and restore ecosystems for<br/>future generations.
+                {t.sustainabilityvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col-reverse justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-start text-[3.5vw] leading-[7.5vw] py-[5vw]'>
-                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>Initiatives</span>
-                <span className='text-[4vw] font-poppinsSemiBold'>Green drives</span>
+                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>{t.initiatives}</span>
+                <span className='text-[4vw] font-poppinsSemiBold'>{t.greendrives}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li>Annual tree plantation campaigns during monsoons to enhance greenery and arrest soil erosion.</li>
-                  <li>Efforts to improve groundwater table levels through afforestation.</li>
-                  <li>Integrating environment-friendly practices in infrastructure development and road widening projects.</li>
+                  <li>{t.greendrives1}</li>
+                  <li>{t.greendrives2}</li>
+                  <li>{t.greendrives3}</li>
                 </ul>
 
-                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>Water Conservation</span>
+                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>{t.waterconservation}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li>Programs to address frequent droughts and ensure equitable water distribution for communities and agriculture.</li>
-                  <li>Awareness campaigns on efficient water usage in households and industries.</li>
+                  <li>{t.waterconservation1}</li>
+                  <li>{t.waterconservation2}</li>
                 </ul>
               </div>
               <img className='w-full' src={s3}/>
@@ -757,110 +786,110 @@ const Social = () => {
               <img className='w-full h-[60vw] rounded-[1.5vw]' src={tree}/>
               <div className='bg-black h-full w-full absolute top-0 opacity-20 rounded-[1.5vw]'></div>
               <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col justify-between items-center w-[77vw] p-[3vw] pl-0 gap-[1.25vw] rounded-[1.5vw] shadow-cs2 bg-white bg-opacity-[0.8]'>
-                <div className='flex flex-row justify-between items-center text-[4vw] font-poppinsSemiBold'>Achievements and Impact</div>
+                <div className='flex flex-row justify-between items-center text-[4vw] font-poppinsSemiBold'>{t.achievement}</div>
                 <div className='flex flex-row justify-between items-center'>
                   <ul className='list-outside list-disc ml-[7.5vw] text-start font-poppinsMedium text-[3.5vw] leading-[4.5vw]'>
-                    <li>Improved groundwater levels and soil stability in regions with plantation drives.</li>
-                    <li>Encouraged community participation in environmental conservation efforts.</li>
-                    <li>Struck a balance between urbanization and environmental preservation.</li>
+                    <li>{t.waterconservation1}</li>
+                    <li>{t.waterconservation2}</li>
+                    <li>{t.waterconservation3}</li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
-          <div id='ythSec' ref={ythRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
+          <div id='ythSecMob' ref={ythRefMob} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.75vw]'>
-              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[15vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>Empowering the Future:<br/>Youth Empowerment</div>
+              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[15vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>{t.youthdev}</div>
               <div className='flex items-center rounded-l-full h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[14vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[5vw] py-[3.5vw] pb-[4vw] gap-[2vw] rounded-[2vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[4.5vw] opacity-65 leading-[10vw]'>
-                To promote environmental sustainability<br/>by balancing development with nature,<br/>addressing climate challenges, and<br/>fostering community-driven initiatives<br/>that preserve and restore ecosystems for<br/>future generations.
+                {t.youthvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col-reverse justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs3 hover:scale-[102%] transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-start text-[3.5vw] leading-[7.5vw] py-[5vw]'>
-                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>Initiatives</span>
-                <span className='text-[4vw] font-poppinsSemiBold'>Educational Support:</span>
+                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>{t.initiatives}</span>
+                <span className='text-[4vw] font-poppinsSemiBold'>{t.edsupp}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li>Distribution of educational materials to underprivileged students to improve access to education.</li>
-                  <li>fforts to reduce school dropouts through awareness campaigns and financial aid programs.</li>
+                  <li>{t.edsupp1}</li>
+                  <li>{t.edsupp2}</li>
                 </ul>
-                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>Skill Development:</span>
+                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>{t.skilldev}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li>Programs to enhance decision-making, self-control, and leadership skills among youth.</li>
-                  <li>Workshops focused on developing a positive sense of self and a moral belief system.</li>
+                  <li>{t.skilldev1}</li>
+                  <li>{t.skilldev2}</li>
                 </ul>
-                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>Community Transformation:</span>
+                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>{t.community}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li>Encouraging youth to engage in projects that improve their communities.</li>
-                  <li>Creating mentorship programs where educated youth inspire and guide others.</li>
+                  <li>{t.community1}</li>
+                  <li>{t.community2}</li>
                 </ul>
               </div>
               <img className='w-full' src={s4}/>
             </div>
           </div>
-          <div id='fwSec' ref={fwRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
+          <div id='fwSecMob' ref={fwRefMob} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.75vw]'>
-              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[15vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>Empowering Farmers for a<br/>Sustainable Future</div>
+              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[15vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>{t.farmersemp}</div>
               <div className='flex items-center rounded-l-full h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[14vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[5vw] py-[3.5vw] pb-[4vw] gap-[2vw] rounded-[2vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[4.5vw] opacity-65 leading-[10vw]'>
-                To empower farmers with sustainable<br/>solutions, improve productivity, and<br/>promote education for holistic rural<br/>development by addressing challenges like<br/>water scarcity, low crop prices, and soil<br/>degradation.
+                {t.farmervision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col-reverse justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs3 hover:scale-[102%] transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-start text-[3.5vw] leading-[7.5vw] py-[5vw]'>
-                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>Meghna Didi has taken significant initiatives to support farmers by addressing their fundamental challenges and promoting sustainable practices:</span>
+                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>{t.farmerinitiatives}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li><span className='font-poppinsSemiBold'>Seminars for Farmer Welfare:</span> Organized to understand and address farmer concerns effectively.</li>
-                  <li><span className='font-poppinsSemiBold'>Encouraging Organic Farming:</span> Promoted organic farming as a cost-effective and eco-friendly alternative, emphasizing soil fertility, human health, and environmental protection.</li>
-                  <li><span className='font-poppinsSemiBold'>Advocating for Farmers' Rights:</span> Striving for loan waivers and better prices for crops to ensure financial stability for farmers.</li>
-                  <li><span className='font-poppinsSemiBold'>Commitment to Good Growth:</span> Supporting farmers in intensive farming methods that balance productivity with sustainability.</li>
+                  <li><span className='font-poppinsSemiBold'>{t.seminar}</span>{t.seminardesc}</li>
+                  <li><span className='font-poppinsSemiBold'>{t.organic}</span>{t.organicdesc}</li>
+                  <li><span className='font-poppinsSemiBold'>{t.rights}</span>{t.rightsdesc}</li>
+                  <li><span className='font-poppinsSemiBold'>{t.growth}</span>{t.growthdesc}</li>
                 </ul>
               </div>
               <img className='w-full' src={s5}/>
             </div>
           </div>
-          <div id='wSec' ref={womenRef} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
+          <div id='wSecMob' ref={womenRefMob} className='h-fit w-full pt-[4.25vw] px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-row justify-between items-center bg-cor w-full rounded-[1.75vw]'>
-              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[15vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>Empowering Women,<br/>Enriching Communities</div>
+              <div className='w-fit py-[2vw] pl-[2.5vw] pr-[15vw] text-start text-white text-[3.25vw] tracking-wider font-semibold'>{t.womenemp}</div>
               <div className='flex items-center rounded-l-full h-full flex-grow px-[2.5vw] pl-0 bg-white'>
                 <img className='h-[14vw]' src={sun}/>
               </div>
             </div>
             <div className='flex flex-col justify-between items-center w-full mt-[5vw] py-[3.5vw] pb-[4vw] gap-[2vw] rounded-[2vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>Vision</div>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[5vw]'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[4.5vw] opacity-65 leading-[10vw]'>
-                To empower women by providing them with<br/>a voice in decision-making, economic<br/>opportunities, and access to education<br/> and work. By uplifting women, we aim<br/>to create a ripple effect that enhances<br/>the well-being of families, strengthens<br/>communities, and drives societal progress.
+                {t.womenvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
             <div className='flex flex-col-reverse justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-start text-[3.5vw] leading-[7.5vw] py-[5vw]'>
-                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>Initiatives</span>
-                <span className='text-[4vw] font-poppinsSemiBold'>Anganwadi Group Support</span>
+                <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>{t.initiatives}</span>
+                <span className='text-[4vw] font-poppinsSemiBold'>{t.anganwadi}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li>Addressed the issue of women in Anganwadi groups being deprived of their jobs due to stay orders and delays.</li>
-                  <li>Collaborated with the Honourable CM of Maharashtra to resolve the issue, benefiting hundreds of women in Jintur and Sailu.</li>
+                  <li>{t.anganwadi1}</li>
+                  <li>{t.anganwadi2}</li>
                 </ul>
 
-                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>Promoting Self-Help Groups</span>
+                <span className='text-[4vw] font-poppinsSemiBold pt-[5vw] pb-[2.5vw]'>{t.selfhelpgroups}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-start font-poppins'>
-                  <li>Encouraged and supported various self-help groups in the constituency.</li>
-                  <li>Aimed at fostering self-reliance among housewives by creating opportunities for financial independence.</li>
+                  <li>{t.selfhelpgroups1}</li>
+                  <li>{t.selfhelpgroups2}</li>
                 </ul>
               </div>
               <img className='w-full' src={s6}/>

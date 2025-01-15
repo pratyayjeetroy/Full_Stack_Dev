@@ -55,7 +55,7 @@ const Header = () => {
   }, []);
 
   return (
-    <div className="w-full h-fit bg-transparent fixed top-0 z-[1]">
+    <div className="w-full h-fit bg-transparent fixed top-0 z-[1] select-none ">
       {/* D E S K T O P */}
       <div className="w-full px-[2vw] py-[1vw] bg-cor flex xxs:hidden tabPt:flex flex-row justify-between items-center text-white">
         <div className="flex flex-row items-center justify-between gap-[1vw]">
@@ -69,22 +69,22 @@ const Header = () => {
           <div className="cursor-pointer text-[0.9vw]" onClick={() => {navigate("/about")}}>ABOUT</div>
           <div
             className="cursor-pointer text-[0.9vw] relative flex flex-row items-center justify-center gap-[0.5vw] transition-all duration-200 ease-in-out group"
-            onClick={() => { navigate("/social") }}
+            // onClick={() => { navigate("/social") }}
             // onMouseEnter={handleMouseEnter}
           >
-            SOCIAL WORK
-            <svg className="h-[0.45vw] w-[1vw] z-[20]" onClick={(e) => { e.stopPropagation(); toggleMenu();}} xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
-              <path fillRule="evenodd" clipRule="evenodd" d="M7.20232 8.19458C7.01922 8.39014 6.77091 8.5 6.512 8.5C6.25309 8.5 6.00478 8.39014 5.82167 8.19458L0.298088 2.29348C0.204831 2.19725 0.130445 2.08214 0.0792721 1.95487C0.0280992 1.82761 0.00116347 1.69072 3.68659e-05 1.55222C-0.00108974 1.41371 0.0236155 1.27635 0.0727106 1.14815C0.121806 1.01995 0.194308 0.903476 0.285986 0.805532C0.377664 0.707587 0.486683 0.63013 0.60668 0.57768C0.726678 0.525229 0.855253 0.498836 0.9849 0.500039C1.11455 0.501243 1.24267 0.53002 1.3618 0.58469C1.48093 0.639361 1.58867 0.71883 1.67874 0.818461L6.512 5.98206L11.3453 0.818461C11.5294 0.628443 11.7761 0.523299 12.0321 0.525676C12.2881 0.528053 12.533 0.63776 12.714 0.831168C12.8951 1.02458 12.9977 1.28621 13 1.55972C13.0022 1.83323 12.9038 2.09674 12.7259 2.29348L7.20232 8.19458Z" fill="white"/>
+            <div className="" onClick={() => { navigate("/social") }}>SOCIAL WORK</div>
+            <svg className="p-[0.2vw] h-[1vw] w-[1vw] z-[20] bg-white rounded-[0.1vw]" onClick={(e) => { e.stopPropagation(); toggleMenu();}} xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+              <path fill="#E85112" fillRule="evenodd" clipRule="evenodd" d="M7.20232 8.19458C7.01922 8.39014 6.77091 8.5 6.512 8.5C6.25309 8.5 6.00478 8.39014 5.82167 8.19458L0.298088 2.29348C0.204831 2.19725 0.130445 2.08214 0.0792721 1.95487C0.0280992 1.82761 0.00116347 1.69072 3.68659e-05 1.55222C-0.00108974 1.41371 0.0236155 1.27635 0.0727106 1.14815C0.121806 1.01995 0.194308 0.903476 0.285986 0.805532C0.377664 0.707587 0.486683 0.63013 0.60668 0.57768C0.726678 0.525229 0.855253 0.498836 0.9849 0.500039C1.11455 0.501243 1.24267 0.53002 1.3618 0.58469C1.48093 0.639361 1.58867 0.71883 1.67874 0.818461L6.512 5.98206L11.3453 0.818461C11.5294 0.628443 11.7761 0.523299 12.0321 0.525676C12.2881 0.528053 12.533 0.63776 12.714 0.831168C12.8951 1.02458 12.9977 1.28621 13 1.55972C13.0022 1.83323 12.9038 2.09674 12.7259 2.29348L7.20232 8.19458Z"/>
             </svg>
             <div
-              className={`absolute top-[2vw] left-0 w-[13vw] rounded-[0.2vw] p-[0.5vw] shadow-cs1 text-start bg-white text-black z-[0] transition-all duration-200 ease-in-out ${isMenuVisible ? "block" : "hidden"}`}
+              className={`absolute top-[2vw] left-0 w-[13vw] rounded-[0.2vw] p-[0.5vw] shadow-cs4 text-start bg-white text-black z-[0] transition-all duration-200 ease-in-out ${isMenuVisible ? "block" : "hidden"}`}
               onMouseLeave={handleMouseLeave}
             >
               <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("edSec")}}>Education</div>
               <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("rdSec")}}>Rural Development</div>
               <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("envSec")}}>Environment</div>
               <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("ythSec")}}>Youth Empowerment</div>
-              <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("fwSec")}}>Farmer Welfare</div>
+              <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("fwSec")}}>Farmers Welfare</div>
               <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("wSec")}}>Women Empowerment</div>
             </div>
           </div>
