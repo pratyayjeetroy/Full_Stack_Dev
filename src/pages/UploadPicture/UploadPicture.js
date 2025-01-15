@@ -1,5 +1,10 @@
 import React, { useState } from "react";
+import DatePicker from "react-datepicker";
+import DateTime from "react-datetime"
+import "react-datepicker/dist/react-datepicker.css";
 import Header from '../../components/Header/Header.js'
+import Footer from '../../components/Footer/Footer.js'
+import calendar from '../../images/calender.png'
 
 const UploadPicture = () => {
     const [file, setFile] = useState(null);
@@ -7,6 +12,14 @@ const UploadPicture = () => {
     const [categories, setCategories] = useState([]);
     const [message, setMessage] = useState("");
     const [imagePath, setImagePath] = useState("");
+    const [selectedDate, setSelectedDate] = useState(null);
+    const today = new Date();
+    const [files, setFiles] = useState([]);
+  
+    const selectDateHandler = (date) => {
+      setSelectedDate(date);
+      console.log("Selected Date:", date);
+    };
 
     const categoryAbbreviations = {
       "Social Welfare": "sw",
@@ -14,17 +27,33 @@ const UploadPicture = () => {
       "Rural Development": "rd",
       "Youth Development": "yd",
       "Women Empowerment": "we"
-  };
-  
-    // Handle file selection
+    };
+
     const handleFileChange = (e) => {
-        const selectedFile = e.target.files[0];
-        if (selectedFile && !selectedFile.type.startsWith("image/")) {
-          setMessage("Please upload a valid image file.");
-          return;
-        }
-        setFile(selectedFile);
-    };      
+      const selectedFiles = Array.from(e.target.files);
+      const validFiles = selectedFiles.filter(file => file.type.startsWith("image/"));
+      
+      if (validFiles.length !== selectedFiles.length) {
+        setMessage("Please upload only image files.");
+      } else {
+        setMessage(""); // Clear the message
+        setFiles(prevFiles => [...prevFiles, ...validFiles]);
+      }
+    };
+
+    const handleRemoveFile = (fileToRemove) => {
+      setFiles(files.filter(file => file !== fileToRemove));
+    };
+
+    // Handle file selection
+    // const handleFileChange = (e) => {
+    //     const selectedFile = e.target.files[0];
+    //     if (selectedFile && !selectedFile.type.startsWith("image/")) {
+    //       setMessage("Please upload a valid image file.");
+    //       return;
+    //     }
+    //     setFile(selectedFile);
+    // };      
   
     // Handle form field changes
     const handleDateChange = (e) => {
@@ -45,75 +74,194 @@ const UploadPicture = () => {
     // Handle form submission
     const handleSubmit = async (e) => {
       e.preventDefault();
-      if (!file) {
-        setMessage("Please select a file.");
+    
+      if (files.length === 0) {
+        setMessage("Please select at least one file.");
         return;
       }
-      
-      if (categories.length === 0) {
-          alert("Please select at least one category.");
-          return;
-      }
-      
+    
+      // if (categories.length === 0) {
+      //   alert("Please select at least one category.");
+      //   return;
+      // }
+    
       console.log("Form submitted with categories:", categories);
-  
-      const formData = new FormData();
-      formData.append("image", file);
-      formData.append("date", date);
-      formData.append("categories", categories);
-      console.log(typeof("type: ", categories))
-      console.log(categories)
-  
-      try {
-        const response = await fetch("http://localhost:5050/api/uploadpic", {
-          method: "POST",
-          body: formData,
-        });
-  
-        const data = await response.json();
-        console.log(data)
-        if (response.ok) {
-          setMessage("Image uploaded successfully!");
-          setImagePath(`http://localhost:5050${data.image.path}`);
-        } else {
-          setMessage(data.error || "An error occurred.");
+    
+      for (const file of files) {
+        const formData = new FormData();
+        formData.append("image", file);
+        formData.append("date", date);
+        formData.append("categories", categories);
+    
+        try {
+          const response = await fetch("http://localhost:5050/api/uploadpic", {
+            method: "POST",
+            body: formData,
+          });
+    
+          const data = await response.json();
+          if (response.ok) {
+            setMessage((prevMessage) =>
+              prevMessage
+                ? `${prevMessage}\nImage ${file.name} uploaded successfully!`
+                : `Image ${file.name} uploaded successfully!`
+            );
+            console.log(`File: ${file.name} - Uploaded successfully`);
+          } else {
+            setMessage((prevMessage) =>
+              prevMessage
+                ? `${prevMessage}\nFailed to upload image ${file.name}.`
+                : `Failed to upload image ${file.name}.`
+            );
+            console.error(`File: ${file.name} - Error: ${data.error}`);
+          }
+        } catch (error) {
+          setMessage((prevMessage) =>
+            prevMessage
+              ? `${prevMessage}\nError uploading image ${file.name}.`
+              : `Error uploading image ${file.name}.`
+          );
+          console.error(`File: ${file.name} - Network error`);
         }
-      } catch (error) {
-        setMessage("Error uploading image.");
       }
-    };
+    };    
   
     return (
         <div>
-            {/* <Header /> */}
-            <h1>Image Upload</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
-                  <label htmlFor="date">Date:</label>
-                  <input
-                    className="border border-black p-2 m-2"
-                    type="date"
-                    id="date"
-                    value={date}
-                    onChange={handleDateChange}
-                    required
-                    pattern="\d{4}-\d{2}-\d{2}"
-                    // placeholder="Enter date (YYYY-MM-DD)"
-                  />
+            <Header />
+            {/* D E S K T O P */}
+            <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]">
+              <div className='bg-cbg2 px-[3vw]'>
+                <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
+                  A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
                 </div>
-                <div>
-                <label htmlFor="categories">Category/Categories:</label>
-                <div className="border border-black p-2 m-2">
-                  <p className="font-bold">Select Categories:</p>
-                  {[
-                      "Social Welfare",
-                      "Education",
-                      "Rural Development",
-                      "Youth Development",
-                      "Women Empowerment",
-                  ].map((category) => (
-                      <label key={category} className="flex items-center pl-[40vw] justify-start">
+                <div className='w-full mb-[2vw] border-b-2 border-[#D0CCCB]'></div>
+              </div>
+              <form onSubmit={handleSubmit} className="flex flex-row bg-white">
+                <div className="flex flex-col justify-start items-start w-[30vw] pl-[3vw] pr-[1vw] pt-[1vw] pb-[2vw] gap-[0.5vw]">
+                  <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Image Details</div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">  
+                    <label htmlFor="date" className="mr-[1vw]">Select Date:</label>
+                    <input
+                      className="w-full flex-grow py-[0.25vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      type="date"
+                      id="date"
+                      value={date}
+                      onChange={handleDateChange}
+                      required
+                      pattern="\{4}-\d{2}-\d{2}"
+                    />
+                  </div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[0.5vw]">
+                    <label className="h-[3vw] w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Select Category/Categories:</label>
+                    <div className="w-full py-[0.5vw] pl-[1vw] gap-[1vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
+                      {[
+                        "Social Welfare",
+                        "Education",
+                        "Rural Development",
+                        "Youth Development",
+                        "Women Empowerment",
+                      ].map((category) => (
+                        <label key={category} className="flex items-center justify-start">
+                            <input
+                            className="mr-[0.5vw]"
+                              type="checkbox"
+                              value={categoryAbbreviations[category]}  // Using abbreviation value
+                              checked={categories.includes(categoryAbbreviations[category])}  // Checking based on abbreviation
+                              onChange={(e) => handleCategoriesChange(e, categoryAbbreviations[category])}  // Using abbreviation for change handler
+                              // required
+                            />
+                            <span>{category}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  <button className="w-[15vw] py-[0.75vw] mx-[1vw] rounded-[0.2vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
+                </div>
+                <div className="flex flex-grow p-[1vw] select-none">
+                  <div className="grid grid-cols-3 gap-[1vw] w-full py-[2vw]">
+                    {files.map((file, index) => (
+                      <div key={index} className="relative">
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt={`file-${index}`}
+                          className="w-full h-[12.5vw] object-cover rounded-[1vw]"
+                        />
+                        <button
+                          onClick={() => handleRemoveFile(file)}
+                          className="absolute top-[0.5vw] right-[0.5vw] flex justify-center items-center h-[3vw] w-[3vw] bg-black text-white rounded-full cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                    {/* Custom Upload Button */}
+                    <label
+                      htmlFor="file"
+                      className="h-[12.5vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[1vw] cursor-pointer"
+                    >
+                      <span className="text-[9.5vw] h-[10vw] w-[10vw] text-white flex justify-center items-center bg-cbg5 rounded-full">+</span>
+                    </label>
+              
+                    {/* Hidden File Input */}
+                    <input
+                      type="file"
+                      id="file"
+                      onChange={handleFileChange}
+                      multiple
+                      accept="image/*"
+                      style={{ display: "none" }} // Hides the native file input
+                    />
+                  </div>
+                </div>
+              </form>
+              {message && <p>{message}</p>}
+            </div>
+
+            {/* M O B I L E */}
+            <div className="flex tabPt:hidden flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[4vw]">
+              <div className='bg-cbg2 px-[5vw]'>
+                <div className='pt-[7.5vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
+                  A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.
+                </div>
+                <div className='w-full mb-[2vw] border-b-2 border-[#D0CCCB]'></div>
+              </div>
+              <form onSubmit={handleSubmit} className="flex flex-col bg-white px-[3vw]">
+                <div className="flex flex-col justify-start items-start w-full pr-[1vw] pt-[1vw] pb-[2vw] gap-[3vw]">
+                  <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">Upload Image Details</div>
+                  <div className="w-full flex flex-row justify-start items-center px-[1vw] gap-[3vw] relative">  
+                    <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">Select Date:</label>
+                    <img
+                      className="h-[5vw] cursor-pointer z-[2] hidden"
+                      src={calendar}
+                      alt="date calendar"
+                      onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
+                    />
+                    <input
+                      className="flex py-[0.5vw] w-fit opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      type="date"
+                      id="datemob"
+                      value={date}
+                      onChange={handleDateChange}
+                      required
+                      pattern="\{4}-\d{2}-\d{2}"
+                      placeholder="dd-mm-yyyy"
+                      // style={{ WebkitAppearance: "none" }}
+                    />
+                  </div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[3vw]">
+                    <label className="w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Select Category/Categories:</label>
+                    <div className="w-full py-[2vw] pl-[2vw] mt-[2vw] gap-[2vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
+                      {[
+                        "Social Welfare",
+                        "Education",
+                        "Rural Development",
+                        "Youth Development",
+                        "Women Empowerment",
+                      ].map((category) => (
+                        <label key={category} className="flex items-center justify-start">
                           <input
+                            className="mr-[2vw]"
                             type="checkbox"
                             value={categoryAbbreviations[category]}  // Using abbreviation value
                             checked={categories.includes(categoryAbbreviations[category])}  // Checking based on abbreviation
@@ -121,27 +269,52 @@ const UploadPicture = () => {
                             // required
                           />
                           <span>{category}</span>
-                      </label>
-                  ))}
-              </div>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  <button className="w-[40vw] py-[1vw] mx-[1vw] rounded-[1vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
                 </div>
-                <div>
-                <label htmlFor="file">Select an image to upload:</label>
-                <input className="border border-black p-2 m-2" type="file" id="file" onChange={handleFileChange} required />
+                <div className="flex flex-grow p-[1vw] select-none">
+                  <div className="grid grid-cols-2 gap-[3vw] w-full pt-[2vw] pb-[3vw]">
+                    {files.map((file, index) => (
+                      <div key={index} className="relative">
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt={`file-${index}`}
+                          className="w-full h-[30vw] object-cover rounded-[2vw]"
+                        />
+                        <button
+                          onClick={() => handleRemoveFile(file)}
+                          className="absolute top-[2vw] right-[2vw] flex justify-center items-center h-[5vw] w-[5vw] bg-black text-[3vw] text-white rounded-full cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                    {/* Custom Upload Button */}
+                    <label
+                      htmlFor="file"
+                      className="h-[30vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[2vw] cursor-pointer"
+                    >
+                      <span className="text-[15vw] h-[20vw] w-[20vw] text-white flex justify-center items-center bg-cbg5 rounded-full">+</span>
+                    </label>
+              
+                    {/* Hidden File Input */}
+                    <input
+                      type="file"
+                      id="file"
+                      onChange={handleFileChange}
+                      multiple
+                      accept="image/*"
+                      style={{ display: "none" }} // Hides the native file input
+                    />
+                  </div>
                 </div>
-                <button className="border border-black p-2 m-2" type="submit">Upload</button>
-            </form>
-            {message && <p>{message}</p>}
-            {imagePath && (
-              <div>
-                <h2>Uploaded Image:</h2>
-                <img
-                  src={imagePath}
-                  alt="Uploaded"
-                  style={{ width: "300px", height: "auto", marginTop: "20px" }}
-                />
-              </div>
-            )}
+              </form>
+              {message && <p>{message}</p>}
+            </div>
+            <Footer />
         </div>
     )
 }
