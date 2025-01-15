@@ -11,19 +11,19 @@ import calendar from '../../images/calender.png'
 const UploadPicture = () => {
     const { language } = useLanguage();
     const t = translations[language];
-    const [file, setFile] = useState(null);
+    // const [file, setFile] = useState(null);
     const [date, setDate] = useState("");
     const [categories, setCategories] = useState([]);
     const [message, setMessage] = useState("");
-    const [imagePath, setImagePath] = useState("");
-    const [selectedDate, setSelectedDate] = useState(null);
+    // const [imagePath, setImagePath] = useState("");
+    // const [selectedDate, setSelectedDate] = useState(null);
     const today = new Date();
     const [files, setFiles] = useState([]);
   
-    const selectDateHandler = (date) => {
-      setSelectedDate(date);
-      console.log("Selected Date:", date);
-    };
+    // const selectDateHandler = (date) => {
+    //   setSelectedDate(date);
+    //   console.log("Selected Date:", date);
+    // };
 
     const categoryAbbreviations = {
       "Social Welfare": "sw",
@@ -48,16 +48,6 @@ const UploadPicture = () => {
     const handleRemoveFile = (fileToRemove) => {
       setFiles(files.filter(file => file !== fileToRemove));
     };
-
-    // Handle file selection
-    // const handleFileChange = (e) => {
-    //     const selectedFile = e.target.files[0];
-    //     if (selectedFile && !selectedFile.type.startsWith("image/")) {
-    //       setMessage("Please upload a valid image file.");
-    //       return;
-    //     }
-    //     setFile(selectedFile);
-    // };      
   
     // Handle form field changes
     const handleDateChange = (e) => {
@@ -78,6 +68,7 @@ const UploadPicture = () => {
     // Handle form submission
     const handleSubmit = async (e) => {
       e.preventDefault();
+      console.log("submitting form ------------->")
     
       if (files.length === 0) {
         setMessage("Please select at least one file.");
@@ -89,44 +80,44 @@ const UploadPicture = () => {
       //   return;
       // }
     
-      console.log("Form submitted with categories:", categories);
+      // console.log("Form submitted with categories:", categories);
     
+      let allUploadedSuccessfully = true; // Track if all files are uploaded successfully
+      let message = ""; // Temporary message to construct final feedback
+
       for (const file of files) {
         const formData = new FormData();
         formData.append("image", file);
         formData.append("date", date);
         formData.append("categories", categories);
-    
+
         try {
           const response = await fetch("http://localhost:5050/api/uploadpic", {
             method: "POST",
             body: formData,
           });
-    
+
           const data = await response.json();
           if (response.ok) {
-            setMessage((prevMessage) =>
-              prevMessage
-                ? `${prevMessage}\nImage ${file.name} uploaded successfully!`
-                : `Image ${file.name} uploaded successfully!`
-            );
+            message += `Image ${file.name} uploaded successfully!\n`;
             console.log(`File: ${file.name} - Uploaded successfully`);
           } else {
-            setMessage((prevMessage) =>
-              prevMessage
-                ? `${prevMessage}\nFailed to upload image ${file.name}.`
-                : `Failed to upload image ${file.name}.`
-            );
+            allUploadedSuccessfully = false;
+            message += `Failed to upload image ${file.name}.\n`;
             console.error(`File: ${file.name} - Error: ${data.error}`);
           }
         } catch (error) {
-          setMessage((prevMessage) =>
-            prevMessage
-              ? `${prevMessage}\nError uploading image ${file.name}.`
-              : `Error uploading image ${file.name}.`
-          );
+          allUploadedSuccessfully = false;
+          message += `Error uploading image ${file.name}.\n`;
           console.error(`File: ${file.name} - Network error`);
         }
+      }
+
+      // Set the final message after all uploads
+      if (allUploadedSuccessfully) {
+        setMessage("All files uploaded successfully!");
+      } else {
+        setMessage(message);
       }
     };    
   
@@ -180,7 +171,13 @@ const UploadPicture = () => {
                       ))}
                     </div>
                   </div>
-                  <button className="w-[15vw] py-[0.75vw] mx-[1vw] rounded-[0.2vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
+                  <button 
+                    className="w-[15vw] py-[0.75vw] mx-[1vw] rounded-[0.2vw] flex justify-center items-center bg-cor text-white" 
+                    type="submit" 
+                    // onClick={handleSubmit}
+                  >
+                      Upload
+                  </button>
                 </div>
                 <div className="flex flex-grow p-[1vw] select-none">
                   <div className="grid grid-cols-3 gap-[1vw] w-full py-[2vw]">
@@ -192,6 +189,7 @@ const UploadPicture = () => {
                           className="w-full h-[12.5vw] object-cover rounded-[1vw]"
                         />
                         <button
+                           type="button"
                           onClick={() => handleRemoveFile(file)}
                           className="absolute top-[0.5vw] right-[0.5vw] flex justify-center items-center h-[3vw] w-[3vw] bg-black text-white rounded-full cursor-pointer"
                         >
@@ -289,6 +287,7 @@ const UploadPicture = () => {
                           className="w-full h-[30vw] object-cover rounded-[2vw]"
                         />
                         <button
+                         type="button"
                           onClick={() => handleRemoveFile(file)}
                           className="absolute top-[2vw] right-[2vw] flex justify-center items-center h-[5vw] w-[5vw] bg-black text-[3vw] text-white rounded-full cursor-pointer"
                         >
