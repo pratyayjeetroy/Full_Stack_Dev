@@ -78,33 +78,33 @@ const translations = {
         
             },
             y2018:{
-                title: "Launch of Water Conservation Drive",
-                description: "Meghna Bordikar initiated a large-scale water conservation campaign in Jintur, focusing on rainwater harvesting and restoring traditional water reservoirs.",
+                title: "Community Engagement",
+                description: "Actively visits villages, living among the people to understand their challenges and needs, strengthening her connection with constituents. This hands-on approach allows her to provide targeted solutions and build trust within the community.",
                 
             },
             y2019:{
-                title: "Victory in Assembly Elections",
-        description: "Meghna Bordikar won her first term as MLA from Jintur constituency, defeating NCP’s Vijay Manikrao Bhamale with a development-focused agenda.",
+                title: "Maharashtra Assembly Elections",
+        description: "Elected as a Member of the Maharashtra Legislative Assembly from the Jintur constituency in Parbhani, winning by a margin of 3,717 votes. This victory solidifies her position as one of the strongest women politicians in Marathwada.",
         
             },
             y2020:{
-                title: "Farmer Support Schemes",
-                description: "Bordikar launched initiatives to provide subsidized loans and improved irrigation facilities for farmers, boosting agricultural productivity in the region.",
+                title: "Agricultural Development Initiatives",
+                description: "Implements schemes to provide subsidized loans to farmers and maintain fertilizer reserves, directing state resources towards agricultural development. She supports farmers with affordable loans and fertilizer reserves for growth.",
                 
             },
             y2021:{
-                title: "Women's Empowerment Programs",
-        description: "She introduced skill development workshops for women, empowering them to become financially independent and start small businesses.",
+                title: "Continued Advocacy",
+        description: "Focuses on tackling issues of unemployment through education and furthering women and youth empowerment, reinforcing her commitment to community development. Her efforts create opportunities for skill development and sustainable employment.",
                   
             },
             y2023:{
-                title: "Inauguration of Smart Village Project",
-                description: "Under her leadership, the first smart village in Jintur was established, incorporating modern infrastructure and digital facilities for rural development.",
+                title: "Environmental Initiatives",
+                description: "She expands her environmental efforts, promoting tree planting and sustainable practices within the community. She encourages eco-conscious living, fostering a greener and more resilient future.",
                          
             },
             y2024:{
-                title: " Appointment as Minister of State",
-                description: "Meghna Bordikar was appointed as Maharashtra's Minister of State, focusing on Public Health, Women & Child Development, and Water Supply portfolios.",
+                title: "Ongoing Community Projects",
+                description: "She leads initiatives to improve education, healthcare, and infrastructure in Parbhani, ensuring no family is left behind. Her leadership fosters lasting, holistic community development.",
                         
             },
           
@@ -338,35 +338,30 @@ cardData: {
         "सार्वजनिक शौचालयांची स्थिती सुधारण्यासाठी घेतलेल्या उपक्रमांतर्गत बांधकामाचे पूर्वी व नंतरचे फोटो, ज्यामुळे स्वच्छता, प्रवेशयोग्यता आणि समाजाच्या एकूण आरोग्यामध्ये सुधारणा झाली.",
     },
     y2018: {
-      title: "जलसंधारण मोहिमेचा प्रारंभ",
-      description:
-        "मेघना बोरडिकर यांनी जिंतूरमध्ये मोठ्या प्रमाणावर जलसंधारण मोहिम सुरू केली, ज्यामध्ये पावसाचे पाणी साठवणे आणि पारंपरिक जलस्रोत पुनरुज्जीवित करण्यावर भर दिला.",
-    },
-    y2019: {
-      title: "विधानसभा निवडणुकीतील विजय",
-      description:
-        "मेघना बोरडिकर यांनी जिंतूर मतदारसंघातून पहिल्या वेळी आमदार म्हणून विजय मिळवला, राष्ट्रवादी कॉंग्रेसचे विजय माणिकराव भामले यांचा विकास-केंद्रित अजेंडाने पराभव केला.",
-    },
-    y2020: {
-      title: "शेतकरी समर्थन योजना",
-      description:
-        "बोरडिकर यांनी शेतकऱ्यांसाठी सबसिडीवर कर्ज आणि सुधारित सिंचन सुविधांसाठी योजना सुरू केल्या, ज्यामुळे कृषी उत्पादनात वाढ झाली.",
-    },
-    y2021: {
-      title: "महिला सक्षमीकरण कार्यक्रम",
-      description:
-        "महिलांसाठी कौशल्य विकास कार्यशाळा सुरू केल्या, ज्यामुळे त्या आर्थिकदृष्ट्या स्वतंत्र बनल्या आणि छोट्या व्यवसायांची सुरुवात करू शकल्या.",
-    },
-    y2023: {
-      title: "स्मार्ट गाव प्रकल्पाचा शुभारंभ",
-      description:
-        "त्यांच्या नेतृत्वाखाली जिंतूरमध्ये पहिले स्मार्ट गाव स्थापन झाले, ज्यामध्ये आधुनिक पायाभूत सुविधा आणि ग्रामीण विकासासाठी डिजिटल सुविधा समाविष्ट होत्या.",
-    },
-    y2024: {
-      title: "राज्यमंत्री म्हणून नियुक्ती",
-      description:
-        "मेघना बोरडिकर यांची महाराष्ट्राच्या राज्यमंत्रीपदी नियुक्ती झाली, जिथे त्यांनी सार्वजनिक आरोग्य, महिला व बाल विकास, आणि जलपुरवठा या खात्यांवर लक्ष केंद्रित केले.",
-    },
+      title: "सामुदायिक सहभाग",
+      description: "गावांमध्ये सक्रियपणे भेट देऊन लोकांमध्ये राहून त्यांच्या समस्या आणि गरजा समजून घेतात. हा प्रत्यक्ष दृष्टिकोन त्यांना समुदायाशी विश्वास मजबूत करण्यासाठी आणि योग्य उपाययोजना करण्यासाठी सक्षम बनवतो.",
+  },
+  y2019: {
+      title: "महाराष्ट्र विधानसभा निवडणुका",
+      description: "परभणीच्या जिंतूर मतदारसंघातून महाराष्ट्र विधानसभेची सदस्य म्हणून निवडून आल्या, 3,717 मतांच्या फरकाने विजय मिळवला. हा विजय त्यांना मराठवाड्यातील एक बलाढ्य महिला राजकारणी म्हणून स्थापित करतो.",
+  },
+  y2020: {
+      title: "कृषी विकास उपक्रम",
+      description: "शेतकऱ्यांना अनुदानित कर्जे आणि खतांचा साठा उपलब्ध करून देणाऱ्या योजना राबवतात, आणि कृषी विकासासाठी राज्यातील संसाधने वळवतात. त्या शेतकऱ्यांना किफायतशीर कर्जे आणि खतांचा साठा उपलब्ध करून देतात.",
+  },
+  y2021: {
+      title: "सततचे समर्थन",
+      description: "शिक्षणाच्या माध्यमातून बेरोजगारीचे प्रश्न सोडविण्यावर आणि महिला व तरुणांच्या सक्षमीकरणावर लक्ष केंद्रित करतात, सामुदायिक विकासाबद्दलची त्यांची वचनबद्धता बळकट करतात. त्यांच्या प्रयत्नांमुळे कौशल्य विकास आणि शाश्वत रोजगाराच्या संधी निर्माण होतात.",
+  },
+  y2023: {
+      title: "पर्यावरणीय उपक्रम",
+      description: "त्या पर्यावरणीय उपक्रम वाढवतात, समुदायामध्ये झाडे लावणे आणि शाश्वत पद्धतींना प्रोत्साहन देतात. त्या पर्यावरण-जागरूक जीवनशैलीला प्रोत्साहन देतात, हरित आणि अधिक लवचिक भविष्याचा पाया घालतात.",
+  },
+  y2024: {
+      title: "सामुदायिक प्रकल्प सुरूच",
+      description: "परभणीत शिक्षण, आरोग्य आणि पायाभूत सुविधा सुधारण्यासाठी उपक्रमांचे नेतृत्व करतात, हे सुनिश्चित करतात की कोणतेही कुटुंब मागे राहणार नाही. त्यांचे नेतृत्व शाश्वत, सर्वसमावेशक सामुदायिक विकासाला प्रोत्साहन देते.",
+  },
+  
   },
   
 home3:"सकारात्मक बदलाचा वारसा",
@@ -659,33 +654,30 @@ hi: {
           "सार्वजनिक शौचालयों का निर्माण कर स्वच्छता और पहुंच में सुधार किया।",
       },
       y2018: {
-        title: "जल संरक्षण अभियान की शुरुआत",
-        description:
-          "बारिश के जल संचयन और जलाशयों के पुनर्निर्माण पर जोर दिया।",
-      },
-      y2019: {
-        title: "विधानसभा चुनाव में जीत",
-        description: "परभणी से विधायक चुनी गईं।",
-      },
-      y2020: {
-        title: "किसान सहायता योजनाएं",
-        description:
-          "किसानों के लिए सब्सिडी वाले ऋण और सिंचाई की सुविधा सुनिश्चित की।",
-      },
-      y2021: {
-        title: "महिला सशक्तिकरण कार्यक्रम",
-        description:
-          "महिलाओं के लिए व्यावसायिक प्रशिक्षण कार्यशालाओं का आयोजन किया।",
-      },
-      y2023: {
-        title: "स्मार्ट गांव परियोजना का उद्घाटन",
-        description: "परभणी में पहला स्मार्ट गांव स्थापित किया।",
-      },
-      y2024: {
-        title: "राज्य मंत्री नियुक्ति",
-        description:
-          "महाराष्ट्र सरकार में लोक स्वास्थ्य, महिला और बाल विकास, जल आपूर्ति विभाग की जिम्मेदारी सौंपी गई।",
-      },
+        title: "सामुदायिक जुड़ाव",
+        description: "गांवों का सक्रिय रूप से दौरा करती हैं, लोगों के बीच रहती हैं ताकि उनकी चुनौतियों और जरूरतों को समझ सकें। यह व्यावहारिक दृष्टिकोण उन्हें सामुदायिक विश्वास मजबूत करने और लक्षित समाधान प्रदान करने में सक्षम बनाता है।",
+    },
+    y2019: {
+        title: "महाराष्ट्र विधानसभा चुनाव",
+        description: "परभणी के जिंतूर विधानसभा क्षेत्र से महाराष्ट्र विधान सभा की सदस्य चुनी गईं, 3,717 वोटों के अंतर से जीत हासिल की। यह जीत उन्हें मराठवाड़ा की सबसे मजबूत महिला नेताओं में से एक के रूप में स्थापित करती है।",
+    },
+    y2020: {
+        title: "कृषि विकास पहल",
+        description: "किसानों को सब्सिडी वाले ऋण और उर्वरक भंडार उपलब्ध कराने की योजनाओं को लागू करती हैं, और राज्य के संसाधनों को कृषि विकास की ओर निर्देशित करती हैं। वह किसानों को किफायती ऋण और उर्वरक भंडार के माध्यम से समर्थन देती हैं।",
+    },
+    y2021: {
+        title: "निरंतर समर्थन",
+        description: "शिक्षा के माध्यम से बेरोजगारी के मुद्दों को हल करने और महिलाओं एवं युवाओं को सशक्त बनाने पर ध्यान केंद्रित करती हैं, सामुदायिक विकास के प्रति अपनी प्रतिबद्धता को सुदृढ़ करती हैं। उनके प्रयास कौशल विकास और स्थायी रोजगार के अवसर प्रदान करते हैं।",
+    },
+    y2023: {
+        title: "पर्यावरणीय पहल",
+        description: "वह अपने पर्यावरणीय प्रयासों को बढ़ाती हैं, समुदाय के भीतर वृक्षारोपण और स्थायी प्रथाओं को बढ़ावा देती हैं। वह पर्यावरण के प्रति जागरूक जीवनशैली को प्रोत्साहित करती हैं, एक हरित और अधिक लचीले भविष्य की नींव रखती हैं।",
+    },
+    y2024: {
+        title: "सामुदायिक परियोजनाएं जारी",
+        description: "परभणी में शिक्षा, स्वास्थ्य और बुनियादी ढांचे को सुधारने के लिए पहल का नेतृत्व करती हैं, यह सुनिश्चित करती हैं कि कोई भी परिवार पीछे न रह जाए। उनका नेतृत्व एक स्थायी, समग्र सामुदायिक विकास को प्रोत्साहित करता है।",
+    },
+    
     },
     home3: "सकारात्मक परिवर्तन की विरासत",
     home_tagline:"मेघना दीदी: जीवन को बदलते हुए, समुदायों को सशक्त बनाते हुए",

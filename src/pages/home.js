@@ -20,12 +20,12 @@ import left_button from "../images/leftarrow.png";
 import right_button from "../images/rightarrow.png";
 import Header from '../components/Header/Header.js';
 import Footer from '../components/Footer/Footer.js'
-import i_7 from "../images/n_18.jpg";
-import i_8 from "../images/n_19.jpg";
-import i_9 from "../images/n_20.jpg";
-import i_10 from "../images/n_21.jpg";
-import i_11 from "../images/n_23.jpg";
-import i_12 from "../images/n_24.jpg";
+import i_7 from "../images/h_18.png";
+import i_8 from "../images/h_19.png";
+import i_9 from "../images/h_20.png";
+import i_10 from "../images/h_21.png";
+import i_11 from "../images/h_22.png";
+import i_12 from "../images/h_23.png";
 import { useLanguage } from '../context/LanguageContext';
 import translations from '../components/translation.js';
 
@@ -131,13 +131,13 @@ const Home = () => {
         image: i_10,
       },
       {
-        year: "2023",
+        year: "2022",
         title: t.cardData.y2023.title,
         description: t.cardData.y2023.description,
         image: i_11,
       },
       {
-        year: "2024",
+        year: "2023",
         title: t.cardData.y2024.title,
         description: t.cardData.y2024.description,
         image: i_12,
