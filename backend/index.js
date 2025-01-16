@@ -10,6 +10,8 @@ import cors from "cors";
 import UploadRoute from './Route/UploadRoute.js';
 // const uploadEvent = require('./Route/UploadEvent.js');
 import auth_token from './Route/auth_token.js';
+import uploadEvent from './Route/UploadEvent.js';
+
 
 // Define file path and directory
 const __filename = fileURLToPath(import.meta.url);
@@ -56,3 +58,5 @@ mongoose
 
   // app.use("/auth", uploadEvent);
   app.use('/auth',auth_token)
+  app.use('/upload',uploadEvent)
+

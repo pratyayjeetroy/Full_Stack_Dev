@@ -87,5 +87,45 @@ router.get("/images", async (req, res) => {
     res.status(500).json({ error: "Server error. Please try again later." });
   }
 });
+router.post("/uploadevent", upload.single("image"), async (req, res) => {
+  try {
+    const {  date, content, name, location } = req.body;
+
+    // Validate date
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return res.status(400).json({ error: "Invalid date format. Use YYYY-MM-DD." });
+    }
+
+  
+
+    if (!req.file) {
+      return res.status(400).json({ error: "No file uploaded." });
+    }
+
+    const timestamp = Date.now();
+    const uniqueFilename = `${timestamp}-${uuidv4()}${path.extname(
+      req.file.originalname
+    )}`;
+    const imagePath = `/uploads/cover-${uniqueFilename}`;
+
+    const filePath = path.join(process.cwd(), "uploads", uniqueFilename);
+    fs.renameSync(req.file.path, filePath);
+   
+    const newImage = new Image({
+      date,
+      path: imagePath,
+    });
+
+    await newImage.save();
+
+    res.status(200).json({
+      message: "Image uploaded and metadata saved successfully.",
+      image: newImage,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Server error. Please try again later." });
+  }
+});
 
 export default router;

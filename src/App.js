@@ -11,6 +11,8 @@ import News from './pages/news';
 import UploadEvent from './pages/uploadevent.js';
 import LoginPage from './pages/admin_login.js';
 import UploadPage from './pages/upload.js';
+import CoverEvent from './pages/coverevent.js';
+import EventDetails from './components/viewEvent.js';
 
 
 function App() {
@@ -38,6 +40,8 @@ function App() {
             isAuthenticated() ? <UploadPage /> : <Navigate to="/admin" />
           }
         />
+          <Route path="/event" element={<CoverEvent />} />
+          <Route path="/events" element={<EventDetails />} />
 
 
         </Routes>
