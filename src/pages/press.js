@@ -39,10 +39,9 @@ const Press = () => {
 
   return (
     <div className={styles.galleryContainer}>
-      <h2 className={styles.heading}>A glimpse into the impactful journey...</h2>
-      <p className={styles.subHeading}>
-        Use the filters below to explore moments that resonate with progress and purpose.
-      </p>
+        <div className={styles.headcon}>
+      <h2 className={styles.header}>A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.</h2>
+      
 
       {/* Filters */}
       <div className={styles.filters}>
@@ -77,7 +76,7 @@ const Press = () => {
           Blogs
         </button>
       </div>
-
+      </div>
       {/* Image Grid */}
       <div className={styles.imageGrid}>
         {Array.isArray(filteredImages) && filteredImages.length > 0 ? (

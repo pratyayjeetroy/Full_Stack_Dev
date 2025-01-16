@@ -241,7 +241,7 @@ const UploadPicture = () => {
                       onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
                     />
                     <input
-                      className="flex py-[0.5vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="flex py-[1.5vw] px-[2vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
                       type="date"
                       id="datemob"
                       value={date}

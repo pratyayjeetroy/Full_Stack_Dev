@@ -1,27 +1,35 @@
 .galleryContainer {
     text-align: center;
-    padding: 2rem;
+    /* padding: 2rem; */
   }
-  
-  .heading {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
+  .header{
+    font-size: 1.3vw;
+    color: #000;
+    /* margin-bottom: 2vw; */
+    text-align: left;
+    font-style: normal;
+font-weight: 600;
+line-height:144.286%;
+letter-spacing: 1px;
+margin-bottom: 2rem;
+
   }
-  
-  .subHeading {
-    font-size: 1rem;
-    color: #555;
-    margin-bottom: 2rem;
-  }
+ .headcon{
+  background-color: #FCF8F7;
+margin: 0%;
+padding: 2rem;
+
+ }
   
   .filters {
     margin-bottom: 2rem;
+    display: flex;
   }
   
   .filters button {
     margin: 0 0.5rem;
-    padding: 0.5rem 1rem;
-    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 10%;
     background-color: #f0f0f0;
     cursor: pointer;
   }
@@ -33,39 +41,80 @@
   
   .imageGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+    gap: 0vw; /* Adjust the gap between images */
+    border: 1px solid black;
+    padding: 2rem;
+
   }
   
-  .imageCard {
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    overflow: hidden;
-    text-align: left;
-  }
+
   
   .imageLink {
     text-decoration: none;
     color: inherit;
+    
+  }
+  
+
+  
+
+  
+ 
+ 
+  .imageCard {
+    position: relative;
+    width: 95%;
+    margin: 10px;
+    overflow: hidden; 
+    border: 1px solid blue/* Ensures that the overlay is contained within the image card */
   }
   
   .image {
     width: 100%;
-    height: auto;
+    height: 300px;
+    display: block;
   }
   
   .imageInfo {
-    padding: 1rem;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark background with transparency */
+    color: #fff;
+    padding:3%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+ 
   }
   
   .imageTitle {
     margin: 0;
-    font-size: 1.2rem;
-    color: #333;
+    font-size: 1vw;
+    text-align: left;
+    color: #FFF;
+
+font-family: Inter;
+font-style: normal;
+font-weight: 700;
+line-height: 149.438%;
+letter-spacing: 0.088px;
   }
   
   .imageDate {
-    margin: 0.5rem 0 0;
-    color: #777;
+    margin-top: 0.5vw;
+    font-weight: lighter;
+    text-align: left;
+    color: #FFF;
+
+font-family: Inter;
+font-size: 1.2vw;
+font-style: normal;
+font-weight: 700;
+line-height: 125%;
+letter-spacing: 0.088px;
+
   }
   
