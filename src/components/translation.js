@@ -290,7 +290,7 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
       galleryCaps: "GALLERY",
       pressCaps: "PRESS",
       contactCaps: "CONTACT",
-      eventCaps: "EVENT",
+      eventCaps: "EVENTS",
       homePage: "Home",
       aboutPage: "About",
       social: "Social Work",

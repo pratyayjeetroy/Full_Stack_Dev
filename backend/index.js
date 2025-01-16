@@ -11,6 +11,7 @@ import UploadRoute from './Route/UploadRoute.js';
 // const uploadEvent = require('./Route/UploadEvent.js');
 import auth_token from './Route/auth_token.js';
 import uploadEvent from './Route/UploadEvent.js';
+import UploadPressRoute from "./Route/UploadPressRoute.js";
 
 
 // Define file path and directory
@@ -18,10 +19,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const uploadsDir = path.join(__dirname, "uploads");
+const uploadsDirPress = path.join(__dirname, "uploads/press");
 
 // Check if the uploads directory exists, if not, create it
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+if (!fs.existsSync(uploadsDirPress)) {
+  fs.mkdirSync(uploadsDirPress, { recursive: true });
 }
 
 const app = express();
@@ -59,4 +65,5 @@ mongoose
   // app.use("/auth", uploadEvent);
   app.use('/auth',auth_token)
   app.use('/upload',uploadEvent)
+  app.use('/pressupload',UploadPressRoute)
 

@@ -112,11 +112,12 @@ const UploadEvent = () => {
   
         const data = await response.json();
         if (response.ok) {
-          setMessage((prevMessage) =>
-            prevMessage
-              ? `${prevMessage}\nImage ${file.name} uploaded successfully!`
-              : `Image ${file.name} uploaded successfully!`
-          );
+          setMessage("File uploaded succesfully")
+          // setMessage((prevMessage) =>
+          //   prevMessage
+          //     ? `${prevMessage}\nImage ${file.name} uploaded successfully!`
+          //     : `Image ${file.name} uploaded successfully!`
+          // );
           console.log(`File: ${file.name} - Uploaded successfully`);
         } else {
           setMessage((prevMessage) =>
@@ -265,6 +266,7 @@ const UploadEvent = () => {
                         className="w-full h-[12.5vw] object-cover rounded-[1vw]"
                       />
                       <button
+                        type="button"
                         onClick={() => handleRemoveFile(file)}
                         className="absolute top-[0.5vw] right-[0.5vw] flex justify-center items-center h-[3vw] w-[3vw] bg-black text-white rounded-full cursor-pointer"
                       >
@@ -316,7 +318,7 @@ const UploadEvent = () => {
                     onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
                   />
                   <input
-                    className="flex py-[0.5vw] w-fit opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                    className="flex py-[0.5vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
                     type="date"
                     id="datemob"
                     value={date}
@@ -325,6 +327,49 @@ const UploadEvent = () => {
                     pattern="\{4}-\d{2}-\d{2}"
                     placeholder="dd-mm-yyyy"
                     // style={{ WebkitAppearance: "none" }}
+                  />
+                </div>
+                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                  <label htmlFor="eventName">Event Name:</label>
+                  <input
+                    className="w-full py-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                    type="text"
+                    id="eventName"
+                    value={eventName}
+                    onChange={(e) => setEventName(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                  <label htmlFor="location">Location:</label>
+                  <input
+                    className="w-full py-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                    type="text"
+                    id="location"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                  <label htmlFor="content">Content:</label>
+                  <textarea
+                    className="w-full py-[3.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                    id="content"
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
+                  <label htmlFor="coverImage">Cover Image:</label>
+                  <input
+                    className="w-full py-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                    type="file"
+                    id="coverImage"
+                    onChange={handleCoverImageChange}
+                    accept="image/*"
+                    required
                   />
                 </div>
 
@@ -340,6 +385,7 @@ const UploadEvent = () => {
                         className="w-full h-[30vw] object-cover rounded-[2vw]"
                       />
                       <button
+                        type="button"
                         onClick={() => handleRemoveFile(file)}
                         className="absolute top-[2vw] right-[2vw] flex justify-center items-center h-[5vw] w-[5vw] bg-black text-[3vw] text-white rounded-full cursor-pointer"
                       >
