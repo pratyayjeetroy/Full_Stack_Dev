@@ -14,6 +14,7 @@ import UploadPage from './pages/upload.js';
 import CoverEvent from './pages/coverevent.js';
 import EventDetails from './components/viewEvent.js';
 import UploadPress from "./pages/UploadPress/UploadPress.js";
+import Press from './pages/press.js';
 
 
 function App() {
@@ -32,8 +33,10 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/press" element={<News />} />
+          {/* <Route path="/press" element={<News />} /> */}
           <Route path="/uploadevent" element={<UploadEvent />} />
+          <Route path="/press" element={<Press />} />
+          {/* <Route path="/uploadevent" element={<UploadEvent />} /> */}
           <Route path="/admin" element={<LoginPage />} />
           <Route
           path="/uploadevent"

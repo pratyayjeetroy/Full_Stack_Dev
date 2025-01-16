@@ -21,8 +21,8 @@ const UploadPress = () => {
 
     const categoryAbbreviations = {
       "News": "news",
-      "Interviews": "interview",
-      "Press Release" : "pressrelease",
+      "Interviews": "interviews",
+      "Press Release" : "press release",
       "Blogs" : "blogs",
     };
 
