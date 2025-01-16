@@ -310,6 +310,28 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
 
       
       // Footer ---------------------------------------------------------------------------------->
+newsletter:"Subscribe Newsletters",
+enter_email:"Enter your email",
+suscribe:"Subcribe Now",
+f_home:"Home",
+f_about:"About",
+f_sw:"Social work",
+f_gallery:"Gallery",
+t_blog:"Blog",
+copyright:"© 2022 ABC. All rights reserved.",
+Admin_Panel:"Admin Panel",
+service:"Terms of Service",
+pp:"Privacy Policy",
+name:"Meghna Sakore Bordikar",
+f_Follow:"Follow us",
+      // Event---------------------------------------------------------------------------------->
+
+event1:"Welcome to Photo Gallery of Meghna Sakore Bordikar",
+event2:"Search Your Event Here",
+event_placeholder:"Type Event Name or Date[like 1 January]",
+event_search:"Search",
+event_searchtag:"Event Date Filter"
+
 
     },
     mr: {
@@ -613,7 +635,27 @@ All: "सर्व",
   hi: "हिंदी",
   
   // Footer ---------------------------------------------------------------------------------->
+  "newsletter": "न्यूजलेटरची सदस्यता घ्या",
+  "enter_email": "तुमचा ईमेल टाका",
+  "suscribe": "आता सदस्यता घ्या",
+  "f_home": "मुख्य पृष्ठ",
+  "f_about": "आमच्याबद्दल",
+  "f_sw": "सामाजिक कार्य",
+  "f_gallery": "गॅलरी",
+  "t_blog": "ब्लॉग",
+  "copyright": "© 2022 एबीसी. सर्व हक्क राखीव.",
+  "Admin_Panel": "प्रशासन पॅनेल",
+  "service": "सेवेच्या अटी",
+  "pp": "गोपनीयता धोरण",
+  "name": "मेघना साकोरे बोर्डिकर",
+  "f_Follow": "आमचे अनुसरण करा",
 
+   // Event---------------------------------------------------------------------------------->
+   "event1": "मेघना साकोरे बोर्डिकर यांच्या फोटो गॅलरीमध्ये आपले स्वागत आहे",
+   "event2": "इथे तुमचा कार्यक्रम शोधा",
+   "event_placeholder": "कार्यक्रमाचे नाव किंवा तारीख टाइप करा[उदा. 1 Jan]",
+   "event_search": "शोधा",
+   "event_searchtag": "कार्यक्रमाची तारीख फिल्टर करा"
 },
 hi: {
     about: "मेघना दीपक साकोरे बोर्डिकर के बारे में",
@@ -928,11 +970,29 @@ hi: {
       hi: "हिंदी",
       
       // Footer ---------------------------------------------------------------------------------->
-      
+      "newsletter": "समाचार पत्रिका सदस्यता लें",
+  "enter_email": "अपना ईमेल दर्ज करें",
+  "suscribe": "अभी सदस्यता लें",
+  "f_home": "मुख्य पृष्ठ",
+  "f_about": "हमारे बारे में",
+  "f_sw": "सामाजिक कार्य",
+  "f_gallery": "गैलरी",
+  "t_blog": "ब्लॉग",
+  "copyright": "© 2022 एबीसी. सर्वाधिकार सुरक्षित।",
+  "Admin_Panel": "प्रशासनिक पैनल",
+  "service": "सेवा की शर्तें",
+  "pp": "गोपनीयता नीति",
+  "name": "मेघना साकोरे बोर्डिकर",
+  "f_Follow": "हमें फॉलो करें",
+  // Event---------------------------------------------------------------------------------->
+ "event1": "मेघना साकोरे बोर्डिकर के फोटो गैलरी में आपका स्वागत है",
+ "event2": "यहां अपना इवेंट खोजें",
+ "event_placeholder": "इवेंट का नाम या तारीख टाइप करें[जैसे 1 Jan]",
+ "event_search": "खोजें",
+ "event_searchtag": "इवेंट तारीख फ़िल्टर"
   },
 
-
-
+ 
   };
   
   export default translations;
