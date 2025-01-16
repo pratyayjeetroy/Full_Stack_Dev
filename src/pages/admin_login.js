@@ -19,7 +19,7 @@ const LoginPage = () => {
     e.preventDefault();
  
     try {
-      const response = await axios.post("http://localhost:5010/auth/token", {
+      const response = await axios.post("http://localhost:5050/auth/token", {
         email,
         password,
       });
@@ -30,7 +30,7 @@ const LoginPage = () => {
       alert("Login Successful!");
  
       // Navigate to the upload page
-      navigate("/fileupload"); // React Router navigation
+      navigate("/uploadevent"); // React Router navigation
     } catch (err) {
         localStorage.removeItem("token");
  

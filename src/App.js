@@ -27,17 +27,23 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/social" element={<Social />} />
           <Route path="/gallery" element={<Gallery />} />
-          <Route path="/uploadpic" element={<UploadPicture />} />
+          {/* <Route path="/uploadpic" element={<UploadPicture />} /> */}
           <Route path="/about" element={<About />} />
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/press" element={<News />} />
-          <Route path="/uploadevent" element={<UploadEvent />} />
+          {/* <Route path="/uploadevent" element={<UploadEvent />} /> */}
           <Route path="/admin" element={<LoginPage />} />
           <Route
-          path="/fileupload"
+          path="/uploadevent"
           element={
-            isAuthenticated() ? <UploadPage /> : <Navigate to="/admin" />
+            isAuthenticated() ? <UploadEvent /> : <Navigate to="/admin" />
+          }
+        />
+        <Route
+          path="/uploadpic"
+          element={
+            isAuthenticated() ? <UploadPicture /> : <Navigate to="/admin" />
           }
         />
           <Route path="/event" element={<CoverEvent />} />
