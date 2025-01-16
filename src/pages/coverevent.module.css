@@ -68,6 +68,12 @@ text-transform: capitalize;
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 70%;
+    flex-wrap: wrap;
+            gap: 16px;
+  }
+  .descimage{
+    width: 30%;
   }
   .datecontainer {
     font-family: 'Arial, sans-serif';
@@ -154,4 +160,70 @@ text-transform: capitalize;
   justify-content:center;
   margin-top: 3%;
 }  
+.mobilesearchcon{
+  display: none;
+}
+@media (max-width: 768px) {
+  .searchContainer{
+    display: none;
+  }
+  .mobilesearchcon{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid yellow ;
+    width:100%;
+    justify-content: center;
+    align-items: center;
+  }
+  .nextcontainer{
+   flex-direction: column;
+
+  }
+  .container{
+    height:45vh;
+  }
+  .eventhead{
+    font-size: 4vw;
+    margin-bottom: 1%;
+    line-height: 156.25%;
+letter-spacing: 0.48px;
+  }
+  .overlayText{
+    max-width: 100%;
+    width: 75%;
+    top:45%;
+  }
+  .eventhead2{
+    font-size: 4.8vw;
+    line-height: 120%;
+letter-spacing: 0.6px;
+  }
   
+  .inputField{
+    font-size: 3vw;
+    padding: 2%;
+    border-radius: 0%;
+    width: 100%;
+    margin-bottom: 3%;
+
+  }
+  .searchButton{
+font-size: 3.5vw;
+width:50%;
+padding: 2%;
+border-radius: 0%;
+
+  }
+  .sec1{
+width: 100%;
+padding: 3%;
+padding-left: 5%;
+padding-right: 5%;
+  }
+  .con2{
+    width: 100%;
+  }
+  .descimage{
+    width: 85%;
+  }
+}

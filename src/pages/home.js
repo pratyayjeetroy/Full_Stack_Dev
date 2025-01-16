@@ -283,7 +283,7 @@ const Home = () => {
       <div className={styles.carouselContainer}>
         <div className={styles.carouselheading}>
           <div className={styles.namecontainer}>
-            <div className={styles.rectangle}>
+            <div className={styles.rectangle} style={{paddingLeft:"1vw"}}>
               {t.home2}
             </div>
             <div className={styles.imagelogo}>

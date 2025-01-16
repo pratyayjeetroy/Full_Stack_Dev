@@ -85,6 +85,18 @@ const CoverEvent = () => {
                 Search
               </button>
             </div>
+            <div className={styles.mobilesearchcon}>
+            <input
+                type="text"
+                placeholder="Type Event Name or Date[like 1 January]"
+                className={styles.inputField}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <button className={styles.searchButton} onClick={handleSearch}>
+                Search
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -121,15 +133,12 @@ const CoverEvent = () => {
         </div>
         <div
           style={{
-            width: "70%",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "16px",
+            
           }}
           className={styles.con2}
         >
           {filteredEvents.map((event) => (
-            <div
+            <div className={styles.descimage}
               key={event._id}
               onClick={() => handleClick(event.name, event.date)}
               style={{
@@ -138,7 +147,6 @@ const CoverEvent = () => {
                 borderRadius: "8px",
                 overflow: "hidden",
                 textAlign: "center",
-                width: "30%",
               }}
             >
               <img
