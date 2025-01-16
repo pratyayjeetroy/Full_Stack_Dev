@@ -1,0 +1,71 @@
+.galleryContainer {
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .heading {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .subHeading {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+  
+  .filters {
+    margin-bottom: 2rem;
+  }
+  
+  .filters button {
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: #f0f0f0;
+    cursor: pointer;
+  }
+  
+  .filters .active {
+    background-color: #ff5722;
+    color: white;
+  }
+  
+  .imageGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  
+  .imageCard {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+  }
+  
+  .imageLink {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .image {
+    width: 100%;
+    height: auto;
+  }
+  
+  .imageInfo {
+    padding: 1rem;
+  }
+  
+  .imageTitle {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
+  }
+  
+  .imageDate {
+    margin: 0.5rem 0 0;
+    color: #777;
+  }
+  
