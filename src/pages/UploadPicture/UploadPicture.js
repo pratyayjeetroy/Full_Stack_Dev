@@ -90,9 +90,9 @@ const UploadPicture = () => {
         formData.append("image", file);
         formData.append("date", date);
         formData.append("categories", categories);
-
+ 
         try {
-          const response = await fetch("http://localhost:5050/api/uploadpic", {
+          const response = await fetch("https://www.meghnabordikar.com/api/uploadpic", {
             method: "POST",
             body: formData,
           });
@@ -101,6 +101,9 @@ const UploadPicture = () => {
           if (response.ok) {
             message += `Image ${file.name} uploaded successfully!\n`;
             console.log(`File: ${file.name} - Uploaded successfully`);
+            setDate("");
+            setFiles([]);
+            setCategories([]);
           } else {
             allUploadedSuccessfully = false;
             message += `Failed to upload image ${file.name}.\n`;

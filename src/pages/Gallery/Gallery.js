@@ -24,7 +24,7 @@ const Gallery = () => {
   useEffect(() => {
     const fetchImages = async () => {
       try {
-        const response = await fetch("http://localhost:5050/api/images");
+        const response = await fetch("https://www.meghnabordikar.com/api/images");
         const data = await response.json();
         if (response.ok) {
           // console.log(data)
@@ -126,10 +126,10 @@ const Gallery = () => {
             {filteredImages.map(image => (
               <img
                 key={image.id}
-                src={`http://localhost:5050${image.path}`}
+                src={`https://www.meghnabordikar.com${image.path}`}
                 alt={image.date}
                 className="h-[22vw] w-full transition-transform duration-300 ease-in-out hover:scale-110 cursor-pointer rounded-[1vw]"
-                onClick={() => setSelectedImage(`http://localhost:5050${image.path}`)}
+                onClick={() => setSelectedImage(`https://www.meghnabordikar.com${image.path}`)}
               />
             ))}
 
@@ -223,10 +223,10 @@ const Gallery = () => {
           <div className='grid grid-cols-2 gap-[2vw]'>
             {filteredImages.map(image => (
               <img
-                src={`http://localhost:5050${image.path}`}
+                src={`https://www.meghnabordikar.com${image.path}`}
                 alt={image.date}
                 className="h-[30vw] w-full transition-transform duration-300 ease-in-out rounded-[1vw]"
-                onClick={() => setSelectedImage(`http://localhost:5050${image.path}`)}
+                onClick={() => setSelectedImage(`https://www.meghnabordikar.com${image.path}`)}
               />
             ))}
 

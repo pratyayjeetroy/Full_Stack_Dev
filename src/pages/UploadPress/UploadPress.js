@@ -91,7 +91,7 @@ const UploadPress = () => {
         console.log("formData: ", date, categories, title, url)
 
         try {
-          const response = await fetch("http://localhost:5050/pressupload/uploadpic", {
+          const response = await fetch("https://www.meghnabordikar.com/pressupload/uploadpic", {
             method: "POST",
             body: formData,
           });

@@ -19,7 +19,7 @@ const LoginPage = () => {
     e.preventDefault();
  
     try {
-      const response = await axios.post("http://localhost:5050/auth/token", {
+      const response = await axios.post("https://www.meghnabordikar.com/auth/token", {
         email,
         password,
       });

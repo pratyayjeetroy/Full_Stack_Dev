@@ -53,7 +53,7 @@ const CoverEvent = () => {
     const fetchCoverEvents = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5050/upload/api/coverevents"
+          "https://www.meghnabordikar.com/upload/api/coverevents"
         );
         const data = await response.json();
         setCoverEvents(data); // Initialize coverEvents
@@ -159,7 +159,7 @@ const CoverEvent = () => {
               }}
             >
               <img
-                src={`http://localhost:5050/${event.path}`} // Assuming event.path contains the relative image URL
+                src={`https://www.meghnabordikar.com/${event.path}`} // Assuming event.path contains the relative image URL
                 alt={event.name}
                 style={{ width: "100%", height: "250px", objectFit: "cover" }}
               />
