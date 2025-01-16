@@ -283,6 +283,30 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
       gallery_upload_header:"A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.",
 
       // Header ---------------------------------------------------------------------------------->
+      headerName: "Meghna Sakore Bordikar",
+      homeCaps: "HOME",
+      aboutCaps: "ABOUT",
+      socialCaps: "SOCIAL WORK",
+      galleryCaps: "GALLERY",
+      pressCaps: "PRESS",
+      contactCaps: "CONTACT",
+      eventCaps: "EVENT",
+      homePage: "Home",
+      aboutPage: "About",
+      social: "Social Work",
+      gallery: "Gallery",
+      press: "Press",
+      contact: "Contact",
+      education: "Education",
+      ruralDev: "Rural Development",
+      env: "Environment",
+      youthEmp: "Youth Empowerment",
+      farmersWel: "Farmers Welfare",
+      socialWelfare: "Social Welfare",
+      womenEmp: "Women Empowerment",
+      en: "English",
+      mr: "Marathi",
+      hi: "Hindi",
 
       
       // Footer ---------------------------------------------------------------------------------->
@@ -561,14 +585,37 @@ All: "सर्व",
   socialWelfare: "सामाजिक कल्याण",
   education: "शिक्षण",
   ruralDev: "ग्रामीण विकास",
-  youthEmp: "युवा सक्षमीकरण",
-  womenEmp: "महिला सक्षमीकरण",
+  youthEmp: "युवा सशक्तिकरण",
+  womenEmp: "महिला सशक्तिकरण",
 
   // Gallery upload -------------------------------------------------------------------------->
   gallery_upload_header:"मेघना बोर्डीकर यांच्या प्रभावी प्रवासाचा एक झलक—तिच्या उपक्रम, समुदाय संवाद आणि मीलाचे पत्थर. खालील फिल्टर्स वापरून प्रगती आणि उद्दिष्टाशी संबंधित क्षणांचा शोध घ्या.",
 
   // Header ---------------------------------------------------------------------------------->
-
+  headerName: "मेघना सकोरे बोर्डीकर",
+  homeCaps: "मुखपृष्ठ",
+  aboutCaps: "बद्दल",
+  socialCaps: "सामाजिक कार्य",
+  galleryCaps: "गॅलरी",
+  pressCaps: "प्रेस",
+  contactCaps: "संपर्क",
+  eventCaps: "घटना ",
+  homePage: "मुखपृष्ठ",
+  aboutPage: "बद्दल",
+  social: "सामाजिक कार्य",
+  gallery: "गॅलरी",
+  press: "प्रेस",
+  contact: "संपर्क",
+  education: "शिक्षण",
+  ruralDev: "ग्रामीण विकास",
+  env: "पर्यावरण",
+  youthEmp: "युवा सशक्तिकरण",
+  farmersWel: "शेतकरी कल्याण",
+  socialWelfare: "सामाजिक कल्याण",
+  womenEmp: "महिला सशक्तिकरण",
+  en: "इंग्रजी",
+  mr: "मराठी",
+  hi: "हिंदी",
   
   // Footer ---------------------------------------------------------------------------------->
 
@@ -863,7 +910,30 @@ hi: {
       gallery_upload_header:"मेघना बोर्डीकर की प्रभावशाली यात्रा का एक झलक—उनकी पहलों, समुदाय संवाद और मील के पत्थर। नीचे दिए गए फ़िल्टर का उपयोग करके उन क्षणों का पता लगाएं जो प्रगति और उद्देश्य से मेल खाते हैं।",
 
       // Header ---------------------------------------------------------------------------------->
-
+      headerName: "मेघना साकोरे बोर्डिकर",
+      homeCaps: "मुख्य पृष्ठ",
+      aboutCaps: "परिचय",
+      socialCaps: "सामाजिक कार्य",
+      galleryCaps: "गैलरी",
+      pressCaps: "प्रेस",
+      contactCaps: "संपर्क",
+      eventCaps: "घटना ",
+      homepage: "मुख्य पृष्ठ",
+      aboutPage: "परिचय",
+      social: "सामाजिक कार्य",
+      gallery: "गैलरी",
+      press: "प्रेस",
+      contact: "संपर्क",
+      education: "शिक्षा",
+      ruralDev: "ग्रामीण विकास",
+      env: "पर्यावरण",
+      youthEmp: "युवा सशक्तिकरण",
+      farmersWel: "किसान कल्याण",
+      socialWelfare: "सामाजिक कल्याण",
+      womenEmp: "महिला सशक्तिकरण",
+      en: "अंग्रेज़ी",
+      mr: "मराठी",
+      hi: "हिंदी",
       
       // Footer ---------------------------------------------------------------------------------->
       

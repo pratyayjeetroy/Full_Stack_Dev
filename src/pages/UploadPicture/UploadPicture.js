@@ -4,7 +4,7 @@ import translations from '../../components/translation.js';
 import DatePicker from "react-datepicker";
 import DateTime from "react-datetime";
 import "react-datepicker/dist/react-datepicker.css";
-import Header from '../../components/Header/Header.js'
+import AdminHeader from '../../components/AdminHeader/AdminHeader.js'
 import Footer from '../../components/Footer/Footer.js'
 import calendar from '../../images/calender.png'
 
@@ -123,7 +123,7 @@ const UploadPicture = () => {
   
     return (
         <div>
-            <Header />
+            <AdminHeader />
             {/* D E S K T O P */}
             <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]">
               <div className='bg-cbg2 px-[3vw]'>
@@ -199,6 +199,7 @@ const UploadPicture = () => {
                     ))}
                     {/* Custom Upload Button */}
                     <label
+                      title="Click here to upload pictures"
                       htmlFor="file"
                       className="h-[12.5vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[1vw] cursor-pointer"
                     >
