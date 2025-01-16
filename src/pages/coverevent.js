@@ -2,8 +2,16 @@ import React, { useState, useEffect } from "react";
 import styles from "./coverevent.module.css";
 import Header from "../components/Header/Header.js";
 import Footer from "../components/Footer/Footer.js";
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../components/translation.js';
+
 
 const CoverEvent = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+  useEffect(() => {
+      window.scrollTo(0, 0); // Scroll to the top of the page
+  }, []);
   const [coverEvents, setCoverEvents] = useState([]);
   const [filteredEvents, setFilteredEvents] = useState([]);
   const [fromDate, setFromDate] = useState("");
@@ -69,20 +77,20 @@ const CoverEvent = () => {
       <div className={styles.container}>
         <div className={styles.overlayText}>
           <div className={styles.eventhead}>
-            Welcome to Photo Gallery of Meghna Sakore Bordikar
-          </div>
-          <div className={styles.eventhead2}>Search Your Event Here</div>
+{t.event1}          </div>
+          <div className={styles.eventhead2}>{t.event2}  </div>
           <div className={styles.outersearch}>
             <div className={styles.searchContainer}>
               <input
                 type="text"
-                placeholder="Type Event Name or Date[like 1 January]"
+                placeholder={t.event_placeholder}
                 className={styles.inputField}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
               <button className={styles.searchButton} onClick={handleSearch}>
-                Search
+              {t.event_search}
+
               </button>
             </div>
             <div className={styles.mobilesearchcon}>
@@ -94,7 +102,7 @@ const CoverEvent = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
               <button className={styles.searchButton} onClick={handleSearch}>
-                Search
+                {t.event_search}
               </button>
             </div>
           </div>
@@ -103,7 +111,7 @@ const CoverEvent = () => {
       <div className={styles.nextcontainer}>
         <div className={styles.sec1}>
           <div className={styles.datecontainer}>
-            <h2 className={styles.heading}>Event Date Filter</h2>
+            <h2 className={styles.heading}>{t.event_searchtag}</h2>
             <div className={styles.inputGroup}>
               <label>
                 <input
@@ -127,7 +135,8 @@ const CoverEvent = () => {
               </label>
             </div>
             <button onClick={handleSearch} className={styles.button}>
-              Search
+            {t.event_search}
+
             </button>
           </div>
         </div>
