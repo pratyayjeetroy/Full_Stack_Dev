@@ -20,10 +20,10 @@ const UploadPress = () => {
     const [files, setFiles] = useState([]);
 
     const categoryAbbreviations = {
-      "News": "nw",
-      "Interviews": "in",
-      "Press Release" : "pr",
-      "Blogs" : "bl",
+      "News": "news",
+      "Interviews": "interview",
+      "Press Release" : "pressrelease",
+      "Blogs" : "blogs",
     };
 
     const handleFileChange = (e) => {
@@ -265,7 +265,7 @@ const UploadPress = () => {
                       onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
                     />
                     <input
-                      className="flex py-[0.5vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="flex py-[1.5vw] px-[2vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
                       type="date"
                       id="datemob"
                       value={date}
@@ -280,11 +280,10 @@ const UploadPress = () => {
                     <label className="w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Select Category/Categories:</label>
                     <div className="w-full py-[2vw] pl-[2vw] mt-[2vw] gap-[2vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
                       {[
-                        "Social Welfare",
-                        "Education",
-                        "Rural Development",
-                        "Youth Development",
-                        "Women Empowerment",
+                        "News",
+                        "Interviews",
+                        "Press Release",
+                        "Blogs",
                       ].map((category) => (
                         <label key={category} className="flex items-center justify-start">
                           <input
@@ -300,6 +299,28 @@ const UploadPress = () => {
                       ))}
                     </div>
                   </div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[1.5vw]">
+                    <label className="h-[3vw] w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Enter Title:</label>
+                    <input
+                      className="w-full flex-grow py-[1.5vw] px-[2vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      type="text"
+                      id="title"
+                      value={title}
+                      onChange={handleTitleChange}
+                      required
+                    />
+                  </div>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[1.5vw]">
+                    <label className="h-[3vw] w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Enter Url:</label>
+                    <input
+                      className="w-full flex-grow py-[1.5vw] px-[2vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      type="text"
+                      id="url"
+                      value={url}
+                      onChange={handleUrlChange}
+                      required
+                    />
+                  </div>
                   <button className="w-[40vw] py-[1vw] mx-[1vw] rounded-[1vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
                 </div>
                 <div className="flex flex-grow p-[1vw] select-none">
@@ -312,7 +333,7 @@ const UploadPress = () => {
                           className="w-full h-[30vw] object-cover rounded-[2vw]"
                         />
                         <button
-                         type="button"
+                          type="button"
                           onClick={() => handleRemoveFile(file)}
                           className="absolute top-[2vw] right-[2vw] flex justify-center items-center h-[5vw] w-[5vw] bg-black text-[3vw] text-white rounded-full cursor-pointer"
                         >
@@ -320,23 +341,27 @@ const UploadPress = () => {
                         </button>
                       </div>
                     ))}
-                    {/* Custom Upload Button */}
-                    <label
-                      htmlFor="file"
-                      className="h-[30vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[2vw] cursor-pointer"
-                    >
-                      <span className="text-[15vw] h-[20vw] w-[20vw] text-white flex justify-center items-center bg-cbg5 rounded-full">+</span>
-                    </label>
-              
-                    {/* Hidden File Input */}
-                    <input
-                      type="file"
-                      id="file"
-                      onChange={handleFileChange}
-                      multiple
-                      accept="image/*"
-                      style={{ display: "none" }} // Hides the native file input
-                    />
+                    {files.length === 0 ? (
+                        <>
+                            {/* Custom Upload Button */}
+                            <label
+                            htmlFor="file"
+                            className="h-[30vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[2vw] cursor-pointer"
+                            >
+                            <span className="text-[15vw] h-[20vw] w-[20vw] text-white flex justify-center items-center bg-cbg5 rounded-full">+</span>
+                            </label>
+                    
+                            {/* Hidden File Input */}
+                            <input
+                            type="file"
+                            id="file"
+                            onChange={handleFileChange}
+                            multiple
+                            accept="image/*"
+                            style={{ display: "none" }} // Hides the native file input
+                            />
+                        </>
+                    ) : null}
                   </div>
                 </div>
               </form>
