@@ -109,7 +109,7 @@ const AdminHeader = () => {
             </div>
           </div> */}
           <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'uploadpic' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadpic")}>{t.galleryCaps}</div>
-          <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'press' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("press")}>{t.pressCaps}</div>
+          <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'uploadpress' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadpress")}>{t.pressCaps}</div>
           <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'uploadevent' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadevent")}>{t.eventCaps}</div>
         </div>
         <div className="h-[2.75vw] flex flex-row items-center justify-between gap-[2vw]">
@@ -174,7 +174,7 @@ const AdminHeader = () => {
                   </div>
                   <div className="flex flex-col justify-between items-start w-full gap-[5vw] pt-[5vw] pl-[4vw] text-start">
                       <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadpic' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadpic")}>{t.galleryCaps}</div>
-                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'press' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("press")}>{t.pressCaps}</div>
+                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadpress' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadpress")}>{t.pressCaps}</div>
                       <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadevent' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadevent")}>{t.eventCaps}</div>
                   </div>
                 </motion.div>

@@ -13,6 +13,7 @@ import LoginPage from './pages/admin_login.js';
 import UploadPage from './pages/upload.js';
 import CoverEvent from './pages/coverevent.js';
 import EventDetails from './components/viewEvent.js';
+import UploadPress from "./pages/UploadPress/UploadPress.js";
 
 
 function App() {
@@ -48,8 +49,7 @@ function App() {
         />
           <Route path="/event" element={<CoverEvent />} />
           <Route path="/events" element={<EventDetails />} />
-
-
+          <Route path="/uploadpress" element={<UploadPress />} />
         </Routes>
       </Router>
     </div>
