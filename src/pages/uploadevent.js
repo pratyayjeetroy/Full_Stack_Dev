@@ -197,7 +197,7 @@ const UploadEvent = () => {
             </div>
             <form onSubmit={handleSubmit} className="flex flex-row bg-white">
               <div className="flex flex-col justify-start items-start w-[30vw] pl-[3vw] pr-[1vw] pt-[1vw] pb-[2vw] gap-[0.5vw]">
-                <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Image Details</div>
+                <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Event Details</div>
                 <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">  
                   <label htmlFor="date" className="mr-[1vw]">Select Date:</label>
                   <input
@@ -235,7 +235,7 @@ const UploadEvent = () => {
                   <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
                     <label htmlFor="content">Content:</label>
                     <textarea
-                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      className="w-full py-[3.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
                       id="content"
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
@@ -273,6 +273,7 @@ const UploadEvent = () => {
                     </div>
                   ))}
                   {/* Custom Upload Button */}
+                  
                   <label
                     htmlFor="file"
                     className="h-[12.5vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[1vw] cursor-pointer"
