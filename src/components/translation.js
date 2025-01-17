@@ -154,6 +154,7 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
     c_tag3:"Together, let's work on innovative solutions and initiatives to bring growth and prosperity to our constituency. Reach out and make your voice heard!",
     c_loc:"Pratap nagar, old Pedgaon Road, Parbhani, Maharastra, India. Pin-Code:431401",
     c_connect:"connect with me",
+    press_select_date:"Select Date",
 
 
       // Social Work page ------------------------------------------------------------------------>
@@ -658,7 +659,10 @@ All: "सर्व",
   "event2": "इथे तुमचा कार्यक्रम शोधा",
   "event_placeholder": "कार्यक्रमाचे नाव किंवा तारीख टाइप करा[उदा. 1 Jan]",
   "event_search": "शोधा",
-  "event_searchtag": "कार्यक्रमाची तारीख फिल्टर करा"
+  "event_searchtag": "कार्यक्रमाची तारीख फिल्टर करा",
+  press_select_date: "तारीख निवडा"
+
+
 },
 hi: {
     about: "मेघना दीपक साकोरे बोर्डिकर के बारे में",
@@ -995,7 +999,10 @@ hi: {
       "event2": "यहां अपना इवेंट खोजें",
       "event_placeholder": "इवेंट का नाम या तारीख टाइप करें[जैसे 1 Jan]",
       "event_search": "खोजें",
-      "event_searchtag": "इवेंट तारीख फ़िल्टर"
+      "event_searchtag": "इवेंट तारीख फ़िल्टर",
+      press_select_date: "तारीख चुनें"
+
+
   },
 
  

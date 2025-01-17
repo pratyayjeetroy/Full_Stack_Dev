@@ -18,6 +18,7 @@ margin-bottom: 2rem;
   background-color: #FCF8F7;
 margin: 0%;
 padding: 2rem;
+margin-top: 6.5%;
 
  }
   
@@ -43,7 +44,6 @@ padding: 2rem;
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
     gap: 0vw; /* Adjust the gap between images */
-    border: 1px solid black;
     padding: 2rem;
 
   }
@@ -67,7 +67,6 @@ padding: 2rem;
     width: 95%;
     margin: 10px;
     overflow: hidden; 
-    border: 1px solid blue/* Ensures that the overlay is contained within the image card */
   }
   
   .image {
@@ -81,7 +80,7 @@ padding: 2rem;
     bottom: 0;
     left: 0;
     right: 0;
-    background-color: rgba(0, 0, 0, 0.4); /* Dark background with transparency */
+    background-color: rgba(0, 0, 0, 0.5); /* Dark background with transparency */
     color: #fff;
     padding:3%;
     text-align: center;
@@ -98,9 +97,11 @@ padding: 2rem;
 
 font-family: Inter;
 font-style: normal;
-font-weight: 700;
+font-weight: 500;
 line-height: 149.438%;
 letter-spacing: 0.088px;
+text-decoration: underline;
+
   }
   
   .imageDate {
@@ -117,4 +118,236 @@ line-height: 125%;
 letter-spacing: 0.088px;
 
   }
+  .sharesection{
+    display: flex;
+    justify-content: space-between;
+  }
   
+  
+  .popupContent {
+    text-align: center;
+  }
+  
+  .closeButton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  .sharePopup ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+  }
+  .share{
+    height:1.5vw;
+
+  }
+  
+  .sharePopup ul li {
+    margin-bottom: 10px;
+  }
+  
+  .sharePopup ul li a {
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .copylink{
+    color: #0077b6;
+  }
+  .closelink{
+    color:black;
+    font-weight: 500;
+  }
+  .sharePopup ul li a:hover {
+    text-decoration: underline;
+  }
+  .sharePopup {
+ 
+    background: #fff;
+        border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10; /* Ensures it appears above other content */
+    display: block; /* Make sure it is shown when visiblePopupIndex matches */
+    border-radius: 8px;
+    width:fit-content;
+    padding: 2%;
+    
+  }  
+  .vanish{
+    display: flex;
+    justify-content: flex-end;
+  }
+  .sicon{
+    height:2vw;
+  }
+  .sgicon{
+    width: 2.5vw;
+  }
+  /* Add scrolling to the ul container */
+.scrollContainer {
+  overflow-y: auto;
+  padding-right: 10px; /* Optional: Add padding for better appearance */
+  margin: 10px 0;
+  border: 1px solid black;
+  scrollbar-width: thin; /* Optional: for modern browsers */
+  scrollbar-color: #ccc transparent; 
+  
+}
+
+/* Style the "Close All" button */
+.closeButton {
+  background-color: #f44336; /* Red color */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.closeButton:hover {
+  background-color: #d32f2f; /* Darker red for hover */
+}
+.datePickerContainer {
+  margin: 10px 0;
+  text-align: center;
+}
+
+.datePicker {
+  padding: 8px 12px;
+  border: 2px solid #e15d27;
+  border-radius: 20px;
+  font-size: 16px;
+  outline: none;
+  color: #e15d27;
+  text-align: center;
+  cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+  .headcon{
+    padding: 3.5% 5%;
+    margin-top: 12%;
+  }
+  .header{
+    font-size: 3.8vw;
+    margin-bottom: 7%;
+
+    
+  }
+  .filters button {
+    border-radius: 15%;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-size: 3.5vw;
+    padding: 1.65%;
+    margin: 1%;
+
+  }
+  .imageGrid{
+    grid-template-columns: repeat(1,1fr);
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+  }
+  .imageCard{
+    width: 100%;
+  }
+ 
+  
+  .image {
+    width: 100%;
+    height: 250px;
+    display: block;
+  }
+  .imageTitle {
+    margin: 0;
+    font-size: 3.5vw;
+    
+line-height: 135%;
+  }
+  
+  .imageDate {
+    margin-top: 2.5vw;
+    
+
+font-size: 5vw;
+
+line-height: 115%;
+
+  }
+  .categoryButtons {
+    
+    flex-wrap: wrap;
+    margin-bottom: 5vw;
+    padding-top: 5vw;
+
+}
+.card{
+width: 100%;
+height: 200px;
+}
+.cardContent{
+padding: 3%;
+}
+
+.cardContent p {
+font-size: 3vw;
+margin: 3vw 0;
+color: aqua;
+}
+
+.cardContent span {
+font-size: 3vw;
+color: lightgray;
+}
+.sicon{
+width: 15vw;
+height:12vw;
+}
+.sgicon{
+width: 15.5vw;
+height:10vw;
+margin-top: 5%;
+}
+.sharePopup ul {
+list-style: none;
+padding: 0;
+margin: 0;
+display: flex
+
+}
+.copylink{
+font-size: 4vw;
+}
+.closelink{
+
+font-size: 4vw;
+
+}
+.share{
+  height:7vw;
+}
+.datePicker {
+  padding: 4px;
+
+  font-size: 4vw;
+} 
+.filters{
+  margin-bottom: 1rem;
+}
+
+
+}
