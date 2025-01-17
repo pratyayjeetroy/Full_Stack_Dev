@@ -373,7 +373,7 @@ const Social = () => {
             <div className='flex flex-col justify-between items-center w-full p-[1.5vw] pb-[1.7vw] gap-[1.25vw] rounded-[0.5vw] border border-cor shadow-cs2 bg-black bg-opacity-[0.03]'>
               <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.keyfocus}</div>
             </div>
-            <div className={`h-[20vw] min-h-fit w-full mt-[2.7vw] flex flex-row gap-[2vw] overflow-x-auto snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
+            <div className={`h-[20vw] min-h-fit w-full mt-[2.7vw] flex flex-row gap-[2vw] overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.primaryed}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>

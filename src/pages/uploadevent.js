@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigate } from "react-router-dom";
 import translations from '../components/translation.js';
@@ -6,7 +6,7 @@ import DatePicker from "react-datepicker";
 import DateTime from "react-datetime";
 import "react-datepicker/dist/react-datepicker.css";
 import AdminHeader from '../components/AdminHeader/AdminHeader.js';
-import Footer from '../components/Footer/Footer.js'
+import Footer from '../components/AdminFooter/AdminFooter.js'
 import calendar from '../images/calender.png'
 
 const UploadEvent = () => {
@@ -26,12 +26,14 @@ const UploadEvent = () => {
   const [coverImage, setCoverImage] = useState(null);
   const today = new Date();
   const [files, setFiles] = useState([]);
+  
   useEffect(() => {
-      const token = localStorage.getItem("token");
-      if (!token) {
-        navigate("/admin"); // Redirect to login page if no token
-      }
-    }, [navigate]);
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/admin"); // Redirect to login page if no token
+    }
+  }, []);
+
   const handleCoverImageChange = (e) => {
     const file = e.target.files[0];
     if (file && file.type.startsWith("image/")) {
@@ -40,6 +42,11 @@ const UploadEvent = () => {
       setMessage("Please upload a valid image file for cover image.");
     }
   };
+  
+  useEffect(() => {
+      window.scrollTo(0, 0);
+      // console.log(images)
+  }, []);
 
   const selectDateHandler = (date) => {
     setSelectedDate(date);

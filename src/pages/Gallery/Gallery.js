@@ -84,7 +84,7 @@ const Gallery = () => {
     <div>
       <Header />
       {/* D E S K T O P */}
-      <div className='h-fit pt-[5vw] pb-[6.5vw] font-poppins flex xxs:hidden tabPt:flex flex-col justify-start items-center'>
+      <div className='h-fit pt-[5vw] pb-[6.5vw] font-poppins flex xxs:hidden tabPt:flex flex-col justify-start items-center' style={{ minHeight: `calc(100vh - 30vw)` }}>
         <div className='bg-cbg2 pb-[2.5vw]'>
           <div className='pt-[4vw] px-[3vw] font-poppinsSemiBold text-[1.2vw] text-start'>
             {t.gallery_header}
@@ -182,7 +182,7 @@ const Gallery = () => {
       </div>
 
       {/* M O B I L E */}
-      <div className='h-fit min-h-[7git0vh] pt-[10vw] pb-[6.5vw] font-poppins flex tabPt:hidden flex-col justify-start items-center flex-grow'>
+      <div className='h-fit min-h-[7git0vh] pt-[10vw] pb-[6.5vw] font-poppins flex tabPt:hidden flex-col justify-start items-center flex-grow' style={{ minHeight: `calc(100vh - 80vw)` }}>
         <div className='bg-cbg2 pb-[2.5vw]'>
           <div className='pt-[7.5vw] px-[3vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
             {t.gallery_header}
@@ -219,7 +219,7 @@ const Gallery = () => {
         </div>
 
         {/* Display Images */}
-        <div className='h-fit min-h-[35vh] w-full mt-[2.5vw] px-[3vw]'>
+        <div className='h-fit w-full mt-[2.5vw] px-[3vw]'>
           <div className='grid grid-cols-2 gap-[2vw]'>
             {filteredImages.map(image => (
               <img

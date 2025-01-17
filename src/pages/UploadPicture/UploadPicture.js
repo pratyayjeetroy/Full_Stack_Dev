@@ -1,13 +1,12 @@
-import React, { useState ,useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { useLanguage } from '../../context/LanguageContext';
 import translations from '../../components/translation.js';
 import DatePicker from "react-datepicker";
 import DateTime from "react-datetime";
 import "react-datepicker/dist/react-datepicker.css";
 import AdminHeader from '../../components/AdminHeader/AdminHeader.js'
-import Footer from '../../components/Footer/Footer.js'
+import Footer from '../../components/AdminFooter/AdminFooter.js'
 import calendar from '../../images/calender.png'
 
 const UploadPicture = () => {
@@ -23,12 +22,13 @@ const UploadPicture = () => {
     // const [selectedDate, setSelectedDate] = useState(null);
     const today = new Date();
     const [files, setFiles] = useState([]);
-      useEffect(() => {
-          const token = localStorage.getItem("token");
-          if (!token) {
-            navigate("/admin"); // Redirect to login page if no token
-          }
-        }, [navigate]);
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+          navigate("/admin"); // Redirect to login page if no token
+        }
+      }, [navigate]);
   
     // const selectDateHandler = (date) => {
     //   setSelectedDate(date);
@@ -42,6 +42,11 @@ const UploadPicture = () => {
       "Youth Development": "yd",
       "Women Empowerment": "we"
     };
+    
+    useEffect(() => {
+        window.scrollTo(0, 0);
+        // console.log(images)
+    }, []);
 
     const handleFileChange = (e) => {
       const selectedFiles = Array.from(e.target.files);
@@ -49,6 +54,7 @@ const UploadPicture = () => {
       
       if (validFiles.length !== selectedFiles.length) {
         setMessage("Please upload only image files.");
+        alert("Please upload only image files.");
       } else {
         setMessage(""); // Clear the message
         setFiles(prevFiles => [...prevFiles, ...validFiles]);
@@ -82,6 +88,7 @@ const UploadPicture = () => {
     
       if (files.length === 0) {
         setMessage("Please select at least one file.");
+        alert("Please select at least one file.");
         return;
       }
     
@@ -129,6 +136,7 @@ const UploadPicture = () => {
       // Set the final message after all uploads
       if (allUploadedSuccessfully) {
         setMessage("All files uploaded successfully!");
+        alert("All files uploaded successfully!");
       } else {
         setMessage(message);
       }
@@ -147,9 +155,9 @@ const UploadPicture = () => {
               </div>
               <form onSubmit={handleSubmit} className="flex flex-row flex-grow bg-white">
                 <div className="flex flex-col justify-start items-start w-[30vw] pl-[3vw] pr-[1vw] pt-[1vw] pb-[2vw] gap-[0.5vw]">
-                  <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Image Details</div>
-                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] px-[0.5vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">  
-                    <label htmlFor="date" className="mr-[1vw]">Select Date:</label>
+                  <div className="w-full px-[1vw] text-[1.5vw] text-start">{t.uploadImg}</div>
+                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">  
+                    <label htmlFor="date" className="mr-[1vw]">{t.selectDate}</label>
                     <input
                       className="flex-grow py-[0.25vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="date"
@@ -161,7 +169,7 @@ const UploadPicture = () => {
                     />
                   </div>
                   <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[0.5vw]">
-                    <label className="h-[3vw] w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Select Category/Categories:</label>
+                    <label className="h-[3vw] w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">{t.selectCat}</label>
                     <div className="w-full py-[0.5vw] pl-[1vw] gap-[1vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
                       {[
                         "Social Welfare",
@@ -174,7 +182,7 @@ const UploadPicture = () => {
                             <input
                             className="mr-[0.5vw]"
                               type="checkbox"
-                              value={categoryAbbreviations[category]}  // Using abbreviation value
+                              value={t[categoryAbbreviations[category]]}  // Using abbreviation value
                               checked={categories.includes(categoryAbbreviations[category])}  // Checking based on abbreviation
                               onChange={(e) => handleCategoriesChange(e, categoryAbbreviations[category])}  // Using abbreviation for change handler
                               // required
@@ -189,7 +197,7 @@ const UploadPicture = () => {
                     type="submit" 
                     // onClick={handleSubmit}
                   >
-                      Upload
+                      {t.upload}
                   </button>
                 </div>
                 <div className="flex flex-grow p-[1vw] select-none">
@@ -231,7 +239,7 @@ const UploadPicture = () => {
                   </div>
                 </div>
               </form>
-              {message && <p>{message}</p>}
+              {/* {message && <p>{message}</p>} */}
             </div>
 
             {/* M O B I L E */}
@@ -244,9 +252,9 @@ const UploadPicture = () => {
               </div>
               <form onSubmit={handleSubmit} className="flex flex-col bg-white px-[3vw]">
                 <div className="flex flex-col justify-start items-start w-full pr-[1vw] pt-[1vw] pb-[2vw] gap-[3vw]">
-                  <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">Upload Image Details</div>
+                  <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">{t.uploadImg}</div>
                   <div className="w-full flex flex-row justify-between items-center px-[2vw] gap-[3vw] relative border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 ">  
-                    <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">Select Date:</label>
+                    <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">{t.selectDate}</label>
                     <img
                       className="h-[5vw] cursor-pointer z-[2] hidden"
                       src={calendar}
@@ -266,7 +274,7 @@ const UploadPicture = () => {
                     />
                   </div>
                   <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[3vw]">
-                    <label className="w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Select Category/Categories:</label>
+                    <label className="w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">{t.selectCat}</label>
                     <div className="w-full py-[2vw] pl-[2vw] mt-[2vw] gap-[2vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
                       {[
                         "Social Welfare",
@@ -279,7 +287,7 @@ const UploadPicture = () => {
                           <input
                             className="mr-[2vw]"
                             type="checkbox"
-                            value={categoryAbbreviations[category]}  // Using abbreviation value
+                            value={t[categoryAbbreviations[category]]}  // Using abbreviation value
                             checked={categories.includes(categoryAbbreviations[category])}  // Checking based on abbreviation
                             onChange={(e) => handleCategoriesChange(e, categoryAbbreviations[category])}  // Using abbreviation for change handler
                             // required
@@ -289,7 +297,7 @@ const UploadPicture = () => {
                       ))}
                     </div>
                   </div>
-                  <button className="w-[40vw] py-[1vw] mx-[1vw] rounded-[1vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
+                  <button className="w-[40vw] py-[1vw] mx-[1vw] rounded-[1vw] flex justify-center items-center bg-cor text-white" type="submit">{t.upload}</button>
                 </div>
                 <div className="flex flex-grow p-[1vw] select-none">
                   <div className="grid grid-cols-2 gap-[3vw] w-full pt-[2vw] pb-[3vw]">
@@ -329,7 +337,7 @@ const UploadPicture = () => {
                   </div>
                 </div>
               </form>
-              {message && <p>{message}</p>}
+              {/* {message && <p>{message}</p>} */}
             </div>
             <Footer />
         </div>
