@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useLanguage } from '../context/LanguageContext';
 import translations from '../components/translation.js';
 import DatePicker from "react-datepicker";
 import DateTime from "react-datetime";
 import "react-datepicker/dist/react-datepicker.css";
 import AdminHeader from '../components/AdminHeader/AdminHeader.js';
-import Footer from '../components/Footer/Footer.js'
+import Footer from '../components/AdminFooter/AdminFooter.js'
 import calendar from '../images/calender.png'
 
 const UploadEvent = () => {
@@ -31,6 +31,11 @@ const UploadEvent = () => {
       setMessage("Please upload a valid image file for cover image.");
     }
   };
+  
+  useEffect(() => {
+      window.scrollTo(0, 0);
+      // console.log(images)
+  }, []);
 
   const selectDateHandler = (date) => {
     setSelectedDate(date);

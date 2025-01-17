@@ -83,8 +83,8 @@ const AdminHeader = () => {
           </div>
         </div>
         <div className="flex flex-row justify-between items-center gap-[2vw]">
-          {/* <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'home' ? "border-b-2 border-white" : ""}`} onClick={() => {handleMenuClick('home')}}>{t.homeCaps}</div>
-          <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'about' ? "border-b-2 border-white" : ""}`} onClick={() => {handleMenuClick("about")}}>{t.aboutCaps}</div>
+          {/* <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'home' ? "border-b-2 border-white" : ""}`} onClick={() => {handleMenuClick('home')}}>{t.homeUpload}</div>
+          <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'about' ? "border-b-2 border-white" : ""}`} onClick={() => {handleMenuClick("about")}}>{t.aboutUpload}</div>
           <div
             className={`cursor-pointer text-[0.9vw] relative flex flex-row items-center justify-center gap-[0.5vw] transition-all duration-200 ease-in-out group
                 ${activeMenu === 'social' ? "border-b-2 border-white" : ""}
@@ -92,7 +92,7 @@ const AdminHeader = () => {
             // onClick={() => { navigate("/social") }}
             // onMouseEnter={handleMouseEnter}
           >
-            <div className="" onClick={() => {handleMenuClick("social") }}>{t.socialCaps}</div>
+            <div className="" onClick={() => {handleMenuClick("social") }}>{t.socialUpload}</div>
             <svg className="p-[0.2vw] h-[1vw] w-[1vw] z-[20] bg-white rounded-[0.1vw]" onClick={(e) => { e.stopPropagation(); toggleMenu();}} xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
               <path fill="#E85112" fillRule="evenodd" clipRule="evenodd" d="M7.20232 8.19458C7.01922 8.39014 6.77091 8.5 6.512 8.5C6.25309 8.5 6.00478 8.39014 5.82167 8.19458L0.298088 2.29348C0.204831 2.19725 0.130445 2.08214 0.0792721 1.95487C0.0280992 1.82761 0.00116347 1.69072 3.68659e-05 1.55222C-0.00108974 1.41371 0.0236155 1.27635 0.0727106 1.14815C0.121806 1.01995 0.194308 0.903476 0.285986 0.805532C0.377664 0.707587 0.486683 0.63013 0.60668 0.57768C0.726678 0.525229 0.855253 0.498836 0.9849 0.500039C1.11455 0.501243 1.24267 0.53002 1.3618 0.58469C1.48093 0.639361 1.58867 0.71883 1.67874 0.818461L6.512 5.98206L11.3453 0.818461C11.5294 0.628443 11.7761 0.523299 12.0321 0.525676C12.2881 0.528053 12.533 0.63776 12.714 0.831168C12.8951 1.02458 12.9977 1.28621 13 1.55972C13.0022 1.83323 12.9038 2.09674 12.7259 2.29348L7.20232 8.19458Z"/>
             </svg>
@@ -108,12 +108,12 @@ const AdminHeader = () => {
               <div className="p-[0.5vw] hover:text-white hover:bg-cor rounded-[0.25vw] transition-all duration-200 ease-in-out" onClick={() => {scrollToSection("wSec")}}>{t.womenEmp}</div>
             </div>
           </div> */}
-          <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'uploadpic' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadpic")}>{t.galleryCaps}</div>
-          <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'uploadpress' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadpress")}>{t.pressCaps}</div>
-          <div className={`cursor-pointer text-[0.9vw] ${activeMenu === 'uploadevent' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadevent")}>{t.eventCaps}</div>
+          <div className={`cursor-pointer uppercase text-[0.9vw] ${activeMenu === 'uploadpic' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadpic")}>{t.galleryUpload}</div>
+          <div className={`cursor-pointer uppercase text-[0.9vw] ${activeMenu === 'uploadpress' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadpress")}>{t.pressUpload}</div>
+          <div className={`cursor-pointer uppercase text-[0.9vw] ${activeMenu === 'uploadevent' ? "border-b-2 border-white" : ""}`} onClick={() => handleMenuClick("uploadevent")}>{t.eventUpload}</div>
         </div>
         <div className="h-[2.75vw] flex flex-row items-center justify-between gap-[2vw]">
-          <div className="h-full bg-white flex flex-row items-center justify-between px-[1vw] py-[0.2vw] rounded-full">
+          <div className="h-full bg-white flex flex-row items-center justify-between px-[1vw] py-[0.2vw] rounded-full opacity-0 pointer-events-none">
             <input className="text-black text-[0.9vw] w-[4vw] placeholder-black" placeholder={`${t.search}`}/>
             <svg className="h-[1vw] w-[1vw]" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M15.1441 15.2725L9.94642 10.1563C9.44716 10.5531 8.87302 10.8602 8.22399 11.0776C7.57495 11.2949 6.92259 11.4036 6.2669 11.4036C4.66794 11.4036 3.31462 10.8872 2.20694 9.85454C1.09925 8.82123 0.54541 7.55908 0.54541 6.06811C0.54541 4.57713 1.09859 3.31437 2.20494 2.27981C3.31196 1.24464 4.66462 0.727051 6.2629 0.727051C7.86186 0.727051 9.21584 1.24371 10.3249 2.27702C11.4339 3.31033 11.9884 4.5731 11.9884 6.06531C11.9884 6.71237 11.8656 7.33863 11.6199 7.94409C11.3736 8.54955 11.0508 9.06744 10.6514 9.49778L16 14.4127L15.1441 15.2725ZM6.2669 10.4712C7.59159 10.4712 8.71026 10.0458 9.6229 9.19506C10.5349 8.34431 10.9909 7.30075 10.9909 6.06438C10.9909 4.82863 10.5349 3.78538 9.6229 2.93464C8.71093 2.08389 7.59259 1.65852 6.2679 1.65852C4.9432 1.65852 3.82453 2.08389 2.91189 2.93464C1.99991 3.78538 1.54392 4.82863 1.54392 6.06438C1.54392 7.30013 1.99991 8.34338 2.91189 9.19412C3.82387 10.0449 4.9422 10.4712 6.2669 10.4712Z" fill="#E85112"/>
@@ -135,9 +135,10 @@ const AdminHeader = () => {
           </div>
           <div 
             className="bg-white text-cor text-center h-[2.25vw] w-[7vw] flex flex-row justify-center items-center text-[0.9vw] font-semibold shadow-cs3 rounded-[0.25vw] focus:outline-none cursor-pointer"
-            onClick={() => navigate("/contact")}
+            onClick={() => {navigate("/"); localStorage.removeItem("token");}}
           >
-            {t.contactCaps}
+            {/* {t.contactUpload} */}
+            LOGOUT
           </div>
         </div>
       </div>
@@ -173,9 +174,9 @@ const AdminHeader = () => {
                       </svg>
                   </div>
                   <div className="flex flex-col justify-between items-start w-full gap-[5vw] pt-[5vw] pl-[4vw] text-start">
-                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadpic' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadpic")}>{t.galleryCaps}</div>
-                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadpress' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadpress")}>{t.pressCaps}</div>
-                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadevent' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadevent")}>{t.eventCaps}</div>
+                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadpic' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadpic")}>{t.galleryUpload}</div>
+                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadpress' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadpress")}>{t.pressUpload}</div>
+                      <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === 'uploadevent' ? 'bg-cor text-white' : ''}`} onClick={() => handleMenuClick("uploadevent")}>{t.eventUpload}</div>
                   </div>
                 </motion.div>
             )}
@@ -211,9 +212,10 @@ const AdminHeader = () => {
           </div>
           <div 
             className="bg-white text-cor text-center h-[5vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[3vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer" 
-            onClick={() => navigate("/contact")}
+            onClick={() => {navigate("/"); localStorage.removeItem("token");}}
           >
-            {t.contact}
+            {/* {t.contact} */}
+            LOGOUT
           </div>
         </div>
       </div>

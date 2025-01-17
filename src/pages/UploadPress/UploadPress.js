@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useLanguage } from '../../context/LanguageContext';
 import translations from '../../components/translation.js';
 import DatePicker from "react-datepicker";
 import DateTime from "react-datetime";
 import "react-datepicker/dist/react-datepicker.css";
 import AdminHeader from '../../components/AdminHeader/AdminHeader.js'
-import Footer from '../../components/Footer/Footer.js'
+import Footer from '../../components/AdminFooter/AdminFooter.js'
 import calendar from '../../images/calender.png'
 
 const UploadPress = () => {
@@ -25,6 +25,11 @@ const UploadPress = () => {
       "Press Release" : "press release",
       "Blogs" : "blogs",
     };
+    
+    useEffect(() => {
+        window.scrollTo(0, 0);
+        // console.log(images)
+    }, []);
 
     const handleFileChange = (e) => {
       const selectedFiles = Array.from(e.target.files);
@@ -32,6 +37,7 @@ const UploadPress = () => {
       
       if (validFiles.length !== selectedFiles.length) {
         setMessage("Please upload only image files.");
+        alert("Please upload only image files.");
       } else {
         setMessage(""); // Clear the message
         setFiles(prevFiles => [...prevFiles, ...validFiles]);
@@ -73,6 +79,7 @@ const UploadPress = () => {
     
       if (files.length === 0) {
         setMessage("Please select at least one file.");
+        alert("Please select at least one file.");
         return;
       }
     
@@ -115,6 +122,7 @@ const UploadPress = () => {
       // Set the final message after all uploads
       if (allUploadedSuccessfully) {
         setMessage("All files uploaded successfully!");
+        alert("All files uploaded successfully!");
       } else {
         setMessage(message);
       }
@@ -134,10 +142,10 @@ const UploadPress = () => {
               <form onSubmit={handleSubmit} className="flex flex-row bg-white">
                 <div className="flex flex-col justify-start items-start w-[30vw] pl-[3vw] pr-[1vw] pt-[1vw] pb-[2vw] gap-[0.5vw]">
                   <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Image Details</div>
-                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">  
+                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">  
                     <label htmlFor="date" className="mr-[1vw]">Select Date:</label>
                     <input
-                      className="w-full flex-grow py-[0.25vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="flex-grow py-[0.25vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="date"
                       id="date"
                       value={date}
@@ -169,10 +177,10 @@ const UploadPress = () => {
                       ))}
                     </div>
                   </div>
-                  <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[0.5vw]">
-                    <label className="h-[3vw] w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Enter Title:</label>
+                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] mb-[0.5vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
+                    <label className="w-[50%] text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Enter Title:</label>
                     <input
-                      className="w-full flex-grow py-[0.25vw] px-[0.5vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="w-full flex-grow py-[0.25vw] px-[0.5vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="text"
                       id="title"
                       value={title}
@@ -180,10 +188,10 @@ const UploadPress = () => {
                       required
                     />
                   </div>
-                  <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[0.5vw]">
-                    <label className="h-[3vw] w-full text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Enter Url:</label>
+                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] mb-[0.5vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
+                    <label className="w-[50%] text-start flex flex-col justify-center items-group-center items-start" htmlFor="categories">Enter Url:</label>
                     <input
-                      className="w-full flex-grow py-[0.25vw] px-[0.5vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="w-full flex-grow py-[0.25vw] px-[0.5vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="text"
                       id="url"
                       value={url}
@@ -242,7 +250,7 @@ const UploadPress = () => {
                   </div>
                 </div>
               </form>
-              {message && <p>{message}</p>}
+              {/* {message && <p>{message}</p>} */}
             </div>
 
             {/* M O B I L E */}
@@ -255,7 +263,7 @@ const UploadPress = () => {
               </div>
               <form onSubmit={handleSubmit} className="flex flex-col bg-white px-[3vw]">
                 <div className="flex flex-col justify-start items-start w-full pr-[1vw] pt-[1vw] pb-[2vw] gap-[3vw]">
-                  <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">Upload Image Details</div>
+                  <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">Upload Press Details</div>
                   <div className="w-full flex flex-row justify-start items-center px-[1vw] gap-[3vw] relative">  
                     <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">Select Date:</label>
                     <img
@@ -365,7 +373,7 @@ const UploadPress = () => {
                   </div>
                 </div>
               </form>
-              {message && <p>{message}</p>}
+              {/* {message && <p>{message}</p>} */}
             </div>
             <Footer />
         </div>

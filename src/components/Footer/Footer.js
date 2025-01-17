@@ -44,7 +44,7 @@ const Footer = () => {
                         <div className='cursor-pointer' onClick={() => {navigate('/about')}}>{t.f_about}</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/social')}}>{t.f_sw}</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>{t.f_gallery}</div>
-                        {/* <div className='cursor-pointer' onClick={() => {navigate('/press')}}>{t.blog}</div> */}
+                        <div className='cursor-pointer' onClick={() => {navigate('/press')}}>{t.press}</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/event')}}>{t.event}</div>
                     </div>
                     <div className='flex flex-row justify-between items-center gap-[0.5vw]'>
@@ -79,14 +79,22 @@ const Footer = () => {
                         {t.name}
                     </div>
                 </div>
-                <div className='w-full my-[4vw] px-[5vw]'>
+                <div className='w-full my-[4vw] px-[5vw] gap-[2vw] flex flex-col justify-between'>
                     <div className='flex flex-row justify-between items-center gap-[4vw] text-[3vw] font-poppinsMedium'>
                         <div className='cursor-pointer' onClick={() => {navigate('/ ')}}>{t.f_home}</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/about')}}>{t.f_about}</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/social')}}>{t.f_sw}</div>
                         <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>{t.f_gallery}</div>
-                        {/* <div className='cursor-pointer' onClick={() => {navigate('/press')}}>{t.blog}</div> */}
-                        <div className='cursor-pointer' onClick={() => {navigate('/event')}}>{t.event}</div>
+                        {/* <div className='cursor-pointer' onClick={() => {navigate('/press')}}>{t.blog}</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/event')}}>{t.event}</div> */}
+                    </div>
+                    <div className='flex flex-row justify-center items-center gap-[4vw] text-[3vw] font-poppinsMedium'>
+                        {/* <div className='cursor-pointer' onClick={() => {navigate('/ ')}}>{t.f_home}</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/about')}}>{t.f_about}</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/social')}}>{t.f_sw}</div>
+                        <div className='cursor-pointer text-start' onClick={() => {navigate('/gallery')}}>{t.f_gallery}</div> */}
+                        <div className='cursor-pointer w-[30%] min-w-fit' onClick={() => {navigate('/press')}}>{t.press}</div>
+                        <div className='cursor-pointer w-[30%] min-w-fit' onClick={() => {navigate('/event')}}>{t.event}</div>
                     </div>
                 </div>
                 <div className='bg-white text-cor flex flex-col justify-between rounded-[1vw] shadow-cs1 py-[2.35vw] px-[5vw] w-[86vw]'>
@@ -105,14 +113,14 @@ const Footer = () => {
                 <div className='flex flex-row justify-between items-center w-[86vw] py-[2.35vw] text-[3.5vw]'>
                     <div
                         onClick={() => navigate('/admin')}
-                        className='cursor-pointer text-cor bg-white py-[1vw] px-[2vw] rounded-[1vw] font-semibold'
+                        className='cursor-pointer text-cor bg-white py-[0.5vw] px-[2vw] rounded-[1vw] font-semibold'
                     >
                         {t.Admin_Panel}
                     </div>
                     <div>{t.service}</div>
                     <div>{t.pp}</div>
                 </div>
-                <div className='flex flex-col justify-between items-center h-fit w-full mt-[2.75vw] gap-[2.35vw] text-[3vw]'>
+                <div className='flex flex-col justify-between items-center h-fit w-full mt-[0vw] gap-[2.35vw] text-[3vw]'>
                     <div>{t.f_Follow}</div>
                     <div className='flex flex-row justify-between items-center gap-[2.5vw]'>
                         <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/k7dRVumPPVobTUG7/"><img className='h-[6vw] bg-white rounded-full cursor-pointer hover:scale-[120%] transition duration-200' src={fb}/></a>

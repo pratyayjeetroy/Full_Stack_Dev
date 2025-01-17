@@ -283,6 +283,11 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
       // Gallery upload -------------------------------------------------------------------------->
       gallery_upload_header:"A glimpse into the impactful journey of Meghna Bordikar—her initiatives, community interactions, and milestones. Use the filters below to explore moments that resonate with progress and purpose.",
 
+      // Admin Header ---------------------------------------------------------------------------->
+      galleryUpload: "Upload Gallery",
+      pressUpload: "Upload Press",
+      eventUpload: "Upload Event",
+
       // Header ---------------------------------------------------------------------------------->
       headerName: "Meghna Sakore Bordikar",
       homeCaps: "HOME",
@@ -327,14 +332,31 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
       name:"Meghna Sakore Bordikar",
       f_Follow:"Follow us",
 
-      // Event---------------------------------------------------------------------------------->
+      // Event------------------------------------------------------------------------------------>
       event1:"Welcome to Photo Gallery of Meghna Sakore Bordikar",
       event2:"Search Your Event Here",
       event_placeholder:"Type Event Name or Date[like 1 January]",
       event_search:"Search",
-      event_searchtag:"Event Date Filter"
-
-
+      event_searchtag:"Event Date Filter",
+      
+      // Uploads---------------------------------------------------------------------------------->
+      uploadImg: "Upload Image Details",
+      uploadPress: "Upload Press Details",
+      uploadEvent: "Upload Event Details",
+      selectCat: "Select Category/Categories:",
+      selectDate: "Select Date:",
+      enterTitle: "Enter Title:",
+      enterUrl: "Enter Url:",
+      eventName: "Event Name:",
+      eventLoc: "Location:",
+      eventCont: "Content:",
+      covImg: "Cover Image:",
+      upload: "Upload",
+      "Social Welfare": "Social Welfare",
+      "Education": "Education",
+      "Rural Development": "Rural Development",
+      "Youth Empowerment": "Youth Empowerment",
+      "Women Empowerment": "Women Empowerment",
     },
     mr: {
       about: "मेघना दीपक साकोर बोर्डीकर यांच्याबद्दल",
@@ -610,6 +632,11 @@ All: "सर्व",
   // Gallery upload -------------------------------------------------------------------------->
   gallery_upload_header:"मेघना बोर्डीकर यांच्या प्रभावी प्रवासाचा एक झलक—तिच्या उपक्रम, समुदाय संवाद आणि मीलाचे पत्थर. खालील फिल्टर्स वापरून प्रगती आणि उद्दिष्टाशी संबंधित क्षणांचा शोध घ्या.",
 
+  // Admin Header ---------------------------------------------------------------------------->
+  galleryUpload: "अपलोड गॅलरी",
+  pressUpload: "अपलोड प्रेस",
+  eventUpload: "अपलोड कार्यक्रम",
+  
   // Header ---------------------------------------------------------------------------------->
   headerName: "मेघना सकोरे बोर्डीकर",
   homeCaps: "मुखपृष्ठ",
@@ -660,9 +687,27 @@ All: "सर्व",
   "event_placeholder": "कार्यक्रमाचे नाव किंवा तारीख टाइप करा[उदा. 1 Jan]",
   "event_search": "शोधा",
   "event_searchtag": "कार्यक्रमाची तारीख फिल्टर करा",
-  press_select_date: "तारीख निवडा"
+  press_select_date: "तारीख निवडा",
 
-
+  
+  // Uploads---------------------------------------------------------------------------------->
+  uploadImg: "प्रतिमा तपशील अपलोड करा",
+  uploadPress: "प्रेस तपशील अपलोड करा",
+  uploadEvent: "कार्यक्रम तपशील अपलोड करा",
+  selectCat: "श्रेणी/श्रेण्या निवडा:",
+  selectDate: "दिनांक निवडा:",
+  enterTitle: "शीर्षक प्रविष्ट करा:",
+  enterUrl: "यूआरएल प्रविष्ट करा:",
+  eventName: "कार्यक्रमाचे नाव:",
+  eventLoc: "स्थान:",
+  eventCont: "विषय सूची:",
+  covImg: "कव्हर प्रतिमा:",
+  upload: "अपलोड करा",
+  "Social Welfare": "सामाजिक कल्याण",
+  "Education": "शिक्षण",
+  "Rural Development": "ग्रामीण विकास",
+  "Youth Empowerment": "युवा सशक्तिकरण",
+  "Women Empowerment": "महिला सशक्तिकरण",
 },
 hi: {
     about: "मेघना दीपक साकोरे बोर्डिकर के बारे में",
@@ -949,7 +994,12 @@ hi: {
 
       // Gallery upload -------------------------------------------------------------------------->
       gallery_upload_header:"मेघना बोर्डीकर की प्रभावशाली यात्रा का एक झलक—उनकी पहलों, समुदाय संवाद और मील के पत्थर। नीचे दिए गए फ़िल्टर का उपयोग करके उन क्षणों का पता लगाएं जो प्रगति और उद्देश्य से मेल खाते हैं।",
-
+      
+      // Admin Header ---------------------------------------------------------------------------->
+      galleryUpload: "अपलोड गॅलरी",
+      pressUpload: "अपलोड प्रेस",
+      eventUpload: "अपलोड इवेंट",
+      
       // Header ---------------------------------------------------------------------------------->
       headerName: "मेघना साकोरे बोर्डिकर",
       homeCaps: "मुख्य पृष्ठ",
@@ -1000,9 +1050,27 @@ hi: {
       "event_placeholder": "इवेंट का नाम या तारीख टाइप करें[जैसे 1 Jan]",
       "event_search": "खोजें",
       "event_searchtag": "इवेंट तारीख फ़िल्टर",
-      press_select_date: "तारीख चुनें"
+      press_select_date: "तारीख चुनें",
 
-
+      
+      // Uploads---------------------------------------------------------------------------------->
+      uploadImg: "छवि विवरण अपलोड करें",
+      uploadPress: "प्रेस विवरण अपलोड करें",
+      uploadEvent: "इवेंट विवरण अपलोड करें",
+      selectCat: "श्रेणी/श्रेणियां चुनें:",
+      selectDate: "तारीख चुनें:",
+      enterTitle: "शीर्षक दर्ज करें:",
+      enterUrl: "यूआरएल दर्ज करें:",
+      eventName: "कार्यक्रम का नाम:",
+      eventLoc: "स्थान:",
+      eventCont: "विषय सूची:",
+      covImg: "कवर छवि:",
+      upload: "अपलोड करें",
+      "Social Welfare": "सामाजिक कल्याण",
+      "Education": "शिक्षा",
+      "Rural Development": "ग्रामीण विकास",
+      "Youth Empowerment": "युवा सशक्तिकरण",
+      "Women Empowerment": "महिला सशक्तिकरण",
   },
 
  
