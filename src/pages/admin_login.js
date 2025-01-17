@@ -30,12 +30,14 @@ const LoginPage = () => {
  
       // Save the token in localStorage
       localStorage.setItem("token", response.data.token);
-      console.log("token: ", response.data.token)
+      console.log("Token stored:", localStorage.getItem("token"));
+
  
       alert("Login Successful!");
- 
+      console.log("Navigating to /uploadpic...");
+
       // Navigate to the upload page
-      navigate("/uploadpic"); // React Router navigation
+      setTimeout(() => navigate("/uploadpic"), 20); // React Router navigation
     } catch (err) {
         localStorage.removeItem("token");
  
