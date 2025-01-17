@@ -28,7 +28,7 @@ const UploadPicture = () => {
         if (!token) {
           navigate("/admin"); // Redirect to login page if no token
         }
-      }, [navigate]);
+      }, []);
   
     // const selectDateHandler = (date) => {
     //   setSelectedDate(date);
