@@ -35,12 +35,14 @@ const UploadPress = () => {
         window.scrollTo(0, 0);
         // console.log(images)
     }, []);
- useEffect(() => {
+
+    useEffect(() => {
       const token = localStorage.getItem("token");
       if (!token) {
         navigate("/admin"); // Redirect to login page if no token
       }
-    }, [navigate]);
+    }, []);
+    
     const handleFileChange = (e) => {
       const selectedFiles = Array.from(e.target.files);
       const validFiles = selectedFiles.filter(file => file.type.startsWith("image/"));

@@ -30,7 +30,7 @@ const LoginPage = () => {
       alert("Login Successful!");
  
       // Navigate to the upload page
-      navigate("/uploadevent"); // React Router navigation
+      navigate("/uploadpic"); // React Router navigation
     } catch (err) {
         localStorage.removeItem("token");
  
