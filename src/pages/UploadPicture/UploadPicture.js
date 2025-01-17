@@ -135,23 +135,23 @@ const UploadPicture = () => {
     };    
   
     return (
-        <div>
+        <div className="">
             <AdminHeader />
             {/* D E S K T O P */}
-            <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]">
+            <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]" style={{ minHeight: `calc(100vh - 30vw)` }}>
               <div className='bg-cbg2 px-[3vw]'>
                 <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
                   {t.gallery_upload_header}
                 </div>
                 <div className='w-full mb-[2vw] border-b-2 border-[#D0CCCB]'></div>
               </div>
-              <form onSubmit={handleSubmit} className="flex flex-row bg-white">
+              <form onSubmit={handleSubmit} className="flex flex-row flex-grow bg-white">
                 <div className="flex flex-col justify-start items-start w-[30vw] pl-[3vw] pr-[1vw] pt-[1vw] pb-[2vw] gap-[0.5vw]">
                   <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Image Details</div>
-                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">  
+                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] px-[0.5vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">  
                     <label htmlFor="date" className="mr-[1vw]">Select Date:</label>
                     <input
-                      className="w-full flex-grow py-[0.25vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="flex-grow py-[0.25vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="date"
                       id="date"
                       value={date}
@@ -245,7 +245,7 @@ const UploadPicture = () => {
               <form onSubmit={handleSubmit} className="flex flex-col bg-white px-[3vw]">
                 <div className="flex flex-col justify-start items-start w-full pr-[1vw] pt-[1vw] pb-[2vw] gap-[3vw]">
                   <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">Upload Image Details</div>
-                  <div className="w-full flex flex-row justify-start items-center px-[1vw] gap-[3vw] relative">  
+                  <div className="w-full flex flex-row justify-between items-center px-[2vw] gap-[3vw] relative border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 ">  
                     <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">Select Date:</label>
                     <img
                       className="h-[5vw] cursor-pointer z-[2] hidden"
@@ -254,7 +254,7 @@ const UploadPicture = () => {
                       onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
                     />
                     <input
-                      className="flex py-[1.5vw] px-[2vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="flex py-[1.5vw] px-[2vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white focus:outline-none"
                       type="date"
                       id="datemob"
                       value={date}

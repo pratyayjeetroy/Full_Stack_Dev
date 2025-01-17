@@ -198,7 +198,7 @@ const UploadEvent = () => {
       <div>
           <AdminHeader />
           {/* D E S K T O P */}
-          <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]">
+          <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]" style={{ minHeight: `calc(100vh - 30vw)` }}>
             <div className='bg-cbg2 px-[3vw]'>
               <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
                 {t.gallery_upload_header}
