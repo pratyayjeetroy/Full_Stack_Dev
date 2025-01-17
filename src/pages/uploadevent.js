@@ -105,7 +105,7 @@ const UploadEvent = () => {
       }
   
       try {
-        const response = await fetch("http://localhost:5050/upload/api/uploadevent", {
+        const response = await fetch("https://www.meghnabordikar.com/upload/api/uploadevent", {
           method: "POST",
           body: formData,
         });
@@ -151,7 +151,7 @@ const UploadEvent = () => {
       }
   
       try {
-        const response = await fetch("http://localhost:5050/upload/api/uploadcover", {
+        const response = await fetch("https://www.meghnabordikar.com/upload/api/uploadcover", {
           method: "POST",
           body: coverFormData,
         });

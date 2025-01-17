@@ -16,7 +16,7 @@ const EventDetails = () => {
     const fetchEventDetails = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5050/upload/api/events?name=${encodeURIComponent(name)}&date=${encodeURIComponent(date)}`
+          `https://www.meghnabordikar.com/upload/api/events?name=${encodeURIComponent(name)}&date=${encodeURIComponent(date)}`
         );
         if (!response.ok) {
           throw new Error("Event details not found");
@@ -92,10 +92,10 @@ const EventDetails = () => {
             <div key={event._id}>
               {event.path && (
                 <img
-                  src={`http://localhost:5050/${event.path.replace(/\\/g, '/')}`}
+                  src={`https://www.meghnabordikar.com/${event.path.replace(/\\/g, '/')}`}
                   alt={`Event ${index}`}
                   style={{ width: "200px", height: "200px", objectFit: "cover" }}
-                  onClick={() => {setSelectedImage(`http://localhost:5050/${event.path.replace(/\\/g, '/')}`)}}
+                  onClick={() => {setSelectedImage(`https://www.meghnabordikar.com/${event.path.replace(/\\/g, '/')}`)}}
                 />
               )}
 
