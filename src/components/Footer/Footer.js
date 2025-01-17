@@ -58,9 +58,13 @@ const Footer = () => {
                 <div className='flex flex-row justify-between items-center w-[59vw] mt-[2.5vw] text-[0.95vw]'>
                     <div className='w-[15vw] opacity-70 text-start'>{t.copyright}</div>
                     <img src={logo} className='h-[4.25vw]'/>
-                    <div className='flex flex-row justify-between w-[25vw]'>
-                    <div        onClick={() => navigate('/admin')} style={{cursor:"pointer" ,color:"#E85112",background:"#fff",fontWeight:"600",padding:"1%"}}>{t.Admin_Panel}</div>
-
+                    <div className='flex flex-row justify-between items-center w-[25vw]'>
+                        <div
+                            onClick={() => navigate('/admin')}
+                            className='cursor-pointer text-cor bg-white py-[0.5vw] px-[1vw] font-semibold rounded-[0.25vw]'
+                        >
+                            {t.Admin_Panel}
+                        </div>
                         <div>{t.service}</div>
                         <div>{t.pp}</div>
                     </div>
@@ -98,9 +102,13 @@ const Footer = () => {
                         <button className='bg-cor text-white px-[2vw] py-[1vw] rounded-[0.5vw]'>{t.suscribe}</button>
                     </form>
                 </div>
-                <div className='flex flex-row justify-between w-[80vw] py-[2.35vw] text-[3.5vw]' style={{marginTop:"5%"}}>
-                <div        onClick={() => navigate('/admin')} style={{cursor:"pointer" ,color:"#E85112",background:"#fff",fontWeight:"600",padding:"1%"}}>{t.Admin_Panel}</div>
-
+                <div className='flex flex-row justify-between items-center w-[86vw] py-[2.35vw] text-[3.5vw]'>
+                    <div
+                        onClick={() => navigate('/admin')}
+                        className='cursor-pointer text-cor bg-white py-[1vw] px-[2vw] rounded-[1vw] font-semibold'
+                    >
+                        {t.Admin_Panel}
+                    </div>
                     <div>{t.service}</div>
                     <div>{t.pp}</div>
                 </div>

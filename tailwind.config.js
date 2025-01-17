@@ -31,7 +31,8 @@ module.exports = {
         'cs2': '0px 4px 4px 0px rgba(0, 0, 0, 0.15)',
         'cs3': '0px 2px 30px 0px rgba(0, 0, 0, 0.21)',
         'cs4': '0px 0px 3.107px 0px rgba(24, 20, 31, 0.06), 0px 24.856px 55.925px 0px rgba(24, 20, 31, 0.15)',
-        'cs5': '0px 4px 4px 0px rgba(232, 81, 18, 0.5)',
+        'cs5': '0px 2px 4px 2px rgba(232, 81, 18, 0.5)',
+        'cs6': '0px 2px 4px 2px rgba(0, 0, 0, 0.15)',
       },
       backgroundImage: {
         'cbg-radial': 'radial-gradient(circle, #fff, #f3f4f6)',

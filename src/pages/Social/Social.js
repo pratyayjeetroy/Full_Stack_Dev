@@ -250,20 +250,24 @@ const Social = () => {
             {isVisible && (
               <motion.div
                 onClick={handleScrollToTop}
-                initial={{ opacity: 0, scale: 0.8, y: -20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                initial={{ opacity: 0, scale: 1, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }} // Add bounce effect in the y-axis
+                exit={{ opacity: 0, scale: 1, y: 20 }}
                 transition={{
                   type: 'spring',
-                  stiffness: 200,
-                  damping: 20,
+                  stiffness: 200, // Increased stiffness for a snappier spring
+                  damping: 10,    // Reduced damping for more bounce
+                  // mass: 0.5,      // Lower mass for quicker movement
+                  duration: 1.5,    // Controls how long the bounce animation lasts
+                  // repeat: Infinity, // Repeat animation to add constant attraction
+                  // repeatType: 'loop', // Loops the spring animation
                 }}
-                className="fixed top-[7vw] right-[1vw] bg-transparent flex flex-col justify-center items-center select-none cursor-pointer"
+                className="fixed bottom-[2vw] right-[1vw] bg-transparent flex flex-col justify-center items-center select-none cursor-pointer"
               >
-                <div className="w-0 h-0 border-l-[0.5vw] border-r-[0.5vw] border-b-[0.8vw] border-transparent border-b-gray-100"></div>
-                <div className='h-[2.75vw] w-[2.75vw] rounded-[0.5vw] bg-cbg-radial shadow-cs1 flex flex-col justify-center items-center font-medium relative ' title="Click to get to top of the page">
-                  <img src={arrow} alt="Upward Arrow" className="h-[1.2vw]" />
-                  <div className='absolute top-[4vw] right-0 w-[14vw] p-[0.5vw] rounded-[0.5vw] bg-opacity-80 bg-black text-white text-[0.8vw] opacity-0 group-hover:opacity-100 transition-opacity duration-300'>Click to get to top of the page</div>
+                {/* <div className="w-0 h-0 border-l-[0.5vw] border-r-[0.5vw] border-b-[0.8vw] border-transparent border-b-gray-100"></div> */}
+                <div className='h-[2.75vw] w-[2.75vw] bg-cor text-white shadow-cs2 flex flex-col justify-center items-center font-medium relative ' title="Click to scroll up">
+                  {/* <img src={arrow} alt="Upward Arrow" className="h-[1.2vw]" /> */}
+                  ^
                 </div>
               </motion.div>
             )}
@@ -289,8 +293,8 @@ const Social = () => {
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
-            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
+            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw] font-semibold'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65'>
                 {t.edvision}
               </div>
@@ -304,7 +308,7 @@ const Social = () => {
               <div className='flex flex-col justify-start items-center w-[50vw] h-[39.8vw] pt-[1vw]'>
                 <div className='text-[1vw]'>{t.believes}</div>
                 <div className='font-poppinsBold tracking-wide leading-[3vw] text-[1.5vw] py-[1.5vw]'>{t.quote}</div>
-                <div className='text-justify text-[0.95vw] leading-[3.2vw]'>
+                <div className='text-justify text-[0.95vw] leading-[3.2vw] min-h-fit'>
                   {t.quotedesc}
                   <ul className='list-outside list-disc ml-[2vw]'>
                     <li><span className='font-poppinsMedium'>{t.campus}</span> {t.campusdesc}</li>
@@ -355,8 +359,8 @@ const Social = () => {
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
-            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
+            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw] font-semibold'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65'>
                 {t.rdvision}
               </div>
@@ -370,7 +374,7 @@ const Social = () => {
               <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.keyfocus}</div>
             </div>
             <div className={`h-[20vw] min-h-fit w-full mt-[2.7vw] flex flex-row gap-[2vw] overflow-x-auto snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.primaryed}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
@@ -379,7 +383,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.agriculturaladv}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
@@ -388,7 +392,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.digitalfinance}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium'>
@@ -397,7 +401,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.literacy}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
@@ -406,7 +410,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.infrastructure}</div>
                 <div className='flex flex-col justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   {t.infrastructure1}
@@ -417,7 +421,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.scientific}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
@@ -426,7 +430,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.health}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
@@ -437,7 +441,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.jobcreation}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
@@ -446,7 +450,7 @@ const Social = () => {
                   </ul>
                 </div>
               </div>
-              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0 hover:-translate-y-[0.5vw] transition duration-200'>
+              <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.farmers}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
                   <ul className='list-outside list-disc ml-[2vw] text-start'>
@@ -475,15 +479,15 @@ const Social = () => {
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
-            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] pt-[1.65vw] px-[4.5vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
+            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] pt-[1.65vw] px-[4.5vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw] font-semibold'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65'>
                 {t.sustainabilityvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[2.5vw]'>
                 <span className='text-[1.05vw] font-poppinsSemiBold'>{t.initiatives}</span>
                 <span className='text-[1.05vw] font-poppinsSemiBold'>{t.greendrives}</span>
@@ -525,15 +529,15 @@ const Social = () => {
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
-            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
+            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw] font-semibold'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65 px-[2.5vw]'>
                 {t.youthvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[3vw]'>
                 <span className='text-[1.05vw] font-poppinsSemiBold'>{t.initiatives}</span>
                 <span className='text-[1.05vw] font-poppinsSemiBold'>{t.edsupp}</span>
@@ -562,15 +566,15 @@ const Social = () => {
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
-            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
+            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw] font-semibold'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65 px-[3vw]'>
                 {t.farmervision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[2.5vw]'>
                 <span className='text-[1.05vw] font-poppinsSemiBold'>{t.farmerinitiatives}</span>
                 <br/>
@@ -591,15 +595,15 @@ const Social = () => {
                 <img className='h-[6vw]' src={sun}/>
               </div>
             </div>
-            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] font-semibold border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
-              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw]'>{t.vision}</div>
+            <div className='flex flex-col justify-between items-center w-full mt-[2.75vw] p-[1.65vw] pb-[4vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 bg-black bg-opacity-[0.07]'>
+              <div className='flex flex-row justify-between items-center italic font-poppinsMedium text-cor text-[1.75vw] font-semibold'>{t.vision}</div>
               <div className='flex flex-row justify-between items-center italic font-garamondItalic text-[1.6vw] opacity-65 px-[3vw]'>
                 {t.womenvision}
               </div>
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-row justify-between items-center w-full mt-[2.75vw] p-[3vw] gap-[2vw] rounded-[0.5vw] text-[1.3vw] border border-cor shadow-cs4 transition duration-200'>
               <div className='flex flex-col items-start justify-center text-start text-[0.95vw] leading-[2.25vw]'>
                 <span className='text-[1.05vw] font-poppinsSemiBold'>{t.initiatives}</span>
                 <span className='text-[1.05vw] font-poppinsSemiBold'>{t.anganwadi}</span>
@@ -810,7 +814,7 @@ const Social = () => {
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs4 transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-start text-[3.5vw] leading-[7.5vw] py-[5vw]'>
                 <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>{t.initiatives}</span>
                 <span className='text-[4vw] font-poppinsSemiBold'>{t.greendrives}</span>
@@ -860,7 +864,7 @@ const Social = () => {
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs3 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs3 transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-start text-[3.5vw] leading-[7.5vw] py-[5vw]'>
                 <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>{t.initiatives}</span>
                 <span className='text-[4vw] font-poppinsSemiBold'>{t.edsupp}</span>
@@ -897,7 +901,7 @@ const Social = () => {
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs3 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs3 transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-justify text-[3.5vw] leading-[7.5vw] py-[5vw]'>
                 <span className='text-[4vw] font-poppinsSemiBold pb-[2.5vw]'>{t.farmerinitiatives}</span>
                 <ul className='list-outside list-disc ml-[5vw] text-justify font-poppins'>
@@ -925,7 +929,7 @@ const Social = () => {
             </div>
           </div>
           <div className='h-fit w-full px-[4.8vw] flex flex-col justify-between items-center'>
-            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs4 hover:scale-[102%] transition duration-200'>
+            <div className='flex flex-col-reverse justify-between items-center w-full mt-[7.5vw] p-[3vw] gap-[2vw] rounded-[2vw] border border-cor shadow-cs4 transition duration-200'>
               <div className='w-full flex flex-col items-start justify-center text-start text-[3.5vw] leading-[7.5vw] py-[5vw]'>
                 <span className='text-[5vw] font-poppinsSemiBold pb-[2.5vw]'>{t.initiatives}</span>
                 <span className='text-[4vw] font-poppinsSemiBold'>{t.anganwadi}</span>

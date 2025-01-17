@@ -36,7 +36,7 @@ const Press = () => {
      
 
   useEffect(() => {
-    fetch('http://localhost:5050/pressupload/images')
+    fetch('http://:localhost5050/pressupload/images')
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data.images)) { // Check if 'images' is an array
@@ -135,7 +135,7 @@ const Press = () => {
           filteredImages.map((image) => (
             <div className={styles.imageCard} key={image._id}>
               <a href={image.url} target="_blank" rel="noopener noreferrer" className={styles.imageLink}>
-                <img src={`http://localhost:5050${image.path}`} alt={image.title} className={styles.image} />
+                <img src={`https://www.meghnabordikar.com${image.path}`} alt={image.title} className={styles.image} />
 
                 <div className={styles.imageInfo}>
                   <h3 className={styles.imageTitle}>{image.title}</h3>
