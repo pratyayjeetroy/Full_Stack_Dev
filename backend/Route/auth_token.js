@@ -13,7 +13,7 @@ const admins = [
 ];
 
 // Login Route
-router.post("/token", async (req, res) => {
+router.post("/upload", async (req, res) => {
   const { email, password } = req.body;
 
   const admin = admins.find((admin) => admin.email === email);

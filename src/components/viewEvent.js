@@ -74,19 +74,8 @@ const EventDetails = () => {
       )}
       </div>
       {eventDetails.length > 0 ? (
-        <div
-  style={{
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent:"center",
-    padding:"15px",
-    gap: "16px",
-    marginTop: "26px",
-    border: "1px solid #E85112",
-    background: "rgba(255, 255, 255, 0.65)",
-    boxShadow:
-      "0px 0px 3.107px 0px rgba(24, 20, 31, 0.06), 0px 24.856px 55.925px 0px rgba(24, 20, 31, 0.15)",
-  }}
+        <div className={style.imagecon}
+  
 >
           {eventDetails.map((event, index) => (
             <div key={event._id}>
@@ -94,7 +83,7 @@ const EventDetails = () => {
                 <img
                   src={`https://www.meghnabordikar.com/${event.path.replace(/\\/g, '/')}`}
                   alt={`Event ${index}`}
-                  style={{ width: "200px", height: "200px", objectFit: "cover" }}
+                  className={style.imagecover}
                   onClick={() => {setSelectedImage(`https://www.meghnabordikar.com/${event.path.replace(/\\/g, '/')}`)}}
                 />
               )}

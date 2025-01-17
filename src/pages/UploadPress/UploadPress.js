@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+
 import { useLanguage } from '../../context/LanguageContext';
 import translations from '../../components/translation.js';
 import DatePicker from "react-datepicker";
@@ -8,7 +10,10 @@ import AdminHeader from '../../components/AdminHeader/AdminHeader.js'
 import Footer from '../../components/AdminFooter/AdminFooter.js'
 import calendar from '../../images/calender.png'
 
+
 const UploadPress = () => {
+    const navigate = useNavigate();
+  
     const { language } = useLanguage();
     const t = translations[language];
     const [date, setDate] = useState("");
@@ -30,7 +35,12 @@ const UploadPress = () => {
         window.scrollTo(0, 0);
         // console.log(images)
     }, []);
-
+ useEffect(() => {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        navigate("/admin"); // Redirect to login page if no token
+      }
+    }, [navigate]);
     const handleFileChange = (e) => {
       const selectedFiles = Array.from(e.target.files);
       const validFiles = selectedFiles.filter(file => file.type.startsWith("image/"));
