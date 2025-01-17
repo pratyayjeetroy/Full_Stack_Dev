@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import styles from "./admin_login.module.css";
 import { useNavigate } from "react-router-dom";
@@ -14,6 +14,10 @@ const LoginPage = () => {
   const [error, setError] = useState("");
  
   const navigate = useNavigate(); // React Router hook
+
+  useEffect(() => {
+      window.scrollTo(0, 0);
+  }, []);
  
   const handleSubmit = async (e) => {
     e.preventDefault();
