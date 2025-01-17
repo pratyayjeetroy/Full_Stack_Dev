@@ -163,6 +163,26 @@ text-transform: capitalize;
 .mobilesearchcon{
   display: none;
 }
+@media (max-width: 916px) {
+  .container{
+    height:40vh;
+  }
+  .sec1{
+    width:25%;
+  }
+  .con2{
+    width:75%
+  }
+  .descimage{
+    width: 50%;
+  }
+  .datecontainer {
+    font-family: 'Arial, sans-serif';
+    margin: 20px auto;
+    text-align: center;
+    
+  }
+}
 @media (max-width: 768px) {
   .searchContainer{
     display: none;

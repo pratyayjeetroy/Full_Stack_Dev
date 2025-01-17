@@ -382,6 +382,31 @@ display: none;}
 .mcarouselContainer{
   display: none;
 }
+@media (max-width: 916px) {
+  .container{
+    height: 32vh;
+    margin-top: 10.5%;
+
+  }
+  .overlayText{
+    font-size: 3vw;
+        max-width: 60%;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 140%;
+        letter-spacing: 0.302px;
+        left: 15%;
+        top: 35%;
+        transform: translateY(-80%);
+
+  }
+  .icon{
+    height:5vw;
+    width:5vw;
+    border: 1.5px solid white;
+
+  }
+}
 @media (max-width: 768px) {
   .container{
     height: 32vh;

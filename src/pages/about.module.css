@@ -295,6 +295,11 @@ font-size: 1.1vw;
   height: auto;
   object-fit: contain;
 }
+@media (max-width: 916px) {
+  .outer{
+    margin-top: 13%;
+  }
+}
 @media (max-width: 768px) {
   .outer{
     margin-top: 12%;
