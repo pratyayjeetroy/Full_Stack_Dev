@@ -19,7 +19,9 @@ import Press from './pages/press.js';
 
 function App() {
   const isAuthenticated = () => {
+    console.log("fetching token...")
     const token = localStorage.getItem("token");
+    console.log("token", token)
     return !!token; // Returns true if token exists, false otherwise
   };
   return (

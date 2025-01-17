@@ -27,7 +27,7 @@ const Footer = () => {
             <div className='min-h-[31vw] w-full px-[2vw] pt-[4vw] bg-cor flex xxs:hidden tabPt:flex flex-col justify-start items-center text-white'>
                 <div className='bg-white text-cor flex flex-row justify-between rounded-[0.4vw] shadow-cs1 py-[2.35vw] px-[7vw] w-[57vw]'>
                     <div className='text-[1.35vw] font-medium flex justify-center items-center'>{t.newsletter}</div>
-                    <form className='border border-cor rounded-[0.3vw] p-[0.5vw]' onSubmit={handleClearInput} action="">
+                    <form className='border border-cor rounded-[0.3vw] p-[0.5vw] flex flex-row items-center justify-between' onSubmit={handleClearInput} action="">
                         <input 
                             className='ml-[1vw] h-[2.8vw] w-[13.5vw] text-[1vw] focus:outline-none text-black' 
                             type='email' 
@@ -35,7 +35,7 @@ const Footer = () => {
                             value={email} 
                             onChange={(e) => setEmail(e.target.value)}
                         />
-                        <button className='bg-cor text-white h-[2.8vw] w-[10vw] rounded-[0.2vw]'>{t.suscribe}</button>
+                        <button className='bg-cor text-white h-[2.8vw] w-[10vw] rounded-[0.2vw] text-[1.25vw]'>{t.suscribe}</button>
                     </form>
                 </div>
                 <div className='flex flex-row justify-between items-center h-[2vw] w-[59vw] mt-[2.75vw]'>
