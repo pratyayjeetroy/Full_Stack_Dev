@@ -10,7 +10,13 @@ import twiter from "../images/Twitter.png";
 import whatsapp from "../images/whatsapp.jpg";
 import gmail from "../images/gmail.png";
 import message from "../images/message.jpg";
+import Header from '../components/Header/Header.js';
+import Footer from '../components/Footer/Footer.js';
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../components/translation.js';
 const Press = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
   const [images, setImages] = useState([]);
   const [filteredImages, setFilteredImages] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -75,10 +81,10 @@ const Press = () => {
 
   return (
     <div className={styles.galleryContainer}>
+      <Header/>
       <div className={styles.headcon}>
         <h2 className={styles.header}>
-          A glimpse into the impactful journey of Meghna Bordikar—her
-          initiatives, community interactions, and milestones.
+        {t.press_header}
         </h2>
 
         {/* Filters */}
@@ -87,19 +93,19 @@ const Press = () => {
             onClick={() => filterImages("All")}
             className={selectedCategory === "All" ? styles.active : ""}
           >
-            All
+            {t.All}
           </button>
           <button
             onClick={() => filterImages("News")}
             className={selectedCategory === "News" ? styles.active : ""}
           >
-            News
+            {t.News}
           </button>
           <button
             onClick={() => filterImages("Interviews")}
             className={selectedCategory === "Interviews" ? styles.active : ""}
           >
-            Interviews
+            {t.Interviews}
           </button>
           <button
             onClick={() => filterImages("Press Release")}
@@ -107,13 +113,13 @@ const Press = () => {
               selectedCategory === "Press Release" ? styles.active : ""
             }
           >
-            Press Release
+            {t.PressRelease}
           </button>
           <button
             onClick={() => filterImages("Blogs")}
             className={selectedCategory === "Blogs" ? styles.active : ""}
           >
-            Blogs
+            {t.Blogs}
           </button>
         </div>
 
@@ -122,7 +128,7 @@ const Press = () => {
           <DatePicker
             selected={selectedDate}
             onChange={(date) => filterByDate(date)}
-            placeholderText="Select Date"
+            placeholderText={t.press_select_date}
             className={styles.datePicker}
           />
         </div>
@@ -274,6 +280,7 @@ const Press = () => {
           </p>
         )}
       </div>
+    <Footer/>
     </div>
   );
 };
