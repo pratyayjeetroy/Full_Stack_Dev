@@ -140,7 +140,7 @@ const Press = () => {
           filteredImages.map((image) => (
             <div className={styles.imageCard} key={image._id}>
               <img
-                src={`http://localhost:5050${image.path}`}
+                src={`https://www.meghnabordikar.com/${image.path}`}
                 alt={image.title}
                 className={styles.image}
               />

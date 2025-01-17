@@ -30,9 +30,11 @@ margin-top: 6.5%;
   .filters button {
     margin: 0 0.5rem;
     padding: 0.5rem 1.2rem;
-    border-radius: 10%;
-    background-color: #f0f0f0;
+    border-radius: 3.8vw;
+    background-color: #FCF8F7;
     cursor: pointer;
+    border: 2.418px solid #E85112;
+    color: #E85112;
   }
   
   .filters .active {
@@ -219,6 +221,7 @@ letter-spacing: 0.088px;
 .datePickerContainer {
   margin: 10px 0;
   text-align: center;
+  display: flex;
 }
 
 .datePicker {
@@ -227,9 +230,14 @@ letter-spacing: 0.088px;
   border-radius: 20px;
   font-size: 16px;
   outline: none;
-  color: #e15d27;
   text-align: center;
   cursor: pointer;
+  background-color: #FCF8F7;
+  border: 2.418px solid #E85112;
+  color: #E85112;
+}
+.datePicker::placeholder {
+  color: #E85112;
 }
 
 
@@ -245,12 +253,12 @@ letter-spacing: 0.088px;
     
   }
   .filters button {
-    border-radius: 15%;
-    background-color: #f0f0f0;
+    /* border-radius: 15%; */
     cursor: pointer;
     font-size: 3.5vw;
-    padding: 1.65%;
+    padding: 1.35% 1.55%;
     margin: 1%;
+    border-radius: 4vw;
 
   }
   .imageGrid{

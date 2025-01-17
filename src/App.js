@@ -29,15 +29,19 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/social" element={<Social />} />
           <Route path="/gallery" element={<Gallery />} />
-          <Route path="/uploadpic" element={<UploadPicture />} />
           <Route path="/about" element={<About />} />
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
           {/* <Route path="/press" element={<News />} /> */}
-          <Route path="/uploadevent" element={<UploadEvent />} />
           <Route path="/press" element={<Press />} />
           {/* <Route path="/uploadevent" element={<UploadEvent />} /> */}
           <Route path="/admin" element={<LoginPage />} />
+          <Route
+          path="/upload"
+          element={
+            isAuthenticated() ? <UploadPage /> : <Navigate to="/admin" />
+          }
+        />
           <Route
           path="/uploadevent"
           element={
@@ -52,7 +56,12 @@ function App() {
         />
           <Route path="/event" element={<CoverEvent />} />
           <Route path="/events" element={<EventDetails />} />
-          <Route path="/uploadpress" element={<UploadPress />} />
+          <Route
+          path="/uploadpress"
+          element={
+            isAuthenticated() ? <UploadPress /> : <Navigate to="/admin" />
+          }
+        />
         </Routes>
       </Router>
     </div>

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigate } from "react-router-dom";
 import translations from '../components/translation.js';
 import DatePicker from "react-datepicker";
 import DateTime from "react-datetime";
@@ -9,6 +10,8 @@ import Footer from '../components/Footer/Footer.js'
 import calendar from '../images/calender.png'
 
 const UploadEvent = () => {
+  const navigate = useNavigate();
+
   const { language } = useLanguage();
   const t = translations[language];
   const [file, setFile] = useState(null);
@@ -23,6 +26,12 @@ const UploadEvent = () => {
   const [coverImage, setCoverImage] = useState(null);
   const today = new Date();
   const [files, setFiles] = useState([]);
+  useEffect(() => {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        navigate("/admin"); // Redirect to login page if no token
+      }
+    }, [navigate]);
   const handleCoverImageChange = (e) => {
     const file = e.target.files[0];
     if (file && file.type.startsWith("image/")) {
