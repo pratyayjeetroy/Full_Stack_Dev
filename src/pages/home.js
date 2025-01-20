@@ -112,7 +112,7 @@ const Home = () => {
   const cardData = [
     [
       {
-        year: "2000s",
+        year: "2000",
         title: t.cardData.y2000.title,
         description: t.cardData.y2000.description,
         image: i_2000,
