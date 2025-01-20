@@ -113,7 +113,7 @@ const translations = {
           home3:"Legacy of Positive Change",
           "home_tagline": "Transforming Lives, Empowering Communities",
           "home_tagline2": "Leading with Vision, Inspiring with Action.",
-          "home_tagline3": " United with the People’s Strength and Spirit!",
+          "home_tagline3": "United with the People’s Strength and Spirit!",
           "home_tagline4": "Together in Strength, United by Love and Support!",
                   aboutdesc1:"Mrs. Meghna Dipak Sakore Bordikar is one of the strongest women politicians in Marathwada. Representing Jintur, Parbhani in the 2019 Maharashtra Legislative Assembly elections, she secured her victory with a margin of 3,717 votes. Known as 'Didi' by her constituents, she is a problem-solver with a clear vision for societal welfare. Her commitment ensures that no family in Parbhani is wronged. During her tenure as a member of the Parbhani Zilla Parishad, she spearheaded several impactful initiatives such as subsidized loans for farmers, maintaining fertilizer reserves, and directing resources towards water sector improvement, sustainable irrigation, and agricultural development. Her two-decade-long record of public service highlights her unwavering dedication to the people of Parbhani.",
           about_background:"Background",
