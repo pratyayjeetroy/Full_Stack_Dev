@@ -44,26 +44,31 @@ function App() {
             isAuthenticated() ? <UploadPage /> : <Navigate to="/admin" />
           }
         />
-          <Route
+          {/* <Route
           path="/uploadevent"
           element={
             isAuthenticated() ? <UploadEvent /> : <Navigate to="/admin" />
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/uploadpic"
           element={
             isAuthenticated() ? <UploadPicture /> : <Navigate to="/admin" />
           }
-        />
+        /> */}
+                  <Route path="/uploadpic" element={<UploadPicture />} />
+                  <Route path="/uploadevent" element={<UploadEvent />} />
+                  <Route path="/uploadpress" element={<UploadPress />} />
+
+
           <Route path="/event" element={<CoverEvent />} />
           <Route path="/events" element={<EventDetails />} />
-          <Route
+          {/* <Route
           path="/uploadpress"
           element={
             isAuthenticated() ? <UploadPress /> : <Navigate to="/admin" />
           }
-        />
+        /> */}
         </Routes>
       </Router>
     </div>

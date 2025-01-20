@@ -28,7 +28,7 @@ const Press = () => {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:5050/pressupload/images")
+    fetch("https://www.meghnabordikar.com/pressupload/images")
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data.images)) {

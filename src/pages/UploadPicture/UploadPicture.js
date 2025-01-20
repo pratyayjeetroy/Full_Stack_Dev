@@ -23,12 +23,12 @@ const UploadPicture = () => {
     const today = new Date();
     const [files, setFiles] = useState([]);
 
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-          navigate("/admin"); // Redirect to login page if no token
-        }
-      }, []);
+    // useEffect(() => {
+    //     const token = localStorage.getItem("token");
+    //     if (!token) {
+    //       navigate("/admin"); // Redirect to login page if no token
+    //     }
+    //   }, []);
   
     // const selectDateHandler = (date) => {
     //   setSelectedDate(date);

@@ -3,6 +3,13 @@ import { useState, useEffect, useNavigate } from "react";
 
 import styles from "./home.module.css"; // CSS Module
 import cover from "../images/cover.png";
+import cover2 from "../images/cover2.png";
+import cover3 from "../images/cover3.png";
+import cover4 from "../images/cover4.png";
+import cover5 from "../images/cover5.png";
+import cover1 from "../images/cover1.png";
+
+
 import facebook from "../images/Facebook.png";
 import instagram from "../images/Instagram.png";
 import twitter from "../images/Twitter.png";
@@ -18,52 +25,88 @@ import i_6 from "../images/i_6.png";
 import with_modi from "../images/with_modi.png";
 import left_button from "../images/leftarrow.png";
 import right_button from "../images/rightarrow.png";
-import Header from '../components/Header/Header.js';
-import Footer from '../components/Footer/Footer.js'
+import Header from "../components/Header/Header.js";
+import Footer from "../components/Footer/Footer.js";
 import i_7 from "../images/h_18.png";
 import i_8 from "../images/h_19.png";
 import i_9 from "../images/h_20.png";
 import i_10 from "../images/h_21.png";
 import i_11 from "../images/h_22.png";
 import i_12 from "../images/h_23.png";
-import { useLanguage } from '../context/LanguageContext';
-import translations from '../components/translation.js';
-
-
-
+import { useLanguage } from "../context/LanguageContext";
+import translations from "../components/translation.js";
 
 const Home = () => {
   const { language } = useLanguage();
   const t = translations[language];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const slides = [
+   
+    {
+      image: cover2,
+      content: t.home_tagline,
+    },
+    {
+      image: cover3,
+      content: t.home_tagline2,
+    },
+    {
+      image: cover4,
+      content:t.home_tagline3,
+    },
+    {
+      image: cover5,
+      content: t.home_tagline4,
+    },
+  ];
+  // Change slide every 5 seconds
   useEffect(() => {
-      window.scrollTo(0, 0); // Scroll to the top of the page
+    const interval = setInterval(() => {
+      setActiveIndex((prevIndex) => (prevIndex + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [slides.length]);
+
+  // Handle dot click
+  const handleDotClick = (index) => {
+    setActiveIndex(index);
+  };
+
+  useEffect(() => {
+    window.scrollTo(0, 0); // Scroll to the top of the page
   }, []);
 
   const cards = [
     {
       title: translations[language].cards.boosted_local_economies.title,
-      description: translations[language].cards.boosted_local_economies.description,
+      description:
+        translations[language].cards.boosted_local_economies.description,
     },
     {
       title: translations[language].cards.sustainable_practices_adoption.title,
-      description: translations[language].cards.sustainable_practices_adoption.description,
+      description:
+        translations[language].cards.sustainable_practices_adoption.description,
     },
     {
       title: translations[language].cards.leadership_development.title,
-      description: translations[language].cards.leadership_development.description,
+      description:
+        translations[language].cards.leadership_development.description,
     },
     {
       title: translations[language].cards.resilient_infrastructure.title,
-      description: translations[language].cards.resilient_infrastructure.description,
+      description:
+        translations[language].cards.resilient_infrastructure.description,
     },
     {
       title: translations[language].cards.increased_civic_engagement.title,
-      description: translations[language].cards.increased_civic_engagement.description,
+      description:
+        translations[language].cards.increased_civic_engagement.description,
     },
     {
       title: translations[language].cards.strengthened_social_harmony.title,
-      description: translations[language].cards.strengthened_social_harmony.description,
-    }
+      description:
+        translations[language].cards.strengthened_social_harmony.description,
+    },
   ];
 
   const cardData = [
@@ -71,58 +114,56 @@ const Home = () => {
       {
         year: "2000s",
         title: t.cardData.y2000.title,
-        description:t.cardData.y2000.description,
+        description: t.cardData.y2000.description,
         image: i_2000,
       },
       {
         year: "2010",
         title: t.cardData.y2010.title,
-        description:t.cardData.y2010.description,
+        description: t.cardData.y2010.description,
         image: i_2001,
       },
       {
         year: "2011",
         title: t.cardData.y2011.title,
-        description:t.cardData.y2011.description,
+        description: t.cardData.y2011.description,
         image: i_3,
       },
       {
         year: "2015",
         title: t.cardData.y2015.title,
-        description:
-        t.cardData.y2015.description,
+        description: t.cardData.y2015.description,
         image: i_4,
       },
       {
         year: "2016",
-        title:  t.cardData.y2016.title,
-        description:
-        t.cardData.y2016.description,
-                image: i_5,
+        title: t.cardData.y2016.title,
+        description: t.cardData.y2016.description,
+        image: i_5,
       },
       {
         year: "2017",
-        title:  t.cardData.y2017.title,
-        description:
-        t.cardData.y2017.description,        image: i_6,
+        title: t.cardData.y2017.title,
+        description: t.cardData.y2017.description,
+        image: i_6,
       },
       {
         year: "2018",
         title: t.cardData.y2018.title,
-        description:
-        t.cardData.y2018.description,  
-              image: i_7,
+        description: t.cardData.y2018.description,
+        image: i_7,
       },
       {
         year: "2019",
         title: t.cardData.y2019.title,
-        description:
-        t.cardData.y2019.description,         image: i_8,
+        description: t.cardData.y2019.description,
+        image: i_8,
       },
       {
         year: "2020",
         title: t.cardData.y2020.title,
-        description:t.cardData.y2020.description,        image: i_9,
+        description: t.cardData.y2020.description,
+        image: i_9,
       },
       {
         year: "2021",
@@ -201,8 +242,14 @@ const Home = () => {
   };
   return (
     <div className={styles.outer}>
-      <Header/>
-      <div className={styles.container}>
+      <Header />
+      <div
+        className={styles.container}
+        style={{
+          backgroundImage: `url(${slides[activeIndex].image})`,
+          backgroundRepeat: "no-repeat",
+        }}
+      >
         {/* Social Media Icons */}
         <div className={styles.socialmedia}>
           <div className={styles.socialIcons}>
@@ -239,14 +286,24 @@ const Home = () => {
 
         {/* Main Content */}
         <div className={styles.overlayText}>
-          "{t.home_tagline}"
+          "{slides[activeIndex].content}"
+        </div>
+        {/* Dots */}
+        <div className={styles.dots}>
+          {slides.map((_, index) => (
+            <span
+              key={index}
+              className={`${styles.dot} ${
+                index === activeIndex ? styles.active : ""
+              }`}
+              onClick={() => handleDotClick(index)}
+            ></span>
+          ))}
         </div>
       </div>
       <div className={styles.midcontainer}>
         <div className={styles.namecontainer}>
-          <div className={styles.rectangle}>
-            {t.home}
-          </div>
+          <div className={styles.rectangle}>{t.home}</div>
           <div className={styles.imagelogo}>
             <img src={client} alt="client" className={styles.client} />
           </div>
@@ -256,8 +313,7 @@ const Home = () => {
             <div className={styles.content}>
               <ul>
                 <li>
-                  <span> {t.education}</span>
-                   {t.education_desc}
+                  <span> {t.education}</span> {t.education_desc}
                 </li>
                 <li>
                   <span>{t.womenE}</span> {t.womenE_desc}
@@ -283,7 +339,7 @@ const Home = () => {
       <div className={styles.carouselContainer}>
         <div className={styles.carouselheading}>
           <div className={styles.namecontainer}>
-            <div className={styles.rectangle} style={{paddingLeft:"1vw"}}>
+            <div className={styles.rectangle} style={{ paddingLeft: "1vw" }}>
               {t.home2}
             </div>
             <div className={styles.imagelogo}>
@@ -391,29 +447,29 @@ const Home = () => {
           </div>
         </div>
         <div className={styles.mcarouselContainer}>
-      <div className={styles.mcard}>
-        <h2 className={styles.mcardTitle}>{cards[mcurrentIndex].title}</h2>
-        <p className={styles.mcardDescription}>
-          {cards[mcurrentIndex].description}
-        </p>
-      </div>
-      <div className={styles.mobileNavigation}>
-        <img
+          <div className={styles.mcard}>
+            <h2 className={styles.mcardTitle}>{cards[mcurrentIndex].title}</h2>
+            <p className={styles.mcardDescription}>
+              {cards[mcurrentIndex].description}
+            </p>
+          </div>
+          <div className={styles.mobileNavigation}>
+            <img
               src={left_button}
               alt="button"
               onClick={mhandlePrev}
               className={styles.mobileNavButton}
-            />       
-        <img
+            />
+            <img
               src={right_button}
               alt="button"
               onClick={mhandleNext}
               className={styles.mobileNavButton}
-            /> 
+            />
+          </div>
+        </div>
       </div>
-    </div>
-      </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 };

@@ -32,11 +32,11 @@ const translations = {
             },
             resilient_infrastructure: {
               title: "Resilient Infrastructure",
-              description: "Focused on building durable infrastructure that withstands environmental challenges, ensuring long-term benefits and preparedness for future growth."
+              description: "Focused on building durable and sustainable infrastructure that withstands environmental challenges, ensuring long-term benefits and preparedness for future growth."
             },
             increased_civic_engagement: {
               title: "Increased Civic Engagement",
-              description: "Encouraged active participation in governance, creating a more informed and involved citizenry that takes responsibility for community development."
+              description: "Encouraged active participation in governance, fostering a more informed and involved citizenry that takes responsibility for community development."
             },
             strengthened_social_harmony: {
               title: "Strengthened Social Harmony",
@@ -111,8 +111,11 @@ const translations = {
 
           },
           home3:"Legacy of Positive Change",
-          home_tagline:"Meghna Didi: Transforming Lives, Empowering Communities",
-          aboutdesc1:"Mrs. Meghna Dipak Sakore Bordikar is one of the strongest women politicians in Marathwada. Representing Jintur, Parbhani in the 2019 Maharashtra Legislative Assembly elections, she secured her victory with a margin of 3,717 votes. Known as 'Didi' by her constituents, she is a problem-solver with a clear vision for societal welfare. Her commitment ensures that no family in Parbhani is wronged. During her tenure as a member of the Parbhani Zilla Parishad, she spearheaded several impactful initiatives such as subsidized loans for farmers, maintaining fertilizer reserves, and directing resources towards water sector improvement, sustainable irrigation, and agricultural development. Her two-decade-long record of public service highlights her unwavering dedication to the people of Parbhani.",
+          "home_tagline": "Transforming Lives, Empowering Communities",
+          "home_tagline2": "Leading with Vision, Inspiring with Action.",
+          "home_tagline3": " United with the People’s Strength and Spirit!",
+          "home_tagline4": "Together in Strength, United by Love and Support!",
+                  aboutdesc1:"Mrs. Meghna Dipak Sakore Bordikar is one of the strongest women politicians in Marathwada. Representing Jintur, Parbhani in the 2019 Maharashtra Legislative Assembly elections, she secured her victory with a margin of 3,717 votes. Known as 'Didi' by her constituents, she is a problem-solver with a clear vision for societal welfare. Her commitment ensures that no family in Parbhani is wronged. During her tenure as a member of the Parbhani Zilla Parishad, she spearheaded several impactful initiatives such as subsidized loans for farmers, maintaining fertilizer reserves, and directing resources towards water sector improvement, sustainable irrigation, and agricultural development. Her two-decade-long record of public service highlights her unwavering dedication to the people of Parbhani.",
           about_background:"Background",
           about_legacy:"A Legacy of Leadership and Service",
           about_desc2: "Mrs. Meghna Bordikar-Sakore was born into a politically influential family. Her father, Shri Ramprasad Bordikar, served as a Member of the Legislative Assembly, providing her with invaluable exposure to the field of politics. However, her initial career aspirations lay in a different direction. It was her strong desire to serve society that eventually drew her to public life. She began her journey in politics by contesting local body elections and was elected as the group leader of the Zilla Parishad. Balancing her political responsibilities with her personal life, she receives unwavering support from her husband, Mr. Deepak Sakore, an IPS officer, and their two children.",
@@ -431,9 +434,12 @@ cardData: {
       title: "सामुदायिक प्रकल्प सुरूच",
       description: "परभणीत शिक्षण, आरोग्य आणि पायाभूत सुविधा सुधारण्यासाठी उपक्रमांचे नेतृत्व करतात, हे सुनिश्चित करतात की कोणतेही कुटुंब मागे राहणार नाही. त्यांचे नेतृत्व शाश्वत, सर्वसमावेशक सामुदायिक विकासाला प्रोत्साहन देते.",
   },
-  
+   
   },
-  
+  "home_tagline": "मेघना ताई: जीवन बदलवणे, समुदायांना सबल करणे",
+  "home_tagline2": "मेघना ताई: दृष्टीसह नेतृत्व करणे, कृतीने प्रेरणा देणे.",
+  "home_tagline3": "पुढे जाताना, लोकांच्या सामर्थ्य आणि आत्म्याने एकत्रित!",
+  "home_tagline4": "सामर्थ्याने एकत्र, प्रेम आणि समर्थनाने एकत्रित!",
 home3:"सकारात्मक बदलाचा वारसा",
 cards: {
     boosted_local_economies: {
@@ -1027,7 +1033,10 @@ hi: {
       mr: "मराठी",
       hi: "हिंदी",
       search: "खोजें",
-      
+      "home_tagline": "मेघना दीदी: जीवन को बदलना, समुदायों को सशक्त बनाना",
+  "home_tagline2": "मेघना दीदी: दृष्टि के साथ नेतृत्व करना, कार्य से प्रेरणा देना।",
+  "home_tagline3": "आगे बढ़ते हुए, जनता की शक्ति और आत्मा के साथ एकजुट!",
+  "home_tagline4": "सामर्थ्य में साथ, प्यार और समर्थन से एकजुट!",
       // Footer ---------------------------------------------------------------------------------->
       "newsletter": "समाचार पत्रिका सदस्यता लें",
       "enter_email": "अपना ईमेल दर्ज करें",

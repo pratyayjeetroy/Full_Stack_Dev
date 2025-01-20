@@ -35,12 +35,12 @@ const UploadPress = () => {
         window.scrollTo(0, 0);
     }, []);
 
-    useEffect(() => {
-      const token = localStorage.getItem("token");
-      if (!token) {
-        navigate("/admin"); // Redirect to login page if no token
-      }
-    }, []);
+    // useEffect(() => {
+    //   const token = localStorage.getItem("token");
+    //   if (!token) {
+    //     navigate("/admin"); // Redirect to login page if no token
+    //   }
+    // }, []);
 
     const handleFileChange = (e) => {
       const selectedFiles = Array.from(e.target.files);
