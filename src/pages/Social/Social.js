@@ -325,7 +325,7 @@ const Social = () => {
                 {t.chidimaardesc}
               </div>
             </div>
-            <div className='h-fit w-full mt-[2.8vw] mb-[1vw] px-[4.8vw] grid grid-cols-3 gap-[2vw]'>
+            <div className='h-[35vw] w-full mt-[2.8vw] mb-[1vw] px-[4.8vw] grid grid-cols-3 gap-[2vw]'>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
                 <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.combateve}</div>
                 <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.combatevedesc}</div>
@@ -373,7 +373,7 @@ const Social = () => {
             <div className='flex flex-col justify-between items-center w-full p-[1.5vw] pb-[1.7vw] gap-[1.25vw] rounded-[0.5vw] border border-cor shadow-cs2 bg-black bg-opacity-[0.03]'>
               <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.keyfocus}</div>
             </div>
-            <div className={`h-[20vw] min-h-fit w-full mt-[2.7vw] flex flex-row gap-[2vw] overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
+            <div className={`h-[25vw] min-h-[25vw] w-full mt-[2.7vw] flex flex-row gap-[2vw] overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.primaryed}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
@@ -514,9 +514,9 @@ const Social = () => {
                 <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.achievement}</div>
                 <div className='flex flex-row justify-between items-center text-[1.075vw] font-poppins'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium text-[0.95vw] leading-[2vw]'>
-                    <li>{t.waterconservation1}</li>
-                    <li>{t.waterconservation2}</li>
-                    <li>{t.waterconservation3}</li>
+                    <li>{t.achievement1}</li>
+                    <li>{t.achievement2}</li>
+                    <li>{t.achievement3}</li>
                   </ul>
                 </div>
               </div>
