@@ -228,7 +228,7 @@ const UploadPress = () => {
                           className="w-full h-[12.5vw] object-cover rounded-[1vw]"
                         />
                         <button
-                           type="button"
+                          type="button"
                           onClick={() => handleRemoveFile(file)}
                           className="absolute top-[0.5vw] right-[0.5vw] flex justify-center items-center h-[3vw] w-[3vw] bg-black text-white rounded-full cursor-pointer"
                         >

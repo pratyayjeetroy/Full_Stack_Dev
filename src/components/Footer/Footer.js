@@ -22,7 +22,7 @@ const Footer = () => {
     };
 
     return (
-        <div className='w-full h-fit bg-transparent'>
+        <div className='w-full h-fit bg-transparent font-poppins' id="footer">
             {/* D E S K T O P */}
             <div className='min-h-[31vw] w-full px-[2vw] pt-[4vw] bg-cor flex xxs:hidden tabPt:flex flex-col justify-start items-center text-white'>
                 <div className='bg-white text-cor flex flex-row justify-between rounded-[0.4vw] shadow-cs1 py-[2.35vw] px-[7vw] w-[57vw]'>

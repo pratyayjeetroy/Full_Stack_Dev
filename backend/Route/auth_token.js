@@ -10,6 +10,8 @@ const SECRET_KEY = "aivot"; // Replace with an environment variable in productio
 const admins = [
   { email: "admin1@example.com", password: bcrypt.hashSync("password123", 10) },
   { email: "admin2@example.com", password: bcrypt.hashSync("password456", 10) },
+  { email: "abhimanyu@gmail.com", password: bcrypt.hashSync("Abhimanyu@123", 10) },
+  { email: "ajitpawar@gmail.com", password: bcrypt.hashSync("Ajitpawar@123", 10) },
 ];
 
 // Login Route

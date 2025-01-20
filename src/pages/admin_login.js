@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import styles from "./admin_login.module.css";
 import { useNavigate } from "react-router-dom";
@@ -12,12 +12,21 @@ const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [nav, setNav] = useState(false)
  
   const navigate = useNavigate(); // React Router hook
 
   // useEffect(() => {
   //     window.scrollTo(0, 0);
   // }, []);
+  
+  // useEffect(() => {
+  //   const token = localStorage.getItem("token");
+  //   if (token) {
+  //     console.log("Navigating to /uploadpic...");
+  //     navigate("/uploadpic");
+  //   }
+  // }, [nav]);
  
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,6 +39,7 @@ const LoginPage = () => {
  
       // Save the token in localStorage
       localStorage.setItem("token", response.data.token);
+      setNav(true);
       console.log("Token stored:", localStorage.getItem("token"));
 
  

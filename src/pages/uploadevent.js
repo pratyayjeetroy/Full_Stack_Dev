@@ -291,6 +291,7 @@ const UploadEvent = () => {
                   {/* Custom Upload Button */}
                   
                   <label
+                    title="Click here to upload pictures"
                     htmlFor="file"
                     className="h-[12.5vw] w-full flex justify-center items-center border-2 border-dashed border-cbg5 bg-cbg4 rounded-[1vw] cursor-pointer"
                   >

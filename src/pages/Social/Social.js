@@ -67,6 +67,28 @@ const Social = () => {
       description: t.criticalchallengesdesc,
     },
   ];
+  
+  const [bottomPosition, setBottomPosition] = useState('2vw');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const footer = document.getElementById('footer');
+      const footerTop = footer.getBoundingClientRect().top;
+      const viewportHeight = window.innerHeight;
+
+      if (footerTop < viewportHeight - 20) {
+        setBottomPosition(`${viewportHeight - footerTop + 20}px`);
+      } else {
+        setBottomPosition('2vw');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   const handlePrev = () => {
     if (currentIndex > 0) {
@@ -82,7 +104,7 @@ const Social = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 0) {
+      if (window.scrollY > 200) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -252,21 +274,18 @@ const Social = () => {
                 onClick={handleScrollToTop}
                 initial={{ opacity: 0, scale: 1, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }} // Add bounce effect in the y-axis
-                exit={{ opacity: 0, scale: 1, y: 20 }}
+                exit={{ opacity: 0, scale: 1, y: 20, transition: { duration: 0.1 } }}
                 transition={{
                   type: 'spring',
-                  stiffness: 200, // Increased stiffness for a snappier spring
+                  stiffness: 500, // Increased stiffness for a snappier spring
                   damping: 10,    // Reduced damping for more bounce
                   // mass: 0.5,      // Lower mass for quicker movement
-                  duration: 1.5,    // Controls how long the bounce animation lasts
-                  // repeat: Infinity, // Repeat animation to add constant attraction
-                  // repeatType: 'loop', // Loops the spring animation
+                  duration: 0.5,    // Controls how long the bounce animation lasts
                 }}
                 className="fixed bottom-[2vw] right-[1vw] bg-transparent flex flex-col justify-center items-center select-none cursor-pointer"
+                style={{ bottom: bottomPosition }}
               >
-                {/* <div className="w-0 h-0 border-l-[0.5vw] border-r-[0.5vw] border-b-[0.8vw] border-transparent border-b-gray-100"></div> */}
-                <div className='h-[2.75vw] w-[2.75vw] bg-cor text-white shadow-cs2 flex flex-col justify-center items-center font-medium relative ' title="Click to scroll up">
-                  {/* <img src={arrow} alt="Upward Arrow" className="h-[1.2vw]" /> */}
+                <div className='h-[2.75vw] w-[2.75vw] bg-cor text-white shadow-cs2 flex flex-col justify-center items-center relative text-[2vw] font-garamond font-semibold' title="Click to scroll up">
                   ^
                 </div>
               </motion.div>
@@ -948,7 +967,7 @@ const Social = () => {
             </div>
           </div>
         </div>
-        <Footer/>
+        < Footer/>
     </div>
   )
 }
