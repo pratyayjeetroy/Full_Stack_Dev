@@ -67,6 +67,28 @@ const Social = () => {
       description: t.criticalchallengesdesc,
     },
   ];
+  
+  const [bottomPosition, setBottomPosition] = useState('2vw');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const footer = document.getElementById('footer');
+      const footerTop = footer.getBoundingClientRect().top;
+      const viewportHeight = window.innerHeight;
+
+      if (footerTop < viewportHeight - 20) {
+        setBottomPosition(`${viewportHeight - footerTop + 20}px`);
+      } else {
+        setBottomPosition('2vw');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   const handlePrev = () => {
     if (currentIndex > 0) {
@@ -82,7 +104,7 @@ const Social = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 0) {
+      if (window.scrollY > 200) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -252,21 +274,18 @@ const Social = () => {
                 onClick={handleScrollToTop}
                 initial={{ opacity: 0, scale: 1, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }} // Add bounce effect in the y-axis
-                exit={{ opacity: 0, scale: 1, y: 20 }}
+                exit={{ opacity: 0, scale: 1, y: 20, transition: { duration: 0.1 } }}
                 transition={{
                   type: 'spring',
-                  stiffness: 200, // Increased stiffness for a snappier spring
+                  stiffness: 500, // Increased stiffness for a snappier spring
                   damping: 10,    // Reduced damping for more bounce
                   // mass: 0.5,      // Lower mass for quicker movement
-                  duration: 1.5,    // Controls how long the bounce animation lasts
-                  // repeat: Infinity, // Repeat animation to add constant attraction
-                  // repeatType: 'loop', // Loops the spring animation
+                  duration: 0.5,    // Controls how long the bounce animation lasts
                 }}
                 className="fixed bottom-[2vw] right-[1vw] bg-transparent flex flex-col justify-center items-center select-none cursor-pointer"
+                style={{ bottom: bottomPosition }}
               >
-                {/* <div className="w-0 h-0 border-l-[0.5vw] border-r-[0.5vw] border-b-[0.8vw] border-transparent border-b-gray-100"></div> */}
-                <div className='h-[2.75vw] w-[2.75vw] bg-cor text-white shadow-cs2 flex flex-col justify-center items-center font-medium relative ' title="Click to scroll up">
-                  {/* <img src={arrow} alt="Upward Arrow" className="h-[1.2vw]" /> */}
+                <div className='h-[2.75vw] w-[2.75vw] bg-cor text-white shadow-cs2 flex flex-col justify-center items-center relative text-[2vw] font-garamond font-semibold' title="Click to scroll up">
                   ^
                 </div>
               </motion.div>
@@ -325,7 +344,7 @@ const Social = () => {
                 {t.chidimaardesc}
               </div>
             </div>
-            <div className='h-fit w-full mt-[2.8vw] mb-[1vw] px-[4.8vw] grid grid-cols-3 gap-[2vw]'>
+            <div className='h-[35vw] w-full mt-[2.8vw] mb-[1vw] px-[4.8vw] grid grid-cols-3 gap-[2vw]'>
               <div className='h-full flex flex-col justify-center items-center border border-cor shadow-cs2 rounded-[0.5vw] px-[1vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] hover:scale-[110%] transition duration-200'>
                 <div className='flex flex-row justify-between items-center text-[1.25vw] font-poppinsSemiBold'>{t.combateve}</div>
                 <div className='flex flex-row justify-between items-center text-[1vw] font-poppinsMedium leading-[2.5vw]'>{t.combatevedesc}</div>
@@ -373,7 +392,7 @@ const Social = () => {
             <div className='flex flex-col justify-between items-center w-full p-[1.5vw] pb-[1.7vw] gap-[1.25vw] rounded-[0.5vw] border border-cor shadow-cs2 bg-black bg-opacity-[0.03]'>
               <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.keyfocus}</div>
             </div>
-            <div className={`h-[20vw] min-h-fit w-full mt-[2.7vw] flex flex-row gap-[2vw] overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
+            <div className={`h-[22vw] w-full mt-[2.7vw] flex flex-row gap-[2vw] overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth ${classes.noScroll}`} ref={carouselRef}>
               <div className='h-full w-[36vw] flex flex-col justify-start items-start border border-cor rounded-[0.5vw] px-[1.75vw] pt-[2vw] pb-[1.3vw] gap-[1.25vw] box-border flex-shrink-0'>
                 <div className='flex flex-row justify-start items-center text-[1.25vw] font-poppinsSemiBold'>{t.primaryed}</div>
                 <div className='flex flex-row justify-start items-center text-[1vw] font-poppinsMedium leading-[3vw]'>
@@ -514,9 +533,9 @@ const Social = () => {
                 <div className='flex flex-row justify-between items-center text-[1.6vw] font-poppinsSemiBold'>{t.achievement}</div>
                 <div className='flex flex-row justify-between items-center text-[1.075vw] font-poppins'>
                   <ul className='list-outside list-disc ml-[2vw] text-start font-poppinsMedium text-[0.95vw] leading-[2vw]'>
-                    <li>{t.waterconservation1}</li>
-                    <li>{t.waterconservation2}</li>
-                    <li>{t.waterconservation3}</li>
+                    <li>{t.achievement1}</li>
+                    <li>{t.achievement2}</li>
+                    <li>{t.achievement3}</li>
                   </ul>
                 </div>
               </div>
@@ -669,13 +688,13 @@ const Social = () => {
               <div className='flex flex-row justify-between items-center text-[3.5vw] font-poppinsMedium leading-[10vw]'>{items[currentIndex].description}</div>
             </div>
             <div className='flex flex-row justify-between items-center mt-[5vw] w-full'>
-              <svg onClick={handlePrev} className='' xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="3 3 28 28" fill="none">
-                <path fillRule="evenodd" clipRule="evenodd" d="M17.4941 5.3125C23.7618 5.3125 28.8428 10.5452 28.8428 17C28.8428 23.4548 23.7618 28.6875 17.4941 28.6875C11.2264 28.6875 6.14538 23.4548 6.14538 17C6.14538 10.5452 11.2264 5.3125 17.4941 5.3125ZM30.9062 17C30.9062 9.37157 24.9014 3.1875 17.4941 3.1875C10.0868 3.1875 4.08198 9.37157 4.08198 17C4.08198 24.6284 10.0868 30.8125 17.4941 30.8125C24.9014 30.8125 30.9062 24.6284 30.9062 17Z" fill="#E85112"/>
-                <path fillRule="evenodd" clipRule="evenodd" d="M19.3279 11.508C19.7091 11.9442 19.6748 12.616 19.2512 13.0085L14.9448 17L19.2512 20.9915C19.6748 21.3841 19.7091 22.0559 19.3279 22.492C18.9468 22.9282 18.2944 22.9636 17.8709 22.571L12.7124 17.7898C12.495 17.5883 12.3709 17.3012 12.3709 17C12.3709 16.6988 12.495 16.4118 12.7124 16.2103L17.8709 11.429C18.2944 11.0365 18.9468 11.0718 19.3279 11.508Z" fill="#E85112"/>
+              <svg onClick={handlePrev} className={`${currentIndex === 0 ? 'cursor-not-allowed' : 'cursor-pointer'}`} xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="3 3 28 28" fill="none">
+                <path fill={currentIndex === 0 ? '#A3A3A3' : '#E85112'} fillRule="evenodd" clipRule="evenodd" d="M17.4941 5.3125C23.7618 5.3125 28.8428 10.5452 28.8428 17C28.8428 23.4548 23.7618 28.6875 17.4941 28.6875C11.2264 28.6875 6.14538 23.4548 6.14538 17C6.14538 10.5452 11.2264 5.3125 17.4941 5.3125ZM30.9062 17C30.9062 9.37157 24.9014 3.1875 17.4941 3.1875C10.0868 3.1875 4.08198 9.37157 4.08198 17C4.08198 24.6284 10.0868 30.8125 17.4941 30.8125C24.9014 30.8125 30.9062 24.6284 30.9062 17Z"/>
+                <path fill={currentIndex === 0 ? '#A3A3A3' : '#E85112'} fillRule="evenodd" clipRule="evenodd" d="M19.3279 11.508C19.7091 11.9442 19.6748 12.616 19.2512 13.0085L14.9448 17L19.2512 20.9915C19.6748 21.3841 19.7091 22.0559 19.3279 22.492C18.9468 22.9282 18.2944 22.9636 17.8709 22.571L12.7124 17.7898C12.495 17.5883 12.3709 17.3012 12.3709 17C12.3709 16.6988 12.495 16.4118 12.7124 16.2103L17.8709 11.429C18.2944 11.0365 18.9468 11.0718 19.3279 11.508Z"/>
               </svg>
-              <svg onClick={handleNext} className='' xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="3 3 28 28" fill="none">
-                <path fillRule="evenodd" clipRule="evenodd" d="M17.4941 5.3125C23.7618 5.3125 28.8428 10.5452 28.8428 17C28.8428 23.4548 23.7618 28.6875 17.4941 28.6875C11.2264 28.6875 6.14538 23.4548 6.14538 17C6.14538 10.5452 11.2264 5.3125 17.4941 5.3125ZM30.9062 17C30.9062 9.37157 24.9014 3.1875 17.4941 3.1875C10.0868 3.1875 4.08198 9.37157 4.08198 17C4.08198 24.6284 10.0868 30.8125 17.4941 30.8125C24.9014 30.8125 30.9062 24.6284 30.9062 17Z" fill="#E85112"/>
-                <path fillRule="evenodd" clipRule="evenodd" d="M14.6621 11.508C14.2809 11.9442 14.3152 12.616 14.7388 13.0085L19.0452 17L14.7388 20.9915C14.3152 21.3841 14.2809 22.0559 14.6621 22.492C15.0432 22.9282 15.6956 22.9636 16.1191 22.571L21.2776 17.7898C21.495 17.5883 21.6191 17.3012 21.6191 17C21.6191 16.6988 21.495 16.4118 21.2776 16.2103L16.1191 11.429C15.6956 11.0365 15.0432 11.0718 14.6621 11.508Z" fill="#E85112"/>
+              <svg onClick={handleNext} className={`${currentIndex === items.length - 1 ? 'cursor-not-allowed' : 'cursor-pointer'}`} xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="3 3 28 28" fill="none">
+                <path fill={currentIndex === items.length - 1 ? '#A3A3A3' : '#E85112'} fillRule="evenodd" clipRule="evenodd" d="M17.4941 5.3125C23.7618 5.3125 28.8428 10.5452 28.8428 17C28.8428 23.4548 23.7618 28.6875 17.4941 28.6875C11.2264 28.6875 6.14538 23.4548 6.14538 17C6.14538 10.5452 11.2264 5.3125 17.4941 5.3125ZM30.9062 17C30.9062 9.37157 24.9014 3.1875 17.4941 3.1875C10.0868 3.1875 4.08198 9.37157 4.08198 17C4.08198 24.6284 10.0868 30.8125 17.4941 30.8125C24.9014 30.8125 30.9062 24.6284 30.9062 17Z"/>
+                <path fill={currentIndex === items.length - 1 ? '#A3A3A3' : '#E85112'} fillRule="evenodd" clipRule="evenodd" d="M14.6621 11.508C14.2809 11.9442 14.3152 12.616 14.7388 13.0085L19.0452 17L14.7388 20.9915C14.3152 21.3841 14.2809 22.0559 14.6621 22.492C15.0432 22.9282 15.6956 22.9636 16.1191 22.571L21.2776 17.7898C21.495 17.5883 21.6191 17.3012 21.6191 17C21.6191 16.6988 21.495 16.4118 21.2776 16.2103L16.1191 11.429C15.6956 11.0365 15.0432 11.0718 14.6621 11.508Z"/>
               </svg>
             </div>
           </div>
@@ -948,7 +967,7 @@ const Social = () => {
             </div>
           </div>
         </div>
-        <Footer/>
+        < Footer/>
     </div>
   )
 }

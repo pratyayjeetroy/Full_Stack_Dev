@@ -12,12 +12,21 @@ const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [nav, setNav] = useState(false)
  
   const navigate = useNavigate(); // React Router hook
 
-  useEffect(() => {
-      window.scrollTo(0, 0);
-  }, []);
+  // useEffect(() => {
+  //     window.scrollTo(0, 0);
+  // }, []);
+  
+  // useEffect(() => {
+  //   const token = localStorage.getItem("token");
+  //   if (token) {
+  //     console.log("Navigating to /uploadpic...");
+  //     navigate("/uploadpic");
+  //   }
+  // }, [nav]);
  
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -67,7 +76,7 @@ const LoginPage = () => {
             alt="Logo"
             className={styles.logoImage}
           />
-          <div className={styles.namem}>Meghna Sakore Bordikar</div>
+          <div className={`${styles.namem} cursor-pointer`} onClick={() => {navigate("/");}}>Meghna Sakore Bordikar</div>
         </div>
         <h3 className={styles.formHeading}>Admin Credentials</h3>
         <form className={styles.form} onSubmit={handleSubmit}>

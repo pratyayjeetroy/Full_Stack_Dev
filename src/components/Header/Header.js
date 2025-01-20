@@ -121,7 +121,7 @@ const Header = () => {
   }, []);
 
   return (
-    <div className="w-full h-fit bg-transparent fixed top-0 z-[1] select-none ">
+    <div className="w-full h-fit bg-transparent fixed top-0 z-[1] select-none font-poppins">
       {/* D E S K T O P */}
       <div className="w-full px-[2vw] py-[1vw] bg-cor flex xxs:hidden tabPt:flex flex-row justify-between items-center text-white">
         <div className="flex flex-row items-center justify-between gap-[1vw]">
@@ -312,9 +312,9 @@ const Header = () => {
               value={language}
               onChange={handleLanguageChange}
             >
-              <option value="en">{t.en}</option>
-              <option value="mr">{t.mr}</option>
-              <option value="hi">{t.hi}</option>
+              <option className="font-poppinsSemiBold" value="en">{t.en}</option>
+              <option className="font-poppinsSemiBold" value="mr">{t.mr}</option>
+              <option className="font-poppinsSemiBold" value="hi">{t.hi}</option>
             </select>
             <svg
               className="h-[1.85vw] w-[1.85vw] absolute top-1/2 -translate-y-1/2 right-0"
@@ -650,9 +650,9 @@ const Header = () => {
               value={language}
               onChange={handleLanguageChange}
             >
-              <option value="en">{t.en}</option>
-              <option value="mr">{t.mr}</option>
-              <option value="hi">{t.hi}</option>
+              <option className="font-poppinsSemiBold" value="en">{t.en}</option>
+              <option className="font-poppinsSemiBold" value="mr">{t.mr}</option>
+              <option className="font-poppinsSemiBold" value="hi">{t.hi}</option>
             </select>
             <svg
               className="h-[2.5vw] w-[2.5vw] absolute top-1/2 -translate-y-1/2 right-[1vw]"

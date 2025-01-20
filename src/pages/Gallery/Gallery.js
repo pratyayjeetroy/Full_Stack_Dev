@@ -18,7 +18,6 @@ const Gallery = () => {
 
   useEffect(() => {
       window.scrollTo(0, 0);
-      // console.log(images)
   }, []);
 
   useEffect(() => {
@@ -99,8 +98,7 @@ const Gallery = () => {
           </div>
           <div className='h-fit w-full mt-[2vw] px-[3vw]'>
             <div className='w-full mb-[1vw] border-b-2 border-[#D0CCCB]'></div>
-            <div className='h-fit w-full flex flex-row justify-start gap-[2vw]'>
-              <button className={buttonClasses('all')} onClick={() => handleFilterChange('all')}>All</button>
+            <div className='h-fit w-full flex flex-row justify-start gap-[1vw]'>
               <div className={`${buttonClasses('date')} group`}>
                 {t.selectDate}
                 <input
@@ -110,6 +108,7 @@ const Gallery = () => {
                   onChange={(e) => { handleFilterChange('date'); setSelectedDate(e.target.value); }}
                 />
               </div>
+              <button className={buttonClasses('all')} onClick={() => handleFilterChange('all')}>All</button>
               <button className={buttonClasses('Timeline')} onClick={() => handleFilterChange('Timeline')}>{t.timeline}</button>
               <button className={buttonClasses('sw')} onClick={() => handleFilterChange('sw')}>{t.socialWelfare}</button>
               <button className={buttonClasses('ed')} onClick={() => handleFilterChange('ed')}>{t.education}</button>
@@ -198,7 +197,6 @@ const Gallery = () => {
           <div className='h-fit w-full mt-[2.5vw] px-[3vw]'>
             <div className='w-full mb-[1vw] border-b-2 border-[#D0CCCB]'></div>
             <div className={`h-fit w-[94vw] py-[2vw] flex flex-row justify-start gap-[2vw] overflow-x-auto scroll-smooth ${classes.noScroll}`}>
-              <button id="all" className={buttonClassesMob('all')} onClick={() => handleFilterChange('all')}>All</button>
               <div id="date" className={`${buttonClassesMob('date')} group`}>
                 {t.selectDate}
                 <input
@@ -208,6 +206,7 @@ const Gallery = () => {
                   onChange={(e) => { handleFilterChange('date'); setSelectedDate(e.target.value); }}
                 />
               </div>
+              <button id="all" className={buttonClassesMob('all')} onClick={() => handleFilterChange('all')}>All</button>
               <button id="Timeline" className={buttonClassesMob('Timeline')} onClick={() => handleFilterChange('Timeline')}>{t.timeline}</button>
               <button id="sw" className={buttonClassesMob('sw')} onClick={() => handleFilterChange('sw')}>{t.socialWelfare}</button>
               <button id="ed" className={buttonClassesMob('ed')} onClick={() => handleFilterChange('ed')}>{t.education}</button>

@@ -228,7 +228,7 @@ const UploadPress = () => {
                           className="w-full h-[12.5vw] object-cover rounded-[1vw]"
                         />
                         <button
-                           type="button"
+                          type="button"
                           onClick={() => handleRemoveFile(file)}
                           className="absolute top-[0.5vw] right-[0.5vw] flex justify-center items-center h-[3vw] w-[3vw] bg-black text-white rounded-full cursor-pointer"
                         >
@@ -275,16 +275,10 @@ const UploadPress = () => {
               <form onSubmit={handleSubmit} className="flex flex-col bg-white px-[3vw]">
                 <div className="flex flex-col justify-start items-start w-full pr-[1vw] pt-[1vw] pb-[2vw] gap-[3vw]">
                   <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">{t.uploadPress}</div>
-                  <div className="w-full flex flex-row justify-start items-center px-[1vw] gap-[3vw] relative">  
+                  <div className="w-full flex flex-row justify-between items-center px-[2vw] gap-[3vw] relative border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 ">  
                     <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">{t.selectDate}</label>
-                    <img
-                      className="h-[5vw] cursor-pointer z-[2] hidden"
-                      src={calendar}
-                      alt="date calendar"
-                      onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
-                    />
                     <input
-                      className="flex py-[1.5vw] px-[2vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                      className="flex py-[1.5vw] px-[2vw] min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white focus:outline-none"
                       type="date"
                       id="datemob"
                       value={date}
@@ -292,7 +286,6 @@ const UploadPress = () => {
                       required
                       pattern="\{4}-\d{2}-\d{2}"
                       placeholder="dd-mm-yyyy"
-                      // style={{ WebkitAppearance: "none" }}
                     />
                   </div>
                   <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[3vw]">
