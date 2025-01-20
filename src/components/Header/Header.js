@@ -574,7 +574,7 @@ const Header = () => {
             </motion.div>
           )}
         </AnimatePresence>
-        <div className="w-[8.5vw]">
+        <div className="w-[7.5vw]">
           <svg
             className=""
             xmlns="http://www.w3.org/2000/svg"
@@ -608,7 +608,7 @@ const Header = () => {
           <img src={logo} className="h-[5vw]" />
           <div className="text-[3.5vw] font-semibold">{t.headerName}</div>
         </div>
-        <div className="w-fit ml-auto flex flex-row items-center justify-between gap-[2vw] relative">
+        <div className="w-fit ml-auto flex flex-row items-center justify-between gap-[1.5vw] relative">
           <img
             className="h-[5vw]" alt="Search Icon" title="Click to search"
             src="https://img.icons8.com/?size=100&id=7695&format=png&color=FFFFFF"
@@ -644,7 +644,7 @@ const Header = () => {
           )}
           <div className="flex flex-col items-center relative bg-white rounded-sm">
             <select
-              className="bg-transparent text-cor h-[5vw] w-fit pl-[1vw] pr-[4vw] flex flex-row justify-center items-center text-[3vw] font-semibold shadow-cs3 rounded-sm focus:outline-none z-[5] cursor-pointer"
+              className="bg-transparent text-cor h-[5vw] w-fit pl-[1vw] pr-[4vw] flex flex-row justify-center items-center text-[2.75vw] font-semibold shadow-cs3 rounded-sm focus:outline-none z-[5] cursor-pointer"
               style={{ WebkitAppearance: "none" }}
               defaultValue="en"
               value={language}
@@ -671,7 +671,7 @@ const Header = () => {
             </svg>
           </div>
           <div
-            className="bg-white text-cor text-center h-[5vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[3vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer"
+            className="bg-white text-cor text-center h-[5vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[2.75vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer"
             onClick={() => navigate("/contact")}
           >
             {t.contact}
