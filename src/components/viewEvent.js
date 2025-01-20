@@ -64,12 +64,12 @@ const EventDetails = () => {
     <div className={style.container}>
       <div>
       <h2><span style={{ fontWeight: 600 }}>Event:</span> {name}</h2>
-      <p><span style={{ fontWeight: 600 ,fontSize:"25px"}}>Date:</span>  {new Date(date).toLocaleDateString("en-GB")}</p>
+      <p><span  className={style.boldLarge}>Date:</span>  {new Date(date).toLocaleDateString("en-GB")}</p>
       {/* Display location and content once */}
       {firstEvent && (
         <>
-          {firstEvent.location && <p><span style={{ fontWeight: 600,fontSize:"25px"}}>Location:</span>  {firstEvent.location}</p>}
-          {firstEvent.content && <p><span style={{ fontWeight: 600 ,fontSize:"25px"}}>Content:</span>  {firstEvent.content}</p>}
+          {firstEvent.location && <p><span className={style.boldLarge}>Location:</span>  {firstEvent.location}</p>}
+          {firstEvent.content && <p><span className={style.boldLarge}>Content:</span>  {firstEvent.content}</p>}
         </>
       )}
       </div>

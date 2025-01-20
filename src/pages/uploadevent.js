@@ -27,12 +27,12 @@ const UploadEvent = () => {
   const today = new Date();
   const [files, setFiles] = useState([]);
   
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      navigate("/admin"); // Redirect to login page if no token
-    }
-  }, []);
+  // useEffect(() => {
+  //   const token = localStorage.getItem("token");
+  //   if (!token) {
+  //     navigate("/admin"); // Redirect to login page if no token
+  //   }
+  // }, []);
 
   const handleCoverImageChange = (e) => {
     const file = e.target.files[0];

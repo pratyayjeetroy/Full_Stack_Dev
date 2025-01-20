@@ -38,16 +38,16 @@ const LoginPage = () => {
       });
  
       // Save the token in localStorage
-      localStorage.setItem("token", response.data.token);
-      setNav(true);
-      console.log("Token stored:", localStorage.getItem("token"));
+      // localStorage.setItem("token", response.data.token);
+      // console.log("Token stored:", localStorage.getItem("token"));
 
  
       alert("Login Successful!");
       console.log("Navigating to /uploadpic...");
+      navigate("/uploadpic")
 
       // Navigate to the upload page
-      setTimeout(() => navigate("/uploadpic"), 20); // React Router navigation
+      // setTimeout(() => navigate("/uploadpic"), 20); 
     } catch (err) {
         localStorage.removeItem("token");
  
