@@ -414,8 +414,7 @@ display: none;}
 }
 @media (max-width: 916px) {
   .container{
-    height: 32vh;
-    margin-top: 10.5%;
+    margin-top: 16%;
 
   }
   .dots {
@@ -433,9 +432,9 @@ display: none;}
         font-weight: 600;
         line-height: 140%;
         letter-spacing: 0.302px;
-        left: 15%;
-        top: 35%;
-        transform: translateY(-80%);
+        right: 1%;
+        top: 60%;
+        transform: translateY(-50%);
 
   }
   .icon{
@@ -443,6 +442,33 @@ display: none;}
     width:5vw;
     border: 1.5px solid white;
 
+  }
+  .namecontainer{
+    width:80%;
+  
+  }
+  .rectangle {
+    font-size: 2.5vw;
+    padding-top: 3%;
+    padding-bottom: 3%;
+
+    border-radius: 1.75vw 0 0 1.75vw;
+    /* padding-left: 1vw; */
+  
+  }
+  .imagelogo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 15%; /* Adjust width for better balance */
+    padding: 0;
+  }
+  
+  .client {
+    width: 20vw;
+    height: 12vw;
+    object-fit: contain; /* Maintains image aspect ratio */
+    margin-left: -55%;
   }
 }
 @media (max-width: 768px) {
