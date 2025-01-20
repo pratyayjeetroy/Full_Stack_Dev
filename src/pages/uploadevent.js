@@ -92,8 +92,6 @@ const UploadEvent = () => {
     setDate(e.target.value);
   }
 
- 
-
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -214,11 +212,11 @@ const UploadEvent = () => {
             </div>
             <form onSubmit={handleSubmit} className="flex flex-row bg-white">
               <div className="flex flex-col justify-start items-start w-[30vw] pl-[3vw] pr-[1vw] pt-[1vw] pb-[2vw] gap-[0.5vw]">
-                <div className="w-full px-[1vw] text-[1.5vw] text-start">Upload Event Details</div>
-                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">  
-                  <label htmlFor="date" className="mr-[1vw]">Select Date:</label>
+                <div className="w-full px-[1vw] text-[1.5vw] text-start">{t.uploadEvent}</div>
+                <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] mb-[0.5vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">  
+                  <label htmlFor="date" className="mr-[1vw]">{t.selectDate}</label>
                   <input
-                    className="w-full flex-grow py-[0.25vw] flex flex-row justify-evenly items-center border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
+                    className="flex-grow py-[0.25vw] flex flex-row justify-evenly items-center focus:outline-none"
                     type="date"
                     id="date"
                     value={date}
@@ -227,10 +225,10 @@ const UploadEvent = () => {
                     pattern="\{4}-\d{2}-\d{2}"
                   />
                 </div>
-                <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                    <label htmlFor="eventName">Event Name:</label>
+                <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] mb-[0.5vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
+                    <label className="w-[80%] text-start flex flex-col justify-center items-group-center items-start" htmlFor="eventName">{t.eventName}</label>
                     <input
-                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      className="w-full flex-grow py-[0.25vw] px-[0.5vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="text"
                       id="eventName"
                       value={eventName}
@@ -238,10 +236,10 @@ const UploadEvent = () => {
                       required
                     />
                   </div>
-                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                    <label htmlFor="location">Location:</label>
+                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] mb-[0.5vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
+                    <label className="w-[80%] text-start flex flex-col justify-center items-group-center items-start" htmlFor="location">{t.eventLoc}</label>
                     <input
-                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      className="w-full flex-grow py-[0.25vw] px-[0.5vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="text"
                       id="location"
                       value={location}
@@ -249,20 +247,20 @@ const UploadEvent = () => {
                       required
                     />
                   </div>
-                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                    <label htmlFor="content">Content:</label>
+                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw] mb-[0.5vw] ">
+                    <label htmlFor="content">{t.eventCont}</label>
                     <textarea
-                      className="w-full py-[3.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      className="w-full min-h-[7vw] resize-y flex-grow py-[0.5vw] px-[0.5vw] flex flex-col justify-evenly items-start border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
                       id="content"
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       required
                     />
                   </div>
-                  <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                    <label htmlFor="coverImage">Cover Image:</label>
+                  <div className="flex-grow w-[24vw] max-h-fit flex flex-row justify-between items-center ml-[1vw] mr-[2vw] mb-[0.5vw] px-[0.5vw] py-[0.25vw] gap-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2">
+                    <label className="w-[80%] text-start flex flex-col justify-center items-group-center items-start" htmlFor="coverImage">{t.covImg}</label>
                     <input
-                      className="w-full py-[0.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
+                      className="w-full flex-grow py-[0.25vw] px-[0.5vw] flex flex-row justify-evenly items-center focus:outline-none"
                       type="file"
                       id="coverImage"
                       onChange={handleCoverImageChange}
@@ -270,7 +268,7 @@ const UploadEvent = () => {
                       required
                     />
                     </div>
-                <button className="w-[15vw] py-[0.75vw] mx-[1vw] rounded-[0.2vw] flex justify-center items-center bg-cor text-white" type="submit">Upload</button>
+                <button className="w-[15vw] py-[0.75vw] mx-[1vw] rounded-[0.2vw] flex justify-center items-center bg-cor text-white" type="submit">{t.upload}</button>
               </div>
               <div className="flex flex-grow p-[1vw] select-none">
                 <div className="grid grid-cols-3 gap-[1vw] w-full py-[2vw]">
@@ -324,29 +322,22 @@ const UploadEvent = () => {
             </div>
             <form onSubmit={handleSubmit} className="flex flex-col bg-white px-[3vw]">
               <div className="flex flex-col justify-start items-start w-full pr-[1vw] pt-[1vw] pb-[2vw] gap-[3vw]">
-                <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">Upload Image Details</div>
-                <div className="w-full flex flex-row justify-start items-center px-[1vw] gap-[3vw] relative">  
-                  <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">Select Date:</label>
-                  <img
-                    className="h-[5vw] cursor-pointer z-[2] hidden"
-                    src={calendar}
-                    alt="date calendar"
-                    onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
-                  />
-                  <input
-                    className="flex py-[0.5vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 focus:outline-none"
-                    type="date"
-                    id="datemob"
-                    value={date}
-                    onChange={handleDateChange}
-                    required
-                    pattern="\{4}-\d{2}-\d{2}"
-                    placeholder="dd-mm-yyyy"
-                    // style={{ WebkitAppearance: "none" }}
-                  />
-                </div>
+                <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">{t.uploadEvent}</div>
+                  <div className="w-full flex flex-row justify-between items-center px-[2vw] gap-[3vw] relative border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 ">  
+                    <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">{t.selectDate}</label>
+                    <input
+                      className="flex py-[1.5vw] px-[2vw] min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white focus:outline-none"
+                      type="date"
+                      id="datemob"
+                      value={date}
+                      onChange={handleDateChange}
+                      required
+                      pattern="\{4}-\d{2}-\d{2}"
+                      placeholder="dd-mm-yyyy"
+                    />
+                  </div>
                 <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                  <label htmlFor="eventName">Event Name:</label>
+                  <label htmlFor="eventName">{t.eventName}</label>
                   <input
                     className="w-full py-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
                     type="text"
@@ -357,7 +348,7 @@ const UploadEvent = () => {
                   />
                 </div>
                 <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                  <label htmlFor="location">Location:</label>
+                  <label htmlFor="location">{t.eventLoc}</label>
                   <input
                     className="w-full py-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
                     type="text"
@@ -368,7 +359,7 @@ const UploadEvent = () => {
                   />
                 </div>
                 <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                  <label htmlFor="content">Content:</label>
+                  <label htmlFor="content">{t.eventCont}</label>
                   <textarea
                     className="w-full py-[3.25vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
                     id="content"
@@ -378,7 +369,7 @@ const UploadEvent = () => {
                   />
                 </div>
                 <div className="w-full flex flex-col justify-between items-start px-[1vw] gap-[0.5vw]">
-                  <label htmlFor="coverImage">Cover Image:</label>
+                  <label htmlFor="coverImage">{t.covImg}</label>
                   <input
                     className="w-full py-[0.5vw] border border-[#DED5D5] rounded-[0.2vw] shadow-cs2"
                     type="file"

@@ -255,12 +255,6 @@ const UploadPicture = () => {
                   <div className="w-full px-[1vw] text-[4.5vw] text-start font-poppinsMedium">{t.uploadImg}</div>
                   <div className="w-full flex flex-row justify-between items-center px-[2vw] gap-[3vw] relative border border-[#DED5D5] rounded-[0.2vw] shadow-cs2 ">  
                     <label htmlFor="date" className="mr-[1vw] w-[25vw] text-start">{t.selectDate}</label>
-                    <img
-                      className="h-[5vw] cursor-pointer z-[2] hidden"
-                      src={calendar}
-                      alt="date calendar"
-                      onClick={() => { console.log("click"); document.getElementById('datemob').click();}}
-                    />
                     <input
                       className="flex py-[1.5vw] px-[2vw] w-fit min-w-[30vw] opacity-100 flex-row justify-evenly items-center bg-white focus:outline-none"
                       type="date"
@@ -270,7 +264,6 @@ const UploadPicture = () => {
                       required
                       pattern="\{4}-\d{2}-\d{2}"
                       placeholder="dd-mm-yyyy"
-                      // style={{ WebkitAppearance: "none" }}
                     />
                   </div>
                   <div className="w-full flex flex-col justify-between items-start px-[1vw] pb-[3vw]">
