@@ -16,9 +16,9 @@ const LoginPage = () => {
  
   const navigate = useNavigate(); // React Router hook
 
-  // useEffect(() => {
-  //     window.scrollTo(0, 0);
-  // }, []);
+  useEffect(() => {
+      window.scrollTo(0, 0);
+  }, []);
   
   // useEffect(() => {
   //   const token = localStorage.getItem("token");
@@ -56,7 +56,7 @@ const LoginPage = () => {
   };
  
   return (
-    <div className={styles.outer}>
+    <div className={styles.outer} style={{ fontFamily: "PoppinsRegular" }}>
       <Header/>
     <div className={styles.container}>
       {/* Left Section */}
