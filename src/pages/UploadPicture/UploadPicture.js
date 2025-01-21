@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from '../../context/LanguageContext';
 import translations from '../../components/translation.js';
@@ -14,14 +15,12 @@ const UploadPicture = () => {
 
     const { language } = useLanguage();
     const t = translations[language];
-    // const [file, setFile] = useState(null);
     const [date, setDate] = useState("");
     const [categories, setCategories] = useState([]);
     const [message, setMessage] = useState("");
-    // const [imagePath, setImagePath] = useState("");
-    // const [selectedDate, setSelectedDate] = useState(null);
     const today = new Date();
     const [files, setFiles] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
 
     // useEffect(() => {
     //     const token = localStorage.getItem("token");
@@ -84,6 +83,8 @@ const UploadPicture = () => {
     // Handle form submission
     const handleSubmit = async (e) => {
       e.preventDefault();
+      setIsLoading(true);
+
       console.log("submitting form ------------->")
     
       if (files.length === 0) {
@@ -121,6 +122,7 @@ const UploadPicture = () => {
             setDate("");
             setFiles([]);
             setCategories([]);
+            setIsLoading(false)
           } else {
             allUploadedSuccessfully = false;
             message += `Failed to upload image ${file.name}.\n`;
@@ -143,10 +145,33 @@ const UploadPicture = () => {
     };    
   
     return (
-        <div className="">
+        <div className="relative">
+            {isLoading && (<div className="absolute top-[0vw] left-1/2 -translate-x-1/2 z-[22] h-full w-full bg-white bg-opacity-50">
+                <div className="flex flex-col justify-center items-center">
+                  <motion.div
+                    className="absolute top-[20vw] h-screen"
+                    style={{
+                      width: "5vw",
+                      height: "5vw",
+                      border: "10px solid rgba(232, 81, 18, 0.5)", // Outer ring
+                      borderTop: "10px solid #E85112", // Highlighted moving part
+                      borderRadius: "50%",
+                      boxSizing: "border-box",
+                    }}
+                    animate={{
+                      rotate: 360,
+                    }}
+                    transition={{
+                      duration: 1, // Time for one full spin
+                      repeat: Infinity, // Infinite loop
+                      ease: "linear", // Smooth, consistent motion
+                    }}
+                  />
+                </div>
+              </div>)}
             <AdminHeader />
             {/* D E S K T O P */}
-            <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]" style={{ minHeight: `calc(100vh - 30vw)` }}>
+            <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw] relative" style={{ minHeight: `calc(100vh - 30vw)` }}>
               <div className='bg-cbg2 px-[3vw]'>
                 <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
                   {t.gallery_upload_header}
