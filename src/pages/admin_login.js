@@ -38,19 +38,19 @@ const LoginPage = () => {
       });
  
       // Save the token in localStorage
-      localStorage.setItem("token", "tokenadmin");
-      console.log("Token stored:", localStorage.getItem("token"));
-
+      const token = response.data.token;
+      if (token) {
+        localStorage.setItem("token", token);
+        console.log("Token stored:", localStorage.getItem("token"));
+        alert("Login Successful!");
  
-      alert("Login Successful!");
-      console.log("Navigating to /uploadpic...");
-      navigate("/uploadpic")
-
-      // Navigate to the upload page
-      setTimeout(() => navigate("/uploadpic"), 20); 
+        // Navigate after ensuring the token is stored
+      setTimeout(() => navigate("/uploadpic"), 1000);
+      } else {
+        throw new Error("Token not received from server");
+      }
     } catch (err) {
-        localStorage.removeItem("token");
- 
+      localStorage.removeItem("token");
       setError(err.response?.data?.message || "Login failed. Please try again.");
     }
   };

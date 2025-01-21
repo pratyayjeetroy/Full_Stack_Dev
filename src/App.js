@@ -18,12 +18,12 @@ import Press from './pages/press.js';
 
 
 function App() {
-  // const isAuthenticated = () => {
-  //   console.log("token fetching")
-  //   const token = localStorage.getItem("token");
-  //   console.log("token fetched", token)
-  //   return !!token; // Returns true if token exists, false otherwise
-  // };
+  const isAuthenticated = () => {
+    console.log("token fetching")
+    const token = localStorage.getItem("token");
+    console.log("token fetched", token)
+    return !!token; // Returns true if token exists, false otherwise
+  };
 
   return (
     <div className="App">
@@ -41,8 +41,8 @@ function App() {
 
           <Route path="/admin" element={<LoginPage />} />
           <Route path="/uploadpic" element={<UploadPicture />} />
-          <Route path="/uploadevent" element={<UploadEvent />} />
-          <Route path="/uploadpress" element={<UploadPress />} />
+          {/* <Route path="/uploadevent" element={<UploadEvent />} />
+          <Route path="/uploadpress" element={<UploadPress />} /> */}
           {/* <Route
           path="/upload"
           element={

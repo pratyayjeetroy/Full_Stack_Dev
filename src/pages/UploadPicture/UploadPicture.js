@@ -22,17 +22,12 @@ const UploadPicture = () => {
     const [files, setFiles] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
 
-    // useEffect(() => {
-    //     const token = localStorage.getItem("token");
-    //     if (!token) {
-    //       navigate("/admin"); // Redirect to login page if no token
-    //     }
-    //   }, []);
-  
-    // const selectDateHandler = (date) => {
-    //   setSelectedDate(date);
-    //   console.log("Selected Date:", date);
-    // };
+    useEffect(() => {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        navigate("/admin"); // Redirect to login page if no token
+      }
+    }, []);
 
     const categoryAbbreviations = {
       "Social Welfare": "sw",
