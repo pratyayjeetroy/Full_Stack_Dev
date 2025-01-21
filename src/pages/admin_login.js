@@ -16,9 +16,9 @@ const LoginPage = () => {
  
   const navigate = useNavigate(); // React Router hook
 
-  useEffect(() => {
-      window.scrollTo(0, 0);
-  }, []);
+  // useEffect(() => {
+  //     window.scrollTo(0, 0);
+  // }, []);
   
   // useEffect(() => {
   //   const token = localStorage.getItem("token");
@@ -30,33 +30,33 @@ const LoginPage = () => {
  
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+ 
     try {
       const response = await axios.post("https://www.meghnabordikar.com/auth/token", {
         email,
         password,
       });
-
+ 
       // Save the token in localStorage
-      const token = response.data.token;
-      if (token) {
-        localStorage.setItem("token", token);
-        console.log("Token stored:", localStorage.getItem("token"));
-        alert("Login Successful!");
+      localStorage.setItem("token", "tokenadmin");
+      console.log("Token stored:", localStorage.getItem("token"));
 
-        // Navigate after ensuring the token is stored
-        navigate("/uploadpic");
-      } else {
-        throw new Error("Token not received from server");
-      }
+ 
+      alert("Login Successful!");
+      console.log("Navigating to /uploadpic...");
+      navigate("/uploadpic")
+
+      // Navigate to the upload page
+      setTimeout(() => navigate("/uploadpic"), 20); 
     } catch (err) {
-      localStorage.removeItem("token");
+        localStorage.removeItem("token");
+ 
       setError(err.response?.data?.message || "Login failed. Please try again.");
     }
   };
  
   return (
-    <div className={styles.outer} style={{ fontFamily: "PoppinsRegular" }}>
+    <div className={styles.outer}>
       <Header/>
     <div className={styles.container}>
       {/* Left Section */}

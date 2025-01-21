@@ -6,8 +6,9 @@ const translations = {
       beliefs: "Her Beliefs",
       contributions: "Major Contributions",
       home:"Driving Change Across Key Areas",
-      education:"Education:",
-    education_desc:" Empowering underprivileged students with access to quality education by distributing learning materials, promoting higher education opportunities, and reducing dropout rates.",
+      education: "Education:",
+      edu:"Education:",
+    education_desc:"Empowering students who are underprivileged, with access to quality education by distributing learning materials, promoting higher education opportunities, and reducing dropout rates.",
         womenE:"Women Empowerment:",
         womenE_desc:"Strengthening women’s role in decision-making, providing vocational training, fostering financial independence, and ensuring their active participation in society.",
         youth:"Youth Development:",
@@ -15,7 +16,7 @@ const translations = {
         env_cons:"Environmental Conservation:",
         env_cons_desc:"Leading water conservation efforts, organizing plantation drives, and promoting sustainable practices in agriculture and waste management.",
         farmer:"Farmer Welfare:",
-        farmer_desc:"Supporting farmers with subsidized loans, sustainable farming techniques, and advocating long-term policies to address agricultural challenges effectively.",
+        farmer_desc:" Supporting farmers with subsidized loans, sustainable farming techniques, and advocating long-term policies to address agricultural challenges effectively.",
         home2:"Years of Service and Growth : Journey",
         cards: {
             boosted_local_economies: {
@@ -362,6 +363,7 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
       "Women Empowerment": "Women Empowerment",
     },
     mr: {
+      edu: "शिक्षण:",
       about: "मेघना दीपक साकोर बोर्डीकर यांच्याबद्दल",
       visionaryLeader: "दूरदर्शी नेता आणि एक खरा परिवर्तनकर्ता",
       background: "पार्श्वभूमी",
@@ -716,6 +718,7 @@ All: "सर्व",
   "Women Empowerment": "महिला सशक्तिकरण",
 },
 hi: {
+  edu: "शिक्षा:",
     about: "मेघना दीपक साकोरे बोर्डीकर के बारे में",
     visionaryLeader: "एक दूरदर्शी नेता और सच्ची परिवर्तनकारी",
     background: "पृष्ठभूमि",

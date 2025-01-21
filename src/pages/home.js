@@ -313,7 +313,7 @@ const Home = () => {
             <div className={styles.content}>
               <ul>
                 <li>
-                  <span> {t.education}</span> {t.education_desc}
+                  <span> {t.edu}</span> {t.education_desc}
                 </li>
                 <li>
                   <span>{t.womenE}</span> {t.womenE_desc}
