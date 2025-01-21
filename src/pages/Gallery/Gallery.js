@@ -108,7 +108,7 @@ const Gallery = () => {
                   onChange={(e) => { handleFilterChange('date'); setSelectedDate(e.target.value); }}
                 />
               </div>
-              <button className={buttonClasses('all')} onClick={() => handleFilterChange('all')}>All</button>
+              <button className={buttonClasses('all')} onClick={() => handleFilterChange('all')}>{t.All}</button>
               <button className={buttonClasses('Timeline')} onClick={() => handleFilterChange('Timeline')}>{t.timeline}</button>
               <button className={buttonClasses('sw')} onClick={() => handleFilterChange('sw')}>{t.socialWelfare}</button>
               <button className={buttonClasses('ed')} onClick={() => handleFilterChange('ed')}>{t.education}</button>
@@ -206,7 +206,7 @@ const Gallery = () => {
                   onChange={(e) => { handleFilterChange('date'); setSelectedDate(e.target.value); }}
                 />
               </div>
-              <button id="all" className={buttonClassesMob('all')} onClick={() => handleFilterChange('all')}>All</button>
+              <button id="all" className={buttonClassesMob('all')} onClick={() => handleFilterChange('all')}>{t.All}</button>
               <button id="Timeline" className={buttonClassesMob('Timeline')} onClick={() => handleFilterChange('Timeline')}>{t.timeline}</button>
               <button id="sw" className={buttonClassesMob('sw')} onClick={() => handleFilterChange('sw')}>{t.socialWelfare}</button>
               <button id="ed" className={buttonClassesMob('ed')} onClick={() => handleFilterChange('ed')}>{t.education}</button>
