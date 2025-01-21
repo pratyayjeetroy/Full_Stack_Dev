@@ -68,7 +68,13 @@
   line-height: normal;
   letter-spacing: 0.291px;
 }
-
+.toast{
+  top: calc(50% + 25px); /* Adjust for header height (25px offset) */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  position: fixed;
+  margin: 0;
+}
 .form {
   width: 80%;
 }

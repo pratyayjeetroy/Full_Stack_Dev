@@ -16,9 +16,9 @@ const LoginPage = () => {
  
   const navigate = useNavigate(); // React Router hook
 
-  useEffect(() => {
-      window.scrollTo(0, 0);
-  }, []);
+  // useEffect(() => {
+  //     window.scrollTo(0, 0);
+  // }, []);
   
   // useEffect(() => {
   //   const token = localStorage.getItem("token");
@@ -38,8 +38,8 @@ const LoginPage = () => {
       });
  
       // Save the token in localStorage
-      // localStorage.setItem("token", response.data.token);
-      // console.log("Token stored:", localStorage.getItem("token"));
+      localStorage.setItem("token", "tokenadmin");
+      console.log("Token stored:", localStorage.getItem("token"));
 
  
       alert("Login Successful!");
@@ -47,7 +47,7 @@ const LoginPage = () => {
       navigate("/uploadpic")
 
       // Navigate to the upload page
-      // setTimeout(() => navigate("/uploadpic"), 20); 
+      setTimeout(() => navigate("/uploadpic"), 20); 
     } catch (err) {
         localStorage.removeItem("token");
  
@@ -56,7 +56,7 @@ const LoginPage = () => {
   };
  
   return (
-    <div className={styles.outer} style={{ fontFamily: "PoppinsRegular" }}>
+    <div className={styles.outer}>
       <Header/>
     <div className={styles.container}>
       {/* Left Section */}

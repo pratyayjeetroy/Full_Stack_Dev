@@ -300,6 +300,33 @@ font-size: 1.1vw;
   .outer{
     margin-top: 13%;
   }
+  .namecontainer{
+    width:80%;
+  
+  }
+  .rectangle {
+    font-size: 2.5vw;
+    padding-top: 3%;
+    padding-bottom: 3%;
+
+    border-radius: 1.75vw 0 0 1.75vw;
+    /* padding-left: 1vw; */
+  
+  }
+  .imagelogo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 15%; /* Adjust width for better balance */
+    padding: 0;
+  }
+  
+  .client {
+    width: 20vw;
+    height: 12vw;
+    object-fit: contain; /* Maintains image aspect ratio */
+    margin-left: -55%;
+  }
 }
 @media (max-width: 768px) {
   .outer{
@@ -464,8 +491,12 @@ font-size: 3.5vw;
 
 }
 .rectangle {
-  font-size: 3.8vw;
-  padding: 1.5%;
+  font-size: 3.23vw;
+  padding-top: 4%;
+  padding-bottom: 4%;
+
+  border-radius: 1.5vw 0 0 1.5vw;
+  padding-left: 3vw;
 
 }
 .namecontainer{
@@ -476,15 +507,14 @@ font-size: 3.5vw;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 10%; /* Adjust width for better balance */
-  background: #fff; /* Optional for a contrasting background */
+  width: 15%; /* Adjust width for better balance */
   padding: 0;
 }
 
 .client {
-  width: 15vw;
-  height: 15vw;
+  width: 30vw;
+  height: 25vw;
   object-fit: contain; /* Maintains image aspect ratio */
-  margin-left: -50%;
+  margin-left: -55%;
 }
 }
