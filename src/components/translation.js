@@ -6,7 +6,7 @@ const translations = {
       beliefs: "Her Beliefs",
       contributions: "Major Contributions",
       home:"Driving Change Across Key Areas",
-      education:"Education:",
+      education_home:"Education:",
     education_desc:" Empowering underprivileged students with access to quality education by distributing learning materials, promoting higher education opportunities, and reducing dropout rates.",
         womenE:"Women Empowerment:",
         womenE_desc:"Strengthening women’s role in decision-making, providing vocational training, fostering financial independence, and ensuring their active participation in society.",
@@ -155,7 +155,7 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
     c_tag:"Get in Touch with Meghna Bordikar",
     c_tag2:"We'd Love to Hear from You!",
     c_tag3:"Together, let's work on innovative solutions and initiatives to bring growth and prosperity to our constituency. Reach out and make your voice heard!",
-    c_loc:"Pratap nagar, old Pedgaon Road, Parbhani, Maharastra, India. Pin-Code:431401",
+    c_loc:"Pratap Nagar, Old Pedgaon Road, Parbhani, Maharastra, India. Pin-Code:431401",
     c_connect:"connect with me",
     press_select_date:"Select Date",
 
@@ -513,7 +513,7 @@ All: "सर्व",
   "c_connect": "माझ्याशी संपर्क साधा",
 
   // Social Work page ------------------------------------------------------------------------>
-  education: "शिक्षण",
+  education_home: "शिक्षण",
   ruraltopic: "ग्रामीण विकास",
   environment: "पर्यावरण",
   youthtopic: "युवा सक्षमीकरण",
@@ -722,7 +722,7 @@ hi: {
     beliefs: "उनके विश्वास",
     contributions: "मुख्य योगदान",
     home: "प्रमुख क्षेत्रों में परिवर्तन लाना",
-    education: "शिक्षा:",
+    education_home: "शिक्षा:",
     education_desc:
       "गुणवत्तापूर्ण शिक्षा तक पहुँच के माध्यम से वंचित छात्रों को सशक्त बनाना, अध्ययन सामग्री का वितरण, उच्च शिक्षा के अवसरों को प्रोत्साहन और स्कूल छोड़ने की दरों को कम करना।",
     womenE: "महिला सशक्तिकरण:",

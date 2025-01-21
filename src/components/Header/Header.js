@@ -340,7 +340,7 @@ const Header = () => {
       </div>
 
       {/* M O B I L E */}
-      <div className="w-full px-[2vw] py-[3vw] bg-cor flex tabPt:hidden flex-row justify-start items-center text-white relative">
+      <div className="w-full px-[2vw] py-[2vw] bg-cor flex tabPt:hidden flex-row justify-start items-center text-white relative">
         {isVisible && (
           <div className="absolute top-0 left-0 h-screen w-full bg-black z-[20] bg-opacity-50"></div>
         )}
@@ -392,30 +392,10 @@ const Header = () => {
                 </svg>
               </div>
               <div className="flex flex-col justify-between items-start w-full gap-[5vw] pt-[5vw] pl-[4vw] text-start">
+                <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === "home" ? "bg-cor text-white" : ""}`} onClick={() => {handleMenuClick("home");}}>{t.homeCaps}</div>
+                <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === "about" ? "bg-cor text-white" : ""}`} onClick={() => {handleMenuClick("about");}}>{t.aboutCaps}</div>
                 <div
-                  className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${
-                    activeMenu === "home" ? "bg-cor text-white" : ""
-                  }`}
-                  onClick={() => {
-                    handleMenuClick("home");
-                  }}
-                >
-                  {t.homeCaps}
-                </div>
-                <div
-                  className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${
-                    activeMenu === "about" ? "bg-cor text-white" : ""
-                  }`}
-                  onClick={() => {
-                    handleMenuClick("about");
-                  }}
-                >
-                  {t.aboutCaps}
-                </div>
-                <div
-                  className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${
-                    activeMenu === "social" ? "bg-cor text-white" : ""
-                  } relative flex flex-row items-center justify-between gap-[0.5vw] group`}
+                  className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === "social" ? "bg-cor text-white" : ""} relative flex flex-row items-center justify-between gap-[0.5vw] group`}
                   onClick={() => {
                     toggleMenu();
                   }}
@@ -545,36 +525,15 @@ const Header = () => {
                     </div>
                   </motion.div>
                 )}
-
-                <div
-                  className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${
-                    activeMenu === "gallery" ? "bg-cor text-white" : ""
-                  }`}
-                  onClick={() => handleMenuClick("gallery")}
-                >
-                  {t.galleryCaps}
-                </div>
-                <div
-                  className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${
-                    activeMenu === "press" ? "bg-cor text-white" : ""
-                  }`}
-                  onClick={() => handleMenuClick("press")}
-                >
-                  {t.pressCaps}
-                </div>
-                <div
-                  className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${
-                    activeMenu === "event" ? "bg-cor text-white" : ""
-                  }`}
-                  onClick={() => handleMenuClick("event")}
-                >
-                  {t.eventCaps}
-                </div>
+                <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === "gallery" ? "bg-cor text-white" : ""}`} onClick={() => handleMenuClick("gallery")}>{t.galleryCaps}</div>
+                <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === "press" ? "bg-cor text-white" : ""}`} onClick={() => handleMenuClick("press")}>{t.pressCaps}</div>
+                <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === "event" ? "bg-cor text-white" : ""}`} onClick={() => handleMenuClick("event")}>{t.eventCaps}</div>
+                <div className={`cursor-pointer font-poppinsMedium text-[3.5vw] rounded-[1vw] w-full p-[1vw] pl-[2vw] ${activeMenu === "contact" ? "bg-cor text-white" : ""}`} onClick={() => handleMenuClick("contact")}>{t.contactCaps}</div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-        <div className="w-[7.5vw]">
+        <div className="w-[8.5vw]">
           <svg
             className=""
             xmlns="http://www.w3.org/2000/svg"
@@ -605,8 +564,8 @@ const Header = () => {
           </svg>
         </div>
         <div className="flex flex-row items-center justify-between gap-[1vw]">
-          <img src={logo} className="h-[5vw]" />
-          <div className="text-[3.5vw] font-semibold">{t.headerName}</div>
+          <img src={logo} className="h-[8vw]" />
+          <div className="text-[4vw] font-poppinsMedium">{t.headerName}</div>
         </div>
         <div className="w-fit ml-auto flex flex-row items-center justify-between gap-[1.5vw] relative">
           <img
@@ -644,7 +603,7 @@ const Header = () => {
           )}
           <div className="flex flex-col items-center relative bg-white rounded-sm">
             <select
-              className="bg-transparent text-cor h-[5vw] w-fit pl-[1vw] pr-[4vw] flex flex-row justify-center items-center text-[2.75vw] font-semibold shadow-cs3 rounded-sm focus:outline-none z-[5] cursor-pointer"
+              className="bg-transparent text-cor h-[5vw] w-fit pl-[1vw] pr-[4vw] flex flex-row justify-center items-center text-[3vw] font-semibold shadow-cs3 rounded-sm focus:outline-none z-[5] cursor-pointer"
               style={{ WebkitAppearance: "none" }}
               defaultValue="en"
               value={language}
@@ -670,12 +629,12 @@ const Header = () => {
               />
             </svg>
           </div>
-          <div
+          {/* <div
             className="bg-white text-cor text-center h-[5vw] w-fit px-[1vw] flex flex-row justify-center items-center text-[2.75vw] font-semibold shadow-cs3 rounded-sm focus:outline-none cursor-pointer"
             onClick={() => navigate("/contact")}
           >
             {t.contact}
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

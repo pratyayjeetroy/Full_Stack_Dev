@@ -18,12 +18,13 @@ import Press from './pages/press.js';
 
 
 function App() {
-  const isAuthenticated = () => {
-    console.log("token fetching")
-    const token = localStorage.getItem("token");
-    console.log("token fetched", token)
-    return !!token; // Returns true if token exists, false otherwise
-  };
+  // const isAuthenticated = () => {
+  //   console.log("token fetching")
+  //   const token = localStorage.getItem("token");
+  //   console.log("token fetched", token)
+  //   return !!token; // Returns true if token exists, false otherwise
+  // };
+
   return (
     <div className="App">
       <Router>
@@ -33,17 +34,21 @@ function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
           <Route path="/" element={<Home />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* <Route path="/press" element={<News />} /> */}
+          <Route path="/contact" element={<Contact />} />7
           <Route path="/press" element={<Press />} />
-          {/* <Route path="/uploadevent" element={<UploadEvent />} /> */}
+          <Route path="/event" element={<CoverEvent />} />
+          <Route path="/events" element={<EventDetails />} />
+
           <Route path="/admin" element={<LoginPage />} />
-          <Route
+          <Route path="/uploadpic" element={<UploadPicture />} />
+          <Route path="/uploadevent" element={<UploadEvent />} />
+          <Route path="/uploadpress" element={<UploadPress />} />
+          {/* <Route
           path="/upload"
           element={
             isAuthenticated() ? <UploadPage /> : <Navigate to="/admin" />
           }
-        />
+        /> */}
           {/* <Route
           path="/uploadevent"
           element={
@@ -56,13 +61,6 @@ function App() {
             isAuthenticated() ? <UploadPicture /> : <Navigate to="/admin" />
           }
         /> */}
-                  <Route path="/uploadpic" element={<UploadPicture />} />
-                  <Route path="/uploadevent" element={<UploadEvent />} />
-                  <Route path="/uploadpress" element={<UploadPress />} />
-
-
-          <Route path="/event" element={<CoverEvent />} />
-          <Route path="/events" element={<EventDetails />} />
           {/* <Route
           path="/uploadpress"
           element={

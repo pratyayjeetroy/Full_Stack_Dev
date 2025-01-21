@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigate } from "react-router-dom";
 import translations from '../components/translation.js';
@@ -14,18 +15,16 @@ const UploadEvent = () => {
 
   const { language } = useLanguage();
   const t = translations[language];
-  const [file, setFile] = useState(null);
   const [date, setDate] = useState("");
-  const [categories, setCategories] = useState([]);
   const [message, setMessage] = useState("");
-  const [imagePath, setImagePath] = useState("");
-  const [selectedDate, setSelectedDate] = useState(null);
   const [eventName, setEventName] = useState("");
   const [location, setLocation] = useState("");
   const [content, setContent] = useState("");
   const [coverImage, setCoverImage] = useState(null);
   const today = new Date();
+  const [file, setFile] = useState(null);
   const [files, setFiles] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   
   // useEffect(() => {
   //   const token = localStorage.getItem("token");
@@ -48,19 +47,6 @@ const UploadEvent = () => {
       // console.log(images)
   }, []);
 
-  const selectDateHandler = (date) => {
-    setSelectedDate(date);
-    console.log("Selected Date:", date);
-  };
-
-  const categoryAbbreviations = {
-    "Social Welfare": "sw",
-    "Education": "ed",
-    "Rural Development": "rd",
-    "Youth Development": "yd",
-    "Women Empowerment": "we"
-  };
-
   const handleFileChange = (e) => {
     const selectedFiles = Array.from(e.target.files);
     const validFiles = selectedFiles.filter(file => file.type.startsWith("image/"));
@@ -76,18 +62,7 @@ const UploadEvent = () => {
   const handleRemoveFile = (fileToRemove) => {
     setFiles(files.filter(file => file !== fileToRemove));
   };
-
-  // Handle file selection
-  // const handleFileChange = (e) => {
-  //     const selectedFile = e.target.files[0];
-  //     if (selectedFile && !selectedFile.type.startsWith("image/")) {
-  //       setMessage("Please upload a valid image file.");
-  //       return;
-  //     }
-  //     setFile(selectedFile);
-  // };      
-
-  // Handle form field changes
+  
   const handleDateChange = (e) => {
     setDate(e.target.value);
   }
@@ -95,13 +70,14 @@ const UploadEvent = () => {
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
   
     if (files.length === 0) {
       setMessage("Please select at least one file.");
       return;
     }
-  
-    console.log("Form submitted with categories:", categories);
+    let allUploadedSuccessfully = true; // Track if all files are uploaded successfully
+    let message = ""; // Temporary message to construct final feedback
   
     // First API: Upload images without coverImage
     for (const file of files) {
@@ -133,6 +109,13 @@ const UploadEvent = () => {
           //     : `Image ${file.name} uploaded successfully!`
           // );
           console.log(`File: ${file.name} - Uploaded successfully`);
+          setDate("");
+          setEventName("");
+          setContent("");
+          setLocation("");
+          setCoverImage(null);
+          setFiles([]);
+          setIsLoading(false);
         } else {
           setMessage((prevMessage) =>
             prevMessage
@@ -179,31 +162,68 @@ const UploadEvent = () => {
           );
           console.log("Cover image uploaded successfully");
         } else {
-          setMessage((prevMessage) =>
-            prevMessage
-              ? `${prevMessage}\nFailed to upload cover image.`
-              : `Failed to upload cover image.`
-          );
-          console.error("Error uploading cover image:", data.error);
+          allUploadedSuccessfully = false;
+          message += `Failed to upload image ${file.name}.\n`;
+          console.error(`File: ${file.name} - Error: ${data.error}`);
         }
       } catch (error) {
-        setMessage((prevMessage) =>
-          prevMessage
-            ? `${prevMessage}\nError uploading cover image.`
-            : `Error uploading cover image.`
-        );
-        console.error("Network error while uploading cover image");
+        allUploadedSuccessfully = false;
+        message += `Error uploading image ${file.name}.\n`;
+        console.error(`File: ${file.name} - Network error`);
       }
     }
+
+    // Set the final message after all uploads
+    if (allUploadedSuccessfully) {
+      setMessage("All files uploaded successfully!");
+      alert("All files uploaded successfully!");
+    } else {
+      setMessage(message);
+    }
   };
+
+  useEffect(() => {
+    if (isLoading) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
   
-    
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isLoading]);
 
   return (
-      <div>
+      <div className="relative">
           <AdminHeader />
           {/* D E S K T O P */}
           <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw]" style={{ minHeight: `calc(100vh - 30vw)` }}>
+            {isLoading && (
+              <div className="absolute bottom-[0vw] left-1/2 -translate-x-1/2 z-[22] h-full w-full bg-white bg-opacity-50">
+                <div className="flex flex-col justify-center items-center">
+                  <motion.div
+                    className="absolute top-[20vw] h-screen"
+                    style={{
+                      width: "5vw",
+                      height: "5vw",
+                      border: "10px solid rgba(232, 81, 18, 0.5)", // Outer ring
+                      borderTop: "10px solid #E85112", // Highlighted moving part
+                      borderRadius: "50%",
+                      boxSizing: "border-box",
+                    }}
+                    animate={{
+                      rotate: 360,
+                    }}
+                    transition={{
+                      duration: 1, // Time for one full spin
+                      repeat: Infinity, // Infinite loop
+                      ease: "linear", // Smooth, consistent motion
+                    }}
+                  />
+                </div>
+              </div>
+            )}
             <div className='bg-cbg2 px-[3vw]'>
               <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
                 {t.gallery_upload_header}
@@ -310,11 +330,36 @@ const UploadEvent = () => {
                 </div>
               </div>
             </form>
-            {message && <p>{message}</p>}
+            {/* {message && <p>{message}</p>} */}
           </div>
 
           {/* M O B I L E */}
           <div className="flex tabPt:hidden flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[4vw]">
+            {isLoading && (
+              <div className="absolute bottom-[0vw] left-1/2 -translate-x-1/2 z-[22] h-full w-full bg-white bg-opacity-50">
+                <div className="flex flex-col justify-center items-center">
+                  <motion.div
+                    className="absolute top-[50vh] h-screen"
+                    style={{
+                      width: "10vw",
+                      height: "10vw",
+                      border: "10px solid rgba(232, 81, 18, 0.5)", // Outer ring
+                      borderTop: "10px solid #E85112", // Highlighted moving part
+                      borderRadius: "50%",
+                      boxSizing: "border-box",
+                    }}
+                    animate={{
+                      rotate: 360,
+                    }}
+                    transition={{
+                      duration: 1, // Time for one full spin
+                      repeat: Infinity, // Infinite loop
+                      ease: "linear", // Smooth, consistent motion
+                    }}
+                  />
+                </div>
+              </div>
+            )}
             <div className='bg-cbg2 px-[5vw]'>
               <div className='pt-[7.5vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
                 {t.gallery_upload_header}
@@ -421,7 +466,7 @@ const UploadEvent = () => {
                 </div>
               </div>
             </form>
-            {message && <p>{message}</p>}
+            {/* {message && <p>{message}</p>} */}
           </div>
           <Footer />
       </div>

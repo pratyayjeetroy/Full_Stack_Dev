@@ -44,7 +44,6 @@ const UploadPicture = () => {
     
     useEffect(() => {
         window.scrollTo(0, 0);
-        // console.log(images)
     }, []);
 
     const handleFileChange = (e) => {
@@ -122,7 +121,7 @@ const UploadPicture = () => {
             setDate("");
             setFiles([]);
             setCategories([]);
-            setIsLoading(false)
+            setIsLoading(false);
           } else {
             allUploadedSuccessfully = false;
             message += `Failed to upload image ${file.name}.\n`;
@@ -142,36 +141,50 @@ const UploadPicture = () => {
       } else {
         setMessage(message);
       }
-    };    
+    };
+    
+    useEffect(() => {
+      if (isLoading) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "";
+      }
+    
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }, [isLoading]);
   
     return (
         <div className="relative">
-            {isLoading && (<div className="absolute top-[0vw] left-1/2 -translate-x-1/2 z-[22] h-full w-full bg-white bg-opacity-50">
-                <div className="flex flex-col justify-center items-center">
-                  <motion.div
-                    className="absolute top-[20vw] h-screen"
-                    style={{
-                      width: "5vw",
-                      height: "5vw",
-                      border: "10px solid rgba(232, 81, 18, 0.5)", // Outer ring
-                      borderTop: "10px solid #E85112", // Highlighted moving part
-                      borderRadius: "50%",
-                      boxSizing: "border-box",
-                    }}
-                    animate={{
-                      rotate: 360,
-                    }}
-                    transition={{
-                      duration: 1, // Time for one full spin
-                      repeat: Infinity, // Infinite loop
-                      ease: "linear", // Smooth, consistent motion
-                    }}
-                  />
-                </div>
-              </div>)}
             <AdminHeader />
             {/* D E S K T O P */}
             <div className="flex xxs:hidden tabPt:flex flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[1.05vw] relative" style={{ minHeight: `calc(100vh - 30vw)` }}>
+              {isLoading && (
+                <div className="absolute bottom-[0vw] left-1/2 -translate-x-1/2 z-[22] h-full w-full bg-white bg-opacity-50">
+                  <div className="flex flex-col justify-center items-center">
+                    <motion.div
+                      className="absolute top-[20vw] h-screen"
+                      style={{
+                        width: "5vw",
+                        height: "5vw",
+                        border: "10px solid rgba(232, 81, 18, 0.5)", // Outer ring
+                        borderTop: "10px solid #E85112", // Highlighted moving part
+                        borderRadius: "50%",
+                        boxSizing: "border-box",
+                      }}
+                      animate={{
+                        rotate: 360,
+                      }}
+                      transition={{
+                        duration: 1, // Time for one full spin
+                        repeat: Infinity, // Infinite loop
+                        ease: "linear", // Smooth, consistent motion
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
               <div className='bg-cbg2 px-[3vw]'>
                 <div className='py-[2vw] font-poppinsSemiBold text-[1.2vw] text-start '>
                   {t.gallery_upload_header}
@@ -269,6 +282,31 @@ const UploadPicture = () => {
 
             {/* M O B I L E */}
             <div className="flex tabPt:hidden flex-col w-full pt-[7vw] bg-cbg2 font-poppins text-[4vw]">
+              {isLoading && (
+                <div className="absolute bottom-[0vw] left-1/2 -translate-x-1/2 z-[22] h-full w-full bg-white bg-opacity-50">
+                  <div className="flex flex-col justify-center items-center">
+                    <motion.div
+                      className="absolute top-[50vh] h-screen"
+                      style={{
+                        width: "10vw",
+                        height: "10vw",
+                        border: "10px solid rgba(232, 81, 18, 0.5)", // Outer ring
+                        borderTop: "10px solid #E85112", // Highlighted moving part
+                        borderRadius: "50%",
+                        boxSizing: "border-box",
+                      }}
+                      animate={{
+                        rotate: 360,
+                      }}
+                      transition={{
+                        duration: 1, // Time for one full spin
+                        repeat: Infinity, // Infinite loop
+                        ease: "linear", // Smooth, consistent motion
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
               <div className='bg-cbg2 px-[5vw]'>
                 <div className='pt-[7.5vw] font-poppinsSemiBold text-[3vw] text-start leading-[7.5vw]'>
                   {t.gallery_upload_header}
