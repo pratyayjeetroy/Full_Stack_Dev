@@ -39,7 +39,7 @@
     margin-bottom: 1vw;
     color: #111D15;
 
-font-family: Inter;
+font-family: Poppins;
 font-size: 2.5vw;
 font-style: normal;
 font-weight: 600;
@@ -50,7 +50,7 @@ line-height: 120%;
     margin-bottom: 1.5vw;
     text-align: left;
     color: #666;
-font-family: Inter;
+font-family: Poppins;
 font-size: 1.2vw;
 font-style: normal;
 font-weight: 400;
@@ -59,6 +59,8 @@ letter-spacing: -0.24px;
   }
   input::placeholder,textarea::placeholder {
     color: #666;
+    font-family: Poppins;
+
   }
   
   .form {
@@ -79,6 +81,7 @@ letter-spacing: -0.24px;
 border: 1.795px solid #cccccc;
 
 background: #FFF;
+font-family: Poppins;
 
 box-shadow: 0px 5.326px 6.658px 0px rgba(0, 0, 0, 0.07);
 
@@ -93,6 +96,7 @@ box-shadow: 0px 5.326px 6.658px 0px rgba(0, 0, 0, 0.07);
     font-size: 1vw;
     box-sizing: border-box;
     border: 1.795px solid #cccccc;
+    font-family: Poppins;
 
 background: #FFF;
 
@@ -108,6 +112,8 @@ box-shadow: 0px 5.326px 6.658px 0px rgba(0, 0, 0, 0.07);
     font-size: 1.2vw;
     cursor: pointer;
     transition: background-color 0.3s;
+    font-family: Poppins;
+
   }
   
   .button:hover {
@@ -140,7 +146,7 @@ box-shadow: 0px 5.326px 6.658px 0px rgba(0, 0, 0, 0.07);
   .location{
     margin: 0;
     color: var(--Black, #000);
-font-family: Inter;
+font-family: Poppins;
 font-size: 1.35vw;
 font-style: normal;
 font-weight: 500;
@@ -157,7 +163,7 @@ line-height: normal;
   }
   .head2{
     color: var(--Black, #000);
-font-family: Inter;
+font-family: Poppins;
 font-size: 1.5vw;
 font-style: normal;
 font-weight: 500;
@@ -168,7 +174,7 @@ text-align: left;
   }
 .head3{
     color: #666;
-font-family: Inter;
+font-family: Poppins;
 font-size: 1.35vw;
 font-style: normal;
 font-weight: 400;
@@ -198,7 +204,7 @@ text-align: left;
 
   .navLinks a {
     color: #fff;
-    font-family: Inter;
+    font-family: Poppins;
     font-size: 18px;
   }
 }
@@ -236,7 +242,7 @@ box-shadow: 0px 23.782px 47.565px -5.946px rgba(40, 37, 35, 0.10), 0px 2.973px 5
       margin-bottom: 2.5vw;
       color: #111D15;
   
-  font-family: Inter;
+  font-family: Poppins;
   font-size: 6.5vw;
   font-style: normal;
   font-weight: 600;
@@ -247,7 +253,6 @@ box-shadow: 0px 23.782px 47.565px -5.946px rgba(40, 37, 35, 0.10), 0px 2.973px 5
       margin-bottom: 2.5vw;
       text-align: left;
       color: #666;
-  font-family: Inter;
   font-size: 3.5vw;
   font-style: normal;
   font-weight: 400;
@@ -306,7 +311,6 @@ box-shadow: 0px 23.782px 47.565px -5.946px rgba(40, 37, 35, 0.10), 0px 2.973px 5
     }
     .head1{
       color: var(--Black, #000);
-  font-family: Inter;
   font-size: 6.5vw;
   font-style: normal;
   font-weight: 550;
@@ -317,7 +321,6 @@ box-shadow: 0px 23.782px 47.565px -5.946px rgba(40, 37, 35, 0.10), 0px 2.973px 5
     }
     .head2{
       color: var(--Black, #000);
-  font-family: Inter;
   font-size: 5vw;
   font-style: normal;
   font-weight: 500;
@@ -326,7 +329,6 @@ box-shadow: 0px 23.782px 47.565px -5.946px rgba(40, 37, 35, 0.10), 0px 2.973px 5
     }
   .head3{
       color: #666;
-  font-family: Inter;
   font-size: 3.7vw;
   font-style: normal;
   font-weight: 400;
@@ -337,7 +339,6 @@ box-shadow: 0px 23.782px 47.565px -5.946px rgba(40, 37, 35, 0.10), 0px 2.973px 5
   .location{
     margin: 0;
     color: var(--Black, #000);
-font-family: Inter;
 font-size: 3.7vw;
 font-style: normal;
 font-weight: 550;

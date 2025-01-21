@@ -156,7 +156,7 @@ csubtitle:"We prioritize responding to your inquiries promptly to ensure you rec
     c_tag:"Get in Touch with Meghna Bordikar",
     c_tag2:"We'd Love to Hear from You!",
     c_tag3:"Together, let's work on innovative solutions and initiatives to bring growth and prosperity to our constituency. Reach out and make your voice heard!",
-    c_loc:"Pratap nagar, old Pedgaon Road, Parbhani, Maharastra, India. Pin-Code:431401",
+    c_loc:"Pratap Nagar, Old Pedgaon Road, Parbhani, Maharastra, India. Pin-Code:431401",
     c_connect:"connect with me",
     press_select_date:"Select Date",
 
