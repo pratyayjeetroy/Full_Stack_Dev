@@ -78,20 +78,9 @@ const AdminFooter = () => {
                 </div>
                 <div className='w-full my-[4vw] px-[5vw] gap-[2vw] flex flex-col justify-between'>
                     <div className='flex flex-row justify-between items-center gap-[4vw] text-[3vw] font-poppinsMedium'>
-                        <div className='cursor-pointer' onClick={() => {navigate('/ ')}}>{t.f_home}</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/about')}}>{t.f_about}</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/social')}}>{t.f_sw}</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/gallery')}}>{t.f_gallery}</div>
-                        {/* <div className='cursor-pointer' onClick={() => {navigate('/press')}}>{t.blog}</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/event')}}>{t.event}</div> */}
-                    </div>
-                    <div className='flex flex-row justify-center items-center gap-[4vw] text-[3vw] font-poppinsMedium'>
-                        {/* <div className='cursor-pointer' onClick={() => {navigate('/ ')}}>{t.f_home}</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/about')}}>{t.f_about}</div>
-                        <div className='cursor-pointer' onClick={() => {navigate('/social')}}>{t.f_sw}</div>
-                        <div className='cursor-pointer text-start' onClick={() => {navigate('/gallery')}}>{t.f_gallery}</div> */}
-                        <div className='cursor-pointer w-[30%] min-w-fit' onClick={() => {navigate('/press')}}>{t.press}</div>
-                        <div className='cursor-pointer w-[30%] min-w-fit' onClick={() => {navigate('/event')}}>{t.event}</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/uploadpic')}}>{t.galleryUpload}</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/uploadpress')}}>{t.pressUpload}</div>
+                        <div className='cursor-pointer' onClick={() => {navigate('/uploadevent')}}>{t.eventUpload}</div>
                     </div>
                 </div>
                 <div className='bg-white text-cor flex flex-col justify-between rounded-[1vw] shadow-cs1 py-[2.35vw] px-[5vw] w-[86vw]'>

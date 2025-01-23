@@ -152,7 +152,7 @@ const Gallery = () => {
                     <img
                       src={selectedImage}
                       alt="Selected"
-                      className="max-h-[80vw] max-w-[90vw] min-w-[50vw] rounded-md"
+                      className="h-[33vw] rounded-md"
                       onClick={(e) => {e.stopPropagation()}}
                     />
                     <button
@@ -249,7 +249,7 @@ const Gallery = () => {
                     <img
                       src={selectedImage}
                       alt="Selected"
-                      className="max-h-[80vh] max-w-[90vw] rounded-md"
+                      className="max-w-[80vw] rounded-md"
                       onClick={(e) => {e.stopPropagation()}}
                     />
                     <button
